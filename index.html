@@ -35,85 +35,29 @@ body{
 #scene.dragging{cursor:grabbing;}
 #scene canvas{display:block;}
 
-/* ---------- top HUD ---------- */
-.hud-top{
-  position:fixed; z-index:5; left:0; right:0; top:max(0.6rem, env(safe-area-inset-top));
-  display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
-  padding:0 max(0.9rem, env(safe-area-inset-right)) 0 max(0.9rem, env(safe-area-inset-left));
+/* ---------- bottom bar: ‹  BIGGUN ARCADE  › ---------- */
+#bar{
+  position:fixed; z-index:5; left:50%; transform:translateX(-50%);
+  bottom:max(0.9rem, calc(env(safe-area-inset-bottom) + 0.3rem));
+  width:min(96vw, 560px); display:flex; align-items:center; justify-content:space-between; gap:0.6rem;
   pointer-events:none;
 }
-.logo h1{
-  margin:0; font-family:'Bebas Neue',sans-serif; font-weight:400; line-height:0.9;
-  font-size:clamp(2rem, 9vw, 3.4rem); letter-spacing:0.05em; color:#ff8a2a;
+#bar > *{pointer-events:auto;}
+#arcade-name{
+  flex:1; min-width:0; margin:0; text-align:center; white-space:nowrap; overflow:hidden;
+  font-family:'Bebas Neue',sans-serif; font-weight:400; line-height:0.9; text-transform:uppercase;
+  font-size:clamp(2.1rem, 11vw, 3.6rem); letter-spacing:0.05em; color:#ff8a2a;
   -webkit-text-stroke:1.5px var(--green);
   text-shadow:3px 3px 0 #14401c, 0 0 34px rgba(232,112,30,0.5);
 }
-.logo p{
-  margin:0.25rem 0 0; font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase;
-  letter-spacing:0.32em; font-size:0.66rem; color:var(--green-bright);
-}
-.credits{
-  text-align:right; font-family:'VT323',monospace; font-size:1.5rem; line-height:1;
-  color:var(--amber-bright); text-shadow:0 0 8px rgba(255,154,60,0.6);
-}
-.credits small{
-  display:block; font-family:'Black Ops One',sans-serif; font-size:0.55rem; letter-spacing:0.12em;
-  color:var(--bone-dim); text-shadow:none; margin-bottom:0.15rem;
-}
-
-/* ---------- bottom selection panel ---------- */
-#panel{
-  position:fixed; z-index:5; left:50%; transform:translateX(-50%);
-  bottom:max(0.7rem, env(safe-area-inset-bottom));
-  width:min(94vw, 470px);
-  background:radial-gradient(ellipse at 50% 0%, rgba(232,112,30,0.12), transparent 60%), linear-gradient(180deg, rgba(13,20,13,0.92), rgba(5,8,5,0.94));
-  border:2px solid var(--g-color); border-radius:16px; padding:0.7rem 0.75rem 0.65rem;
-  box-shadow:0 0 26px -4px var(--g-color), 0 18px 44px rgba(0,0,0,0.65);
-  transition:border-color 300ms ease, box-shadow 300ms ease;
-}
-.pn-row{display:flex; align-items:center; gap:0.6rem;}
 .nav{
-  flex-shrink:0; width:44px; height:44px; border-radius:50%; cursor:pointer;
-  background:#0b120b; border:1.5px solid var(--amber); color:var(--amber-bright);
-  font-family:'Bebas Neue',sans-serif; font-size:1.8rem; line-height:1; padding:0 0 2px;
-  box-shadow:0 4px 12px rgba(0,0,0,0.6); transition:transform 120ms ease, filter 120ms ease;
+  flex-shrink:0; width:54px; height:54px; border-radius:50%; cursor:pointer;
+  background:#0b120b; border:2px solid var(--g-color); color:var(--amber-bright);
+  font-family:'Bebas Neue',sans-serif; font-size:2.3rem; line-height:1; padding:0 0 3px;
+  box-shadow:0 0 16px -2px var(--g-color), 0 6px 14px rgba(0,0,0,0.6);
+  transition:transform 120ms ease, filter 120ms ease, border-color 300ms ease, box-shadow 300ms ease;
 }
-.nav:active{transform:scale(0.92); filter:brightness(1.35);}
-.pn-info{flex:1; min-width:0; text-align:center;}
-.pn-info.swap{animation:infoSwap 320ms ease;}
-@keyframes infoSwap{0%{opacity:0; transform:translateY(6px);} 100%{opacity:1; transform:none;}}
-.pn-count{font-family:'Black Ops One',sans-serif; font-size:0.6rem; letter-spacing:0.14em; color:var(--bone-dim); text-transform:uppercase;}
-.pn-count b{color:var(--amber-bright); font-weight:400;}
-#pn-title{
-  margin:0.1rem 0 0.15rem; font-family:'Bebas Neue',sans-serif; font-weight:400; letter-spacing:0.05em;
-  font-size:clamp(2rem, 9vw, 2.6rem); line-height:0.95; color:var(--g-accent);
-  -webkit-text-stroke:1px var(--g-color); text-shadow:3px 3px 0 rgba(0,0,0,0.7), 0 0 22px var(--g-color);
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-}
-#pn-tag{margin:0; font-style:italic; font-size:0.95rem; color:var(--bone-dim); line-height:1.25; min-height:2.5em;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
-.chips{display:flex; justify-content:center; flex-wrap:wrap; gap:0.35rem; margin-top:0.4rem;}
-.chip{
-  font-family:'Black Ops One',sans-serif; font-size:0.58rem; letter-spacing:0.08em; text-transform:uppercase;
-  padding:0.22rem 0.5rem; border-radius:999px; border:1px solid rgba(232,223,196,0.25); color:var(--bone);
-  background:rgba(232,223,196,0.06);
-}
-.chip.new{border-color:var(--amber); color:var(--amber-bright); background:rgba(255,154,60,0.12);}
-#play-btn{
-  display:block; width:100%; margin-top:0.6rem; cursor:pointer; border:none; border-radius:999px;
-  font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; font-size:1rem;
-  padding:0.72rem 1rem; color:#241705;
-  background:linear-gradient(180deg, var(--amber-bright), var(--amber));
-  box-shadow:0 6px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.45), 0 0 18px rgba(255,154,60,0.35);
-  animation:startPulse 1.6s ease-in-out infinite; transition:transform 120ms ease;
-}
-#play-btn:active{transform:scale(0.97);}
-#play-btn:disabled{opacity:0.5; animation:none;}
-@keyframes startPulse{0%,100%{box-shadow:0 6px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.45), 0 0 10px rgba(255,154,60,0.25);} 50%{box-shadow:0 6px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.45), 0 0 26px rgba(255,154,60,0.7);}}
-.hint{margin-top:0.45rem; text-align:center; font-size:0.72rem; color:var(--bone-dim); opacity:0.75;}
-.hint kbd{font-family:'VT323',monospace; font-size:0.9rem; color:var(--amber-bright);}
-@media (hover:none){ .hint .keys{display:none;} }
-@media (hover:hover){ .hint .touch{display:none;} }
+.nav:active{transform:scale(0.9); filter:brightness(1.35);}
 
 /* ---------- veil, toast ---------- */
 #veil{
@@ -133,36 +77,20 @@ body{
 }
 .toast.show{opacity:1;}
 
-/* if WebGL / three.js can't load, the panel alone still works */
+/* if WebGL / three.js can't load: the title shows the game's name and tapping it plays */
 body.no3d #scene{display:none;}
-body.no3d #panel{top:50%; bottom:auto; transform:translate(-50%,-50%);}
+body.no3d #bar{top:50%; bottom:auto; transform:translate(-50%,-50%);}
+body.no3d #arcade-name{cursor:pointer;}
 </style>
 </head>
 <body>
 
 <div id="scene"></div>
 
-<div class="hud-top">
-  <div class="logo"><h1 id="arcade-name">BIGGUN Arcade</h1><p>Select your game</p></div>
-  <div class="credits"><small>CREDITS</small><span id="credits">99</span></div>
-</div>
-
-<div id="panel">
-  <div class="pn-row">
-    <button class="nav" id="prev-btn" aria-label="Previous game">‹</button>
-    <div class="pn-info" id="pn-info">
-      <div class="pn-count" id="pn-count"></div>
-      <h2 id="pn-title"></h2>
-      <p id="pn-tag"></p>
-      <div class="chips" id="pn-chips"></div>
-    </div>
-    <button class="nav" id="next-btn" aria-label="Next game">›</button>
-  </div>
-  <button id="play-btn">▶ Press Start</button>
-  <div class="hint">
-    <span class="keys"><kbd>←</kbd> <kbd>→</kbd> choose · <kbd>Enter</kbd> play · drag to look around</span>
-    <span class="touch">Swipe to browse · tap the glowing cabinet to play</span>
-  </div>
+<div id="bar">
+  <button class="nav" id="prev-btn" aria-label="Previous game">‹</button>
+  <h1 id="arcade-name">BIGGUN Arcade</h1>
+  <button class="nav" id="next-btn" aria-label="Next game">›</button>
 </div>
 
 <div id="veil"><span>LOADING…</span></div>
@@ -179,17 +107,15 @@ body.no3d #panel{top:50%; bottom:auto; transform:translate(-50%,-50%);}
 //
 //    id       – short name; a game's "Arcade" button returns here with
 //               ?from=<id> so the hall opens on that game's cabinet
-//    title    – name on the marquee and the panel
+//    title    – name on the cabinet's marquee
 //    file     – path to the game's HTML, relative to this index.html
-//    tagline  – one line under the title
-//    players / genre – little chips on the panel
 //    color    – cabinet body + glow colour        (default amber)
 //    accent   – marquee title colour              (default bone)
 //    font     – CSS font family for the marquee   (default Bebas Neue)
 //    icon     – emoji for the side art and default attract screen
 //    attract  – name of an attract-mode screen in ATTRACT below, or
 //               leave it out to get the generic one automatically
-//    isNew    – true to show a "NEW" chip
+//    tagline / players / genre – notes for yourself; not shown in the hall
 //
 //  The order here is the order in the hall, left to right. The first
 //  game is the one the hall opens on.
@@ -225,7 +151,7 @@ const GAMES = [
 // ====================================================================
 //  ATTRACT-MODE SCREENS — little animations that loop on each cabinet.
 //  Signature: (ctx, t, W, H, game). The scanlines and the blinking
-//  PRESS START line are drawn on top automatically.
+//  TAP TO PLAY line are drawn on top automatically.
 // ====================================================================
 const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 function emoji(ctx, ch, x, y, size){ ctx.font = `${size}px ${EMOJI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, x, y); }
@@ -390,6 +316,14 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const $ = id => document.getElementById(id);
 
 $('arcade-name').textContent = ARCADE_NAME;
+// shrink the bottom title until it fits between the arrows
+function fitTitle(){
+  const el = $('arcade-name');
+  el.style.fontSize = '';
+  let size = parseFloat(getComputedStyle(el).fontSize);
+  while (size > 14 && el.scrollWidth > el.clientWidth){ size -= 1; el.style.fontSize = size + 'px'; }
+}
+addEventListener('resize', fitTitle);
 document.title = ARCADE_NAME;
 
 // ---------------- tiny chiptune blips ----------------
@@ -418,28 +352,22 @@ const fromId = new URLSearchParams(location.search).get('from');
 let sel = Math.max(0, GAMES.findIndex(g => g.id && g.id === fromId));
 if (fromId && history.replaceState){ try { history.replaceState(null, '', location.pathname); } catch(e){} }
 let launching = false;
-let credits = 99;
 let arcade = null;     // the 3D hall, if WebGL is available
 
-function renderPanel(animate){
+function renderPanel(){
   const g = GAMES[sel];
   const root = document.documentElement.style;
   root.setProperty('--g-color', g.color); root.setProperty('--g-accent', g.accent);
-  $('pn-count').innerHTML = `Game <b>${sel + 1}</b> / ${N}`;
-  $('pn-title').textContent = g.title;
-  $('pn-tag').textContent = g.tagline;
-  $('pn-chips').innerHTML = [g.isNew ? '<span class="chip new">New</span>' : '', g.players, g.genre]
-    .filter(Boolean).map(c => c.startsWith('<') ? c : `<span class="chip">${c}</span>`).join('');
-  if (animate){ const el = $('pn-info'); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
   $('prev-btn').style.visibility = N > 1 ? '' : 'hidden';
   $('next-btn').style.visibility = N > 1 ? '' : 'hidden';
+  if (!arcade && document.body.classList.contains('no3d')){ $('arcade-name').textContent = g.title; fitTitle(); }
 }
 function select(i, wrap){
   if (launching) return;
   const n = wrap ? (i + N) % N : Math.max(0, Math.min(N - 1, i));
   if (n === sel){ if (arcade) arcade.snap(); return; }
   sel = n;
-  sfxMove(); renderPanel(true);
+  sfxMove(); renderPanel();
   if (arcade) arcade.snap();
 }
 let toastTimer = null;
@@ -458,8 +386,7 @@ async function launch(){
       if (!r.ok){ toast(`Can't find ${g.file} next to this page.`); blip(140, 0.25, 'sawtooth', 0.06); return; }
     } catch(e){ /* offline or blocked: try anyway */ }
   }
-  launching = true; $('play-btn').disabled = true;
-  credits = Math.max(0, credits - 1); $('credits').textContent = String(credits).padStart(2, '0');
+  launching = true;
   sfxCoin(); setTimeout(sfxStart, 160);
   if (arcade) await arcade.zoomIn(); else await sleep(300);
   const veil = $('veil');
@@ -472,7 +399,7 @@ async function launch(){
 
 $('prev-btn').addEventListener('click', () => select(sel - 1, true));
 $('next-btn').addEventListener('click', () => select(sel + 1, true));
-$('play-btn').addEventListener('click', launch);
+$('arcade-name').addEventListener('click', () => { if (!arcade) launch(); });
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
@@ -484,7 +411,7 @@ addEventListener('keydown', e => {
 // coming back with the browser's Back button restores this page from cache
 addEventListener('pageshow', e => {
   if (!e.persisted) return;
-  launching = false; $('play-btn').disabled = false;
+  launching = false;
   $('veil').classList.add('clear');
   if (arcade) arcade.reset();
 });
@@ -679,8 +606,8 @@ function buildArcade(){
     camera.fov = aspect < 1 ? 60 : 48;
     const vt = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), ht = vt * aspect;
     // far enough back to show a whole cabinet (plus a peek at its neighbours on wide screens)
-    baseDist = Math.max(1.5 / (2 * ht), (aspect < 1 ? 4.4 : 4.0) / (2 * vt), 2.8);
-    camera.setViewOffset(w, h, 0, h * (aspect < 1 ? 0.13 : 0.1), w, h);
+    baseDist = Math.max(1.5 / (2 * ht), (aspect < 1 ? 3.7 : 3.4) / (2 * vt), 2.8);
+    camera.setViewOffset(w, h, 0, h * (aspect < 1 ? 0.07 : 0.06), w, h);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
   }
@@ -795,7 +722,7 @@ function buildArcade(){
     if (on || Math.floor(t * 1.4) % 2 === 0){
       x.font = "12px 'Black Ops One', sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle';
       x.fillStyle = Math.floor(t * 2.2) % 2 ? '#ffffff' : '#ff9a3c';
-      x.fillText(on ? 'PRESS START' : 'INSERT COIN', W/2, H - 22);
+      x.fillText(on ? 'TAP TO PLAY' : 'INSERT COIN', W/2, H - 22);
     }
     x.fillStyle = 'rgba(0,0,0,0.22)';
     for (let y = 0; y < H; y += 3) x.fillRect(0, y, W, 1);
@@ -837,14 +764,15 @@ async function fontsReady(){
 }
 
 (async function boot(){
-  renderPanel(false);
-  await fontsReady();
+  renderPanel(); fitTitle();
+  await fontsReady(); fitTitle();
   try {
     if (!window.THREE) throw new Error('three.js did not load');
     arcade = buildArcade();
   } catch(e){
     console.warn('3D arcade unavailable:', e);
     document.body.classList.add('no3d');
+    renderPanel(); fitTitle();
   }
   $('veil').classList.add('clear');
 })();
