@@ -11,7 +11,7 @@
 <title>BIGGUN Arcade</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&family=VT323&family=Black+Ops+One&family=MedievalSharp&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pixelify+Sans:wght@500;700&family=Oswald:wght@500;700&family=VT323&family=Black+Ops+One&family=MedievalSharp&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 :root{
@@ -175,6 +175,8 @@ body.no3d #panel{top:50%; bottom:auto; transform:translate(-50%,-50%);}
 //  Each entry becomes a cabinet. Only `title` and `file` are required;
 //  everything else has a sensible default.
 //
+//    id       – short name; a game's "Arcade" button returns here with
+//               ?from=<id> so the hall opens on that game's cabinet
 //    title    – name on the marquee and the panel
 //    file     – path to the game's HTML, relative to this index.html
 //    tagline  – one line under the title
@@ -186,23 +188,32 @@ body.no3d #panel{top:50%; bottom:auto; transform:translate(-50%,-50%);}
 //    attract  – name of an attract-mode screen in ATTRACT below, or
 //               leave it out to get the generic one automatically
 //    isNew    – true to show a "NEW" chip
+//
+//  The order here is the order in the hall, left to right. The first
+//  game is the one the hall opens on.
 // ====================================================================
 const ARCADE_NAME = 'BIGGUN Arcade';
 const GAMES = [
   {
-    title:'Orc Tower', file:'Orc-Tower.html',
-    tagline:'Raise a tower. Crown a dragon. Burn the foe.',
-    players:'1 Player', genre:'Card Solitaire',
-    color:'#2f9e44', accent:'#ff8a2a', font:"'Bebas Neue'", icon:'🐉', attract:'orcTower'
+    id:'sheep', title:'Sheep!', file:'Sheep.html',
+    tagline:'Graze the meadow. Grass, flowers, pumpkins — and mind the wolf.',
+    players:'1 Player', genre:'Retro Arcade',
+    color:'#4fae4a', accent:'#f5efd8', font:"'Pixelify Sans'", icon:'🐑', attract:'sheep'
   },
   {
-    title:'PropaganDICE', file:'Propagandice.html',
+    id:'propagandice', title:'PropaganDICE', file:'Propagandice.html',
     tagline:'No cards. Three dice. Twenty GDP apiece — roll for it.',
     players:'1P vs CPU', genre:'Dice Duel',
     color:'#c8102e', accent:'#f2e8d5', font:"'Bebas Neue'", icon:'💣', attract:'propagandice'
   },
   {
-    title:'Dark Temple', file:'Dark-Temple.html',
+    id:'orc-tower', title:'Orc Tower', file:'Orc-Tower.html',
+    tagline:'Raise a tower. Crown a dragon. Burn the foe.',
+    players:'1 Player', genre:'Card Solitaire',
+    color:'#2f9e44', accent:'#ff8a2a', font:"'Bebas Neue'", icon:'🐉', attract:'orcTower'
+  },
+  {
+    id:'dark-temple', title:'Dark Temple', file:'Dark-Temple.html',
     tagline:'An elf cleric, a hired sword, and an old temple on the edge of the moors.',
     players:'1 Player', genre:'Dice Dungeon Crawl',
     color:'#7a4a8a', accent:'#f0be6c', font:"'Cinzel Decorative'", icon:'🕯️', attract:'darkTemple'
@@ -232,7 +243,51 @@ function rays(ctx, cx, cy, t, color, n){
   ctx.restore();
 }
 
+const SHEEP_SPRITE = [
+  '..wwwwww....',
+  '.wwwwwwwwbb.',
+  'wwwwwwwwwbeb',
+  'wwwwwwwwwbbb',
+  '.wwwwwwww...'
+];
+function pixelSheep(ctx, x, y, px, frame, flip){
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y)); if (flip) ctx.scale(-1, 1);
+  const C = { w:'#f5efd8', b:'#1f2a1c', e:'#f5efd8' };
+  SHEEP_SPRITE.forEach((row, r) => [...row].forEach((ch, c) => {
+    if (ch === '.') return; ctx.fillStyle = C[ch]; ctx.fillRect((c - 6) * px, (r - 5) * px, px, px);
+  }));
+  ctx.fillStyle = '#1f2a1c';
+  const legs = frame ? [-4, -1, 1, 3] : [-3, -2, 2, 2];
+  legs.forEach(c => ctx.fillRect(c * px, 0, px, px * 2));
+  ctx.restore();
+}
+
 const ATTRACT = {
+  sheep(ctx, t, W, H){
+    const P = 4, horizon = Math.round(H * 0.42);
+    ctx.fillStyle = '#66ffff'; ctx.fillRect(0, 0, W, horizon);
+    // chunky pixel clouds
+    ctx.fillStyle = '#ffffff';
+    [[0.15, 0.1], [0.62, 0.06], [0.95, 0.14]].forEach(([cx, cy], i) => {
+      const x = Math.round(((cx * W + t * (6 + i * 3)) % (W + 60)) - 30), y = Math.round(cy * H);
+      ctx.fillRect(x, y, 28, 8); ctx.fillRect(x + 6, y - 6, 14, 6);
+    });
+    ctx.fillStyle = '#4fae4a'; ctx.fillRect(0, horizon, W, H - horizon);
+    ctx.fillStyle = '#3b8338';
+    for (let y = horizon + 6; y < H; y += 12) for (let x = (y / 12 % 2) * 10; x < W; x += 20) ctx.fillRect(x, y, P, P);
+    // things to eat
+    [['🌼', 0.2, 0.62], ['🎃', 0.5, 0.78], ['🌼', 0.78, 0.6], ['🌱', 0.36, 0.86]].forEach(([e, x, y], i) =>
+      emoji(ctx, e, x * W, y * H + Math.sin(t * 3 + i) * 1.5, 16));
+    // the sheep wanders back and forth
+    const span = W * 0.7, ph = (t * 0.12) % 2, fwd = ph < 1, k = fwd ? ph : 2 - ph;
+    const sx = W * 0.15 + k * span, sy = H * 0.74 + Math.abs(Math.sin(t * 8)) * -2;
+    pixelSheep(ctx, sx, sy, 3, Math.floor(t * 8) % 2, !fwd);
+    // ...and sometimes the wolf peeks out
+    const peek = Math.max(0, Math.sin(t * 0.7));
+    if (peek > 0.2){ ctx.save(); ctx.translate(W - 6 - peek * 22, H * 0.56); ctx.scale(-1, 1); emoji(ctx, '🐺', 0, 0, 22); ctx.restore(); }
+    title(ctx, 'SHEEP!', W/2, H * 0.21, 46, "'Pixelify Sans'", '#f5efd8', '#0b0805', 7);
+  },
+
   orcTower(ctx, t, W, H){
     const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#13261a'); bg.addColorStop(1, '#020402');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -331,7 +386,6 @@ function shade(hex, k){ const c = new THREE.Color(hex).multiplyScalar(k); return
 function fitText(ctx, text, font, max, width){ let s = max; do { ctx.font = `${s}px ${font}`; } while (ctx.measureText(text).width > width && --s > 10); return s; }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const $ = id => document.getElementById(id);
-const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
 
 $('arcade-name').textContent = ARCADE_NAME;
 document.title = ARCADE_NAME;
@@ -357,7 +411,10 @@ const sfxCoin = () => { blip(988, 0.06); setTimeout(() => blip(1319, 0.25), 70);
 //  STATE + PANEL
 // ====================================================================
 const N = GAMES.length;
-let sel = Math.min(N - 1, Math.max(0, parseInt(store.get('arcade_sel'), 10) || 0));
+// open on the first game, or on the one whose "Arcade" button brought you back
+const fromId = new URLSearchParams(location.search).get('from');
+let sel = Math.max(0, GAMES.findIndex(g => g.id && g.id === fromId));
+if (fromId && history.replaceState){ try { history.replaceState(null, '', location.pathname); } catch(e){} }
 let launching = false;
 let credits = 99;
 let arcade = null;     // the 3D hall, if WebGL is available
@@ -379,7 +436,7 @@ function select(i, wrap){
   if (launching) return;
   const n = wrap ? (i + N) % N : Math.max(0, Math.min(N - 1, i));
   if (n === sel){ if (arcade) arcade.snap(); return; }
-  sel = n; store.set('arcade_sel', String(sel));
+  sel = n;
   sfxMove(); renderPanel(true);
   if (arcade) arcade.snap();
 }
@@ -767,7 +824,7 @@ function buildArcade(){
 //  BOOT — wait for the fonts so the marquees draw in the right type
 // ====================================================================
 async function fontsReady(){
-  const fams = new Set(["'Bebas Neue'", "'Black Ops One'", "'Cinzel Decorative'", "'VT323'"]);
+  const fams = new Set(["'Bebas Neue'", "'Black Ops One'", "'Cinzel Decorative'", "'Pixelify Sans'", "'VT323'"]);
   GAMES.forEach(g => fams.add(g.font));
   try {
     await Promise.race([

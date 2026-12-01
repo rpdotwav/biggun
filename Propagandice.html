@@ -253,6 +253,11 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 #record-reset-btn.confirm{ border-color:#ff6b5a; color:#ff6b5a; }
 #gameover-record-btn{ display:block; margin:0.7rem auto 0; background:none; border:1px solid var(--line); color:var(--bone-dim);
   font-family:'EB Garamond',serif; font-size:0.85rem; padding:0.4rem 0.9rem; border-radius:6px; cursor:pointer; }
+
+/* BIGGUN Arcade return button */
+.arcade-return{display:inline-flex; align-items:center; gap:0.25rem; text-decoration:none; background:#060a07; color:var(--amber-bright); border-color:var(--amber);}
+.arcade-return span[aria-hidden]{font-size:0.85rem;}
+.arcade-return.armed{background:#3a0d0c; border-color:#ff6b5a; color:#ff6b5a;}
 </style>
 </head>
 <body>
@@ -347,6 +352,7 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
     <span class="roll-counter" id="roll-counter">Roll 0/3</span>
   </div>
   <div id="topbar-actions">
+    <a id="arcade-return" class="deck-action-btn arcade-return" data-game="propagandice" href="index.html" aria-label="Back to the arcade"><span aria-hidden="true">🕹️</span><span class="ar-label">Arcade</span></a>
     <button id="record-btn" class="deck-action-btn" aria-label="Record">📊</button>
     <button id="howto-btn-ingame" class="deck-action-btn" aria-label="How to Play">❓</button>
     <button id="reset-btn" class="deck-action-btn">Reset</button>
@@ -1432,6 +1438,25 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
   function animate(){ renderScene(); requestAnimationFrame(animate); }
   requestAnimationFrame(animate);
   startCycle(1);
+})();
+</script>
+<script>
+/* BIGGUN Arcade: "Arcade" button. First tap asks "Leave?", second tap goes back to the hall. */
+(function(){
+  var a = document.getElementById('arcade-return'); if (!a) return;
+  var label = a.querySelector('.ar-label'), base = label.textContent, t = null;
+  a.href = 'index.html?from=' + encodeURIComponent(a.getAttribute('data-game'));
+  function disarm(){ a.classList.remove('armed'); label.textContent = base; clearTimeout(t); }
+  a.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (a.classList.contains('armed')) return;          // second tap: follow the link
+    e.preventDefault(); a.classList.add('armed'); label.textContent = 'Leave?';
+    clearTimeout(t); t = setTimeout(disarm, 2500);
+  });
+  ['pointerdown','pointerup','mousedown','touchstart','touchend'].forEach(function(ev){
+    a.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive:true });
+  });
+  window.addEventListener('pageshow', disarm);
 })();
 </script>
 </body>

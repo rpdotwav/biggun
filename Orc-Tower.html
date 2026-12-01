@@ -391,6 +391,17 @@ button{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border-rad
 @media (max-height:640px){
   .mtg-card.mini .mtg-card-text-box{ display:none; }
 }
+
+/* BIGGUN Arcade return button: beside the top bar on wide screens, just under it on narrow ones */
+.arcade-return{position:fixed; z-index:30; top:calc(max(0.6rem, env(safe-area-inset-top)) + 0.45rem); left:max(0.7rem, env(safe-area-inset-left));
+  display:inline-flex; align-items:center; gap:0.3rem; padding:0.4rem 0.65rem; border-radius:999px; line-height:1;
+  background:#0b120b; color:var(--amber-bright); border:1.5px solid var(--amber); box-shadow:0 4px 12px rgba(0,0,0,0.6);
+  font-family:'MedievalSharp',serif; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; text-decoration:none;
+  transition:transform 120ms ease, filter 120ms ease;}
+.arcade-return span[aria-hidden]{font-size:0.85rem; letter-spacing:0;}
+.arcade-return:active{transform:scale(0.95); filter:brightness(1.3);}
+.arcade-return.armed{background:var(--blood); border-color:var(--blood-bright); color:#ffe6e6;}
+@media (max-width:800px){ .arcade-return{top:calc(max(0.6rem, env(safe-area-inset-top)) + 3.4rem);} }
 </style>
 </head>
 <body>
@@ -1718,6 +1729,28 @@ button{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border-rad
 
   // test hook (harmless in normal play)
   window.__orcTower = { get S(){ return S; }, get ctx(){ return ctx; }, doFlip, doAct, newDeal, act, newState, mulberry32, canPlay };
+})();
+</script>
+
+<!-- BIGGUN Arcade return button -->
+<a id="arcade-return" class="arcade-return" data-game="orc-tower" href="index.html" aria-label="Back to the arcade"><span aria-hidden="true">🕹️</span><span class="ar-label">Arcade</span></a>
+<script>
+/* BIGGUN Arcade: "Arcade" button. First tap asks "Leave?", second tap goes back to the hall. */
+(function(){
+  var a = document.getElementById('arcade-return'); if (!a) return;
+  var label = a.querySelector('.ar-label'), base = label.textContent, t = null;
+  a.href = 'index.html?from=' + encodeURIComponent(a.getAttribute('data-game'));
+  function disarm(){ a.classList.remove('armed'); label.textContent = base; clearTimeout(t); }
+  a.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (a.classList.contains('armed')) return;          // second tap: follow the link
+    e.preventDefault(); a.classList.add('armed'); label.textContent = 'Leave?';
+    clearTimeout(t); t = setTimeout(disarm, 2500);
+  });
+  ['pointerdown','pointerup','mousedown','touchstart','touchend'].forEach(function(ev){
+    a.addEventListener(ev, function(e){ e.stopPropagation(); }, { passive:true });
+  });
+  window.addEventListener('pageshow', disarm);
 })();
 </script>
 </body>
