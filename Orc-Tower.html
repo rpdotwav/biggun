@@ -469,6 +469,8 @@ button{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border-rad
 
 <!-- ================= GAME UI ================= -->
 <div class="ui-layer" id="game-ui">
+  <!-- BIGGUN Arcade return button (lives in the game layer, so it only shows during play) -->
+  <a id="arcade-return" class="arcade-return" data-game="orc-tower" href="index.html" aria-label="Back to the arcade"><span aria-hidden="true">🕹️</span><span class="ar-label">Arcade</span></a>
   <div id="game-top">
     <div class="status-bar panel">
       <button class="nav-btn" id="home-btn" title="Back to the title screen"><span class="ni">🏰</span>Title</button>
@@ -1732,8 +1734,6 @@ button{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border-rad
 })();
 </script>
 
-<!-- BIGGUN Arcade return button -->
-<a id="arcade-return" class="arcade-return" data-game="orc-tower" href="index.html" aria-label="Back to the arcade"><span aria-hidden="true">🕹️</span><span class="ar-label">Arcade</span></a>
 <script>
 /* BIGGUN Arcade: "Arcade" button. First tap asks "Leave?", second tap goes back to the hall. */
 (function(){
