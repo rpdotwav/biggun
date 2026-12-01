@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Temple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=VT323&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=MedievalSharp&family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0c120d">
+<style>
+:root{
+  --night:#0c120d; --night-deep:#060a07;
+  --bone:#e8dfc4; --bone-dim:#b9ad8d;
+  --amber:#d99a3e; --amber-bright:#f0be6c;
+  --blood:#c8102e; --blood-dark:#7a0f1c;
+  --hit:#ff6b5a; --heal:#6fe08f; --gold:#f5d442;
+  --line:rgba(217,154,62,0.3); --line-soft:rgba(217,154,62,0.15);
+  --panel:rgba(6,10,7,0.74);
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;color:var(--bone);background:var(--night-deep)}
+body{font-family:'EB Garamond',Georgia,serif;font-size:17px;line-height:1.35;-webkit-tap-highlight-color:transparent;
+  height:100dvh;background:radial-gradient(circle at 50% 30%, #1a2219 0%, var(--night) 45%, var(--night-deep) 100%)}
+.cinzel{font-family:'Black Ops One',sans-serif;color:var(--bone-dim)}
+.n-good{color:var(--heal)}.n-bad{color:var(--hit)}
+[hidden]{display:none!important}
+
+/* ---------- the 3D scene fills the screen ---------- */
+#tray{position:fixed;inset:0;z-index:0;cursor:pointer;outline:none}
+#tray canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#tray::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%)}
+.tray-tags span{position:absolute;z-index:2;pointer-events:none;font-family:'Black Ops One',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--bone);background:rgba(6,10,7,.85);border:1px solid var(--line);border-radius:5px;padding:2px 8px;transform:translate(-50%,-100%)}
+.tray-tags .tag-heroes{border-color:var(--heal);color:var(--heal)}
+.tray-tags .tag-foes{border-color:var(--hit);color:var(--hit)}
+
+/* ---------- HUD overlay ---------- */
+.hud{position:fixed;inset:0;z-index:2;pointer-events:none;display:grid;gap:12px;
+  padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  grid-template-columns:270px minmax(0,1fr) 250px;grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"head head bar" "left mid right" "left stage right"}
+.hud > *{pointer-events:auto}
+.hud-head{grid-area:head;display:flex;align-items:center;gap:16px;flex-wrap:wrap;align-self:start;justify-self:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px 6px 14px}
+.hud-head h1{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:42px;letter-spacing:.05em;line-height:.95;white-space:nowrap;
+  color:#f2e8d5;-webkit-text-stroke:1.2px var(--blood);text-shadow:3px 3px 0 var(--blood-dark),0 0 26px rgba(200,16,30,.5)}
+.status{display:flex;gap:6px}
+.chip{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:6px;padding:3px 10px;display:flex;flex-direction:column;align-items:center;min-width:78px}
+.chip small{font-family:'Black Ops One',sans-serif;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-dim)}
+.chip span{font-family:'VT323',monospace;font-size:22px;line-height:1;color:var(--amber-bright);text-shadow:0 0 6px rgba(240,190,108,.5)}
+.chip.deep{border-color:rgba(255,107,90,.55)}
+.chip.deep span{color:var(--hit);text-shadow:0 0 6px rgba(255,107,90,.5)}
+
+.bar{grid-area:bar;align-self:start;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:flex-end;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.toggle{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--bone-dim);cursor:pointer;user-select:none;white-space:nowrap}
+.toggle input{accent-color:var(--amber);width:16px;height:16px;margin:0}
+.ghost{appearance:none;background:none;border:1px solid var(--line);color:var(--bone-dim);border-radius:6px;padding:4px 10px;font-family:'EB Garamond',serif;font-size:14px;cursor:pointer;white-space:nowrap}
+.ghost:hover,.ghost:active{background:rgba(217,154,62,.15);color:var(--bone)}
+.mob-only{display:none}
+
+h2.sec{margin:0 0 6px;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-bright)}
+h2.sec.red{color:var(--hit)}
+
+#heroesPanel{grid-area:left;align-self:start;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.heroes{display:grid;grid-template-columns:1fr;gap:8px}
+.card{background:linear-gradient(180deg,rgba(23,20,16,.88),rgba(13,11,8,.88));border:1px solid var(--line);border-radius:8px;padding:10px 11px;display:flex;flex-direction:column;gap:7px;transition:box-shadow .2s,border-color .2s}
+.card.active{border-color:var(--amber-bright);box-shadow:0 0 12px rgba(240,190,108,.3)}
+.card.down{opacity:.45;filter:grayscale(.7)}
+.card h3{margin:0;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:14px;color:var(--bone);display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
+.card h3 em{font-family:'EB Garamond',serif;font-style:italic;font-size:13px;color:var(--bone-dim)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.stats div{border:1px solid var(--line-soft);border-radius:4px;padding:1px 0;background:rgba(0,0,0,.25);line-height:1.1}
+.stats small{display:block;font-family:'Black Ops One',sans-serif;font-size:8px;letter-spacing:.04em;color:var(--bone-dim)}
+.stats b{font-family:'VT323',monospace;font-weight:400;font-size:20px;line-height:1;color:var(--amber-bright)}
+.hpbar{height:7px;background:rgba(0,0,0,.45);border:1px solid var(--line-soft);border-radius:4px;overflow:hidden}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#2f7d4a,var(--heal));box-shadow:0 0 6px rgba(111,224,143,.45);transition:width .35s}
+.foe .hpbar i{background:linear-gradient(90deg,#7a0f1c,var(--hit));box-shadow:0 0 6px rgba(255,107,90,.45)}
+.hpline{display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:1.1;color:var(--bone-dim)}
+.hpline b{font-family:'VT323',monospace;font-weight:400;color:var(--amber-bright);font-size:20px;line-height:1;text-shadow:0 0 6px rgba(240,190,108,.45)}
+.res{display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:0 7px;color:var(--bone);background:rgba(232,223,196,.05)}
+.pill.cond{font-weight:600;font-style:italic;color:var(--hit);border-color:rgba(255,107,90,.5)}
+.pill.zero{opacity:.35}
+
+.quest{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 11px}
+.quest ul{margin:0;padding:0;list-style:none;font-size:14px}
+.quest li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid var(--line-soft)}
+.quest li span:last-child{font-family:'VT323',monospace;font-size:18px;line-height:1.1;color:var(--bone-dim)}
+.quest li:last-child{border:none}
+.quest li.met, .quest li.met span:last-child{color:var(--heal)}
+.quest .inv{margin-top:6px;font-size:13px;color:var(--bone-dim);font-style:italic}
+
+#foesWrap{grid-area:right;align-self:start;max-height:100%;overflow:auto;scrollbar-width:none;
+  background:var(--panel);border:1px solid rgba(200,16,46,.35);border-radius:8px;padding:8px}
+.foegrid{display:grid;grid-template-columns:1fr;gap:6px}
+.foegrid.many{grid-template-columns:1fr 1fr}
+.foe{background:linear-gradient(180deg,rgba(36,18,17,.9),rgba(20,9,8,.9));border:1px solid rgba(200,16,46,.45);border-radius:6px;padding:6px 9px;display:flex;flex-direction:column;gap:4px}
+.foe.boss{border:2px solid var(--blood);box-shadow:0 0 14px rgba(200,16,30,.35)}
+.foe.dead{opacity:.3}
+.foe h4{margin:0;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:12px;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.foe.boss h4{color:var(--hit)}
+.foe .hpline{align-items:baseline;gap:6px}
+.foe .hpline b{color:var(--hit);text-shadow:0 0 6px rgba(255,107,90,.4);font-size:18px}
+.foe .meta{font-size:13px;color:var(--bone-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foe .meta.cond{color:var(--hit);font-style:italic}
+.foegrid.many .foe{padding:4px 6px;gap:2px}
+.foegrid.many .foe h4{font-size:10px}
+.foegrid.many .foe .hpline b{font-size:15px}
+.foegrid.many .foe .meta:not(.cond){display:none}
+.foegrid.many .hpbar{height:5px}
+
+/* ---------- the stage: prompt + roll readout + choices, bottom centre ---------- */
+.stage{grid-area:stage;justify-self:center;align-self:end;width:min(100%,640px);max-height:52vh;overflow:auto;scrollbar-width:none;
+  background:rgba(6,10,7,.84);border:1px solid var(--amber-bright);border-radius:10px;padding:12px 14px 14px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 30px rgba(240,190,108,.12)}
+.stage .prompt{font-family:'Black Ops One',sans-serif;font-size:18px;color:var(--amber-bright);letter-spacing:.02em}
+.stage .sub{font-size:15.5px;color:var(--bone-dim);max-width:580px}
+.stage .sub i{color:var(--bone)}
+.intro{display:block;text-align:left;font-size:15.5px;line-height:1.3}
+.stage .outcome{font-family:'Black Ops One',sans-serif;font-size:18px;color:var(--bone);min-height:1.4em}
+.stage .outcome.bad{color:var(--hit)} .stage .outcome.good{color:var(--heal)}
+.st-part{display:flex;flex-direction:column;align-items:center;gap:inherit;width:100%}
+.st-part:empty{display:none}
+#rollbar{display:flex;justify-content:center;min-height:34px;align-items:center}
+.tray-hint{font-family:'Black Ops One',sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
+  color:var(--gold);background:rgba(245,212,66,.08);border:1px solid var(--gold);border-radius:6px;padding:7px 14px;animation:flow 1.6s ease-in-out infinite}
+@keyframes flow{0%,100%{box-shadow:0 0 0 0 rgba(245,212,66,0)}50%{box-shadow:0 0 12px 3px rgba(245,212,66,.45)}}
+.tray-outcome{font-family:'Black Ops One',sans-serif;font-size:19px;color:var(--bone);border:1px solid var(--line);border-radius:8px;padding:3px 14px;background:rgba(0,0,0,.3)}
+.tray-outcome:empty,.tray-hint:empty{display:none}
+.tray-outcome.bad{color:var(--hit);border-color:rgba(255,107,90,.6)}
+.tray-outcome.good{color:var(--heal);border-color:rgba(111,224,143,.6)}
+
+.diebtn{appearance:none;border:none;background:none;cursor:pointer;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;font:inherit;touch-action:manipulation}
+.diebtn:disabled{cursor:default}
+.dice{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.die{width:80px;height:80px;display:grid;place-items:center;font-family:'Black Ops One',sans-serif;font-size:30px;color:#241705;
+  background:linear-gradient(160deg,var(--amber-bright),#c9a227);position:relative;transition:transform .15s}
+.die.sm{width:56px;height:56px;font-size:22px}
+.d4{clip-path:polygon(50% 4%,97% 92%,3% 92%);padding-top:22%}
+.d6{border-radius:12px}
+.d8{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.d10{clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.d20{clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+.d100{border-radius:50%}
+.diebtn:not(:disabled):hover .die{transform:scale(1.05)}
+.rolling .die{animation:shake .09s infinite alternate}
+@keyframes shake{from{transform:rotate(-8deg) scale(1.04)}to{transform:rotate(8deg) scale(.97)}}
+.tap{font-family:'Black Ops One',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.total{font-family:'VT323',monospace;font-size:26px;color:var(--amber-bright);text-shadow:0 0 6px rgba(240,190,108,.5)}
+
+.choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:620px}
+.choice{appearance:none;cursor:pointer;background:rgba(232,223,196,.08);border:1px solid var(--line);color:var(--bone);border-radius:6px;padding:9px 16px;
+  font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:15px;min-width:140px;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:2px}
+.choice small{font-family:'EB Garamond',serif;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--bone-dim)}
+.choice:hover{background:rgba(217,154,62,.15)}
+.choice:active{transform:translateY(1px)}
+.choice.primary{background:linear-gradient(180deg,var(--amber-bright),var(--amber));color:#241705;border-color:var(--amber);font-weight:700;
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+.choice.primary small{color:#4a3210}
+.choice.primary:hover{filter:brightness(1.07)}
+.choice.danger{border:2px solid var(--blood);color:#f2e8d5;background:rgba(200,16,46,.18);font-weight:700}
+.choice.danger:hover{background:rgba(200,16,46,.3)}
+.choice:disabled{opacity:.3;cursor:not-allowed}
+
+/* ---------- sheets ---------- */
+.overlay{position:fixed;inset:0;background:rgba(4,7,5,.88);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:1300}
+.overlay.on{display:flex}
+.sheet{background:linear-gradient(180deg,#171410,#0d0b08);border:2px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:760px;width:100%;padding:20px 22px;font-size:16px;color:var(--bone)}
+.sheet h3{font-family:'MedievalSharp',serif;font-weight:400;color:var(--amber-bright);font-size:19px;margin:16px 0 6px}
+.sheet h3:first-child{margin-top:0}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px}
+.sheet td,.sheet th{padding:4px 8px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+.sheet td:first-child{white-space:nowrap;font-weight:600;color:var(--amber-bright)}
+.sheet th{font-family:'Black Ops One',sans-serif;font-weight:400;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--bone-dim);border-bottom:1px solid var(--line)}
+.sheet b{color:var(--amber-bright)}
+.sheet .note{color:var(--bone-dim);font-style:italic}
+.sheet ul{margin:4px 0;padding-left:20px}
+.sheet.rules{max-width:520px}
+.sheet.rules h3{text-align:center}
+#closeRules,#closeQuest{margin:0 auto}
+.sheet.rules .lead{margin:4px 0 6px;line-height:1.35}
+.sheet .dl{list-style:none;padding:0;margin:0}
+.sheet .dl li{padding:5px 0;border-bottom:1px solid var(--line-soft);line-height:1.3}
+.sheet .dl li:last-child{border-bottom:none}
+.sheet .dl b{display:block;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--amber-bright)}
+#questOverlay{align-items:center}
+#questOverlay .sheet{max-width:420px;padding:16px}
+#questOverlay .quest{background:none;border:none;padding:0}
+
+/* ---------- title screen ---------- */
+/* Title screen: PropaganDICE poster layout in black, gold and red, with a d20 behind the title */
+#title-ui{position:fixed;inset:0;z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.1rem;padding:1rem;overflow:hidden;
+  background:radial-gradient(ellipse 65% 45% at 50% 38%, rgba(200,16,30,.30) 0%, transparent 60%),linear-gradient(180deg,#120607 0%,#070303 60%,#000 100%)}
+#title-ui.gone{display:none}
+#title-ui::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(232,190,90,.05) 1px, transparent 1px);background-size:5px 5px}
+#title-ui::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg at 50% 32%, rgba(232,190,90,.07) 0deg 3deg, transparent 3deg 18deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 32%, black 0%, transparent 62%);mask-image:radial-gradient(circle at 50% 32%, black 0%, transparent 62%)}
+.title-d20{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);pointer-events:none;width:min(78vw,380px);height:min(78vw,380px);opacity:.34}
+#title-ui > *:not(.title-d20){position:relative;z-index:1}
+#title-ui h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(3.4rem,16vw,6.4rem);letter-spacing:.05em;line-height:.95;margin:0;
+  color:#f3c95c;-webkit-text-stroke:2px #c8102e;text-shadow:5px 5px 0 #000,0 0 40px rgba(243,201,92,.35)}
+.title-tag{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.3em;color:#e0263f;font-size:.85rem;margin-top:-.6rem;text-shadow:0 0 4px #000,0 0 8px #000,1px 1px 0 #000}
+.title-buttons{display:flex;flex-direction:column;gap:.5rem;width:min(90vw,320px)}
+.title-buttons button{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-weight:700;border-radius:2px;padding:.65rem 1.2rem;font-size:.95rem;cursor:pointer;
+  background:linear-gradient(180deg,#f6d77a,#c99a2e);color:#140c02;border:none;box-shadow:0 6px 16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.45)}
+.title-buttons button.alt{background:rgba(0,0,0,.55);color:#f3c95c;border:2px solid #c8102e;box-shadow:none}
+.title-buttons button:active{transform:translateY(1px)}
+
+/* ---------- phones and narrow windows: stack top / bottom, dice in the middle ---------- */
+@media(max-width:999px){
+  .hud{gap:6px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"head" "left" "right" "mid" "stage" "bar";
+    padding:calc(6px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left))}
+  .hud-head{justify-self:stretch;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:4px 6px 4px 10px}
+  .hud-head h1{font-size:28px;-webkit-text-stroke:1px var(--blood);text-shadow:2px 2px 0 var(--blood-dark)}
+  .status{gap:4px}
+  .chip{min-width:0;padding:2px 7px}
+  .chip small{font-size:8px;letter-spacing:.03em}
+  .chip span{font-size:19px}
+  #heroesPanel{max-height:none;overflow:visible}
+  #heroesPanel .quest{display:none}
+  .heroes{grid-template-columns:1fr 1fr;gap:6px}
+  .card{padding:7px 8px;gap:5px}
+  .card h3{font-size:12.5px}
+  .card h3 em{display:none}
+  .stats{gap:3px}
+  .stats b{font-size:18px}
+  .hpline b{font-size:19px}
+  .pill{font-size:13px;padding:0 6px}
+  #foesWrap{max-height:none;overflow:visible;padding:5px;background:rgba(6,10,7,.6)}
+  #foesWrap h2.sec{display:none}
+  .foegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .foegrid.many{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .foe{padding:4px 6px;gap:2px}
+  .foe .hpline b{font-size:16px}
+  .foe .meta{font-size:12px}
+  .stage{width:100%;max-height:46vh;padding:9px 9px 11px;gap:6px}
+  .stage .prompt{font-size:16.5px}
+  .stage .sub{font-size:15px;line-height:1.28}
+  .intro{font-size:14.5px;line-height:1.26}
+  .choice{padding:9px 10px;font-size:14.5px;min-width:104px}
+  .choice small{font-size:13px}
+  .tray-outcome{font-size:16px}
+  .tray-hint{font-size:11px}
+  .bar{justify-content:center;flex-wrap:nowrap;padding:4px 6px;gap:6px;background:rgba(6,10,7,.6)}
+  .toggle{font-size:14px;gap:4px}
+  .ghost{font-size:14px;padding:3px 8px}
+  .lg{display:none}
+  .mob-only{display:inline-block}
+}
+@media(max-width:999px) and (max-height:700px){
+  .stats{display:none}
+}
+</style>
+</head>
+<body>
+<div id="title-ui">
+  <svg class="title-d20" viewBox="0 0 100 100" aria-hidden="true">
+    <polygon points="50,3 92,27 92,73 50,97 8,73 8,27" fill="#c8102e" fill-opacity=".55"/>
+    <polygon points="50,25 74,65 26,65" fill="#7a0f1c" fill-opacity=".6"/>
+    <g fill="none" stroke="#e8b84a" stroke-width="1.6" stroke-linejoin="round">
+      <polygon points="50,3 92,27 92,73 50,97 8,73 8,27"/>
+      <polygon points="50,25 74,65 26,65"/>
+      <path d="M50,3 L50,25 M92,27 L50,25 M8,27 L50,25 M92,27 L74,65 M92,73 L74,65 M8,27 L26,65 M8,73 L26,65 M50,97 L74,65 M50,97 L26,65"/>
+    </g>
+  </svg>
+  <h2>Dark Temple</h2>
+  <div class="title-tag">A One-Shot Dungeon Crawl</div>
+  <div class="title-buttons">
+    <button id="beginBtn">Begin</button>
+    <button class="alt" id="titleRulesBtn">How to Play</button>
+  </div>
+</div>
+
+<div id="tray" role="button" tabindex="0" aria-label="Roll the dice">
+  <div class="tray-tags" id="trayTags" hidden><span class="tag-foes">Foes</span><span class="tag-heroes">Heroes</span></div>
+</div>
+
+<div class="hud">
+  <header class="hud-head">
+    <h1>Dark Temple</h1>
+    <div class="status" id="status"></div>
+  </header>
+  <div class="bar">
+    <label class="toggle"><input type="checkbox" id="autoFoe"> <span>Auto<span class="lg">-roll</span> foes</span></label>
+    <label class="toggle"><input type="checkbox" id="autoAll"> <span>Auto<span class="lg">-roll</span> all</span></label>
+    <button class="ghost mob-only" id="questBtn">Quest</button>
+    <button class="ghost" id="rulesBtn">Rules</button>
+    <button class="ghost" id="newBtn">New game</button>
+  </div>
+  <aside id="heroesPanel">
+    <div class="heroes" id="heroes"></div>
+    <div class="quest" id="quest"></div>
+  </aside>
+  <div id="foesWrap" hidden>
+    <h2 class="sec red">The Foes</h2>
+    <div class="foegrid" id="foes"></div>
+  </div>
+  <div class="stage" id="stage">
+    <div id="stTop" class="st-part"></div>
+    <div id="rollbar" hidden><div class="tray-hint" id="trayHint"></div><div class="tray-outcome" id="trayOutcome" aria-live="polite"></div></div>
+    <div id="stBot" class="st-part"></div>
+  </div>
+</div>
+
+<div class="overlay" id="questOverlay">
+  <div class="sheet">
+    <div class="quest" id="quest2"></div>
+    <p style="text-align:center;margin:12px 0 0"><button class="choice primary" id="closeQuest">Close</button></p>
+  </div>
+</div>
+
+<div class="overlay" id="rules">
+  <div class="sheet rules">
+    <h3>Combat dice</h3>
+    <ul class="dl">
+      <li><b>d6 Initiative</b> Each side rolls. High goes first; heroes win ties.</li>
+      <li><b>d20 Attack</b> Add ATK. Meet the target's AC to hit.</li>
+      <li><b>Weapon die</b> Damage on a hit. Sword d8, mace d10, gargoyle d6, centaur &amp; priest d8.</li>
+      <li><b>Fray die</b> Hits even on a miss: 1 = 0, 2–5 = 1, 6+ = 2, to another foe if there is one. Cleric d6, Fighter d8.</li>
+      <li><b>Hidden d6</b> Foe picks a target: odd Cleric, even Fighter.</li>
+      <li><b>Priest's 7–8</b> Possesses the target for d4 turns. They attack their ally.</li>
+    </ul>
+    <h3>Tricks</h3>
+    <ul class="dl">
+      <li><b>Heal</b> d8+2 HP. Revives the fallen.</li>
+      <li><b>Daze</b> One foe loses d4 turns.</li>
+      <li><b>Holy rage</b> +2 ATK for d4 turns.</li>
+      <li><b>Smoke</b> Everyone but the Fighter −2 ATK for d4 turns.</li>
+      <li><b>Throwing star</b> Free extra hit for 3.</li>
+    </ul>
+    <h3>Exploring</h3>
+    <ul class="dl">
+      <li><b>d20 Room</b> 1–7 foes · 8–11 rest (+2 HP) · 12–14 trap · 15–17 treasure · 18–19 stranger · 20 foes + treasure.</li>
+      <li><b>d20 Trap</b> Add DEX to dodge, or take d4.</li>
+      <li><b>Room 5+</b> Deep: nastier foes, and they bring friends.</li>
+    </ul>
+    <h3>Win</h3>
+    <p class="lead">Search all 12 rooms and find evidence of black magic at the temple. Any one of these proves it:</p>
+    <ul class="dl">
+      <li>Slay the Satanic Priest.</li>
+      <li>Find the wand or the athame.</li>
+      <li>Gather 2 writings, pentacles or witnesses, in any mix.</li>
+    </ul>
+    <p class="lead">Both heroes down, you lose.</p>
+    <p style="text-align:center;margin-top:14px"><button class="choice primary" id="closeRules">Close</button></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const r = s => 1 + Math.floor(Math.random() * s);
+const half = n => Math.max(1, Math.ceil(n / 2));
+const sum = a => a.reduce((x, y) => x + y, 0);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+const FOES = {
+  g: {name:'Gargoyle', ac:11, hpN:1, hpS:4, atk:1, dmg:6},
+  c: {name:'Centaur', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
+  p: {name:'Satanic Priest', ac:15, hpN:1, hpS:8, hpMod:6, atk:3, dmg:8, boss:true}
+};
+const TREASURE = [[50,'Church relics','relics'],[75,'Esoteric writing','writings'],[90,'Pentacles','pentacles'],[95,'Athame','athame'],[100,'Wand','wand']];
+
+let S, GEN = 0;
+const DEEP_FROM = 5;               // rooms 1–4 shallow, room 5 onward deep
+const isDeep = () => S.room >= DEEP_FROM;
+
+function newState(){
+  return {
+    gen: ++GEN, room:0, active:null, combat:false, over:false,
+    heroes:[
+      {id:'cleric', name:'Elf Cleric', short:'Cleric', ac:16, dex:2, atk:1, hp:15, max:15, fray:6, wpn:8, wname:'sword', heal:2, myst:2, rage:2, poss:0, raged:0},
+      {id:'fighter', name:'Human Fighter', short:'Fighter', ac:17, dex:1, atk:2, hp:20, max:20, fray:8, wpn:10, wname:'mace', smoke:4, stars:2, poss:0, raged:0}
+    ],
+    foes:[], smoke:0,
+    q:{relics:0, writings:0, pentacles:0, athame:0, wand:0, witnesses:0, priest:false}
+  };
+}
+
+/* ---------- rendering ---------- */
+function render(){
+  $('status').innerHTML = `
+    <div class="chip"><small>Room</small><span>${S.room} / 12</span></div>
+    <div class="chip ${isDeep()?'deep':''}"><small>Depth</small><span>${isDeep()?'Deep':'Shallow'}</span></div>
+    <div class="chip"><small>Round</small><span>${S.combat? S.round : '—'}</span></div>`;
+
+  $('heroes').innerHTML = S.heroes.map(h => {
+    const pct = Math.max(0, h.hp / h.max * 100);
+    const res = h.id === 'cleric'
+      ? `<span class="pill ${h.heal?'':'zero'}">Heal ×${h.heal}</span><span class="pill ${h.myst?'':'zero'}">Daze ×${h.myst}</span><span class="pill ${h.rage?'':'zero'}">Rage ×${h.rage}</span>`
+      : `<span class="pill ${h.smoke?'':'zero'}">Smoke ×${h.smoke}</span><span class="pill ${h.stars?'':'zero'}">Stars ×${h.stars}</span>`;
+    const cond = (h.hp<=0?'<span class="pill cond">Down</span>':'') + (h.poss>0?`<span class="pill cond">Possessed ${h.poss}</span>`:'') + (S.smoke>0&&h.id!=='fighter'&&h.hp>0?`<span class="pill cond">Smoke −2</span>`:'') + (h.raged>0&&h.hp>0?`<span class="pill cond">Raging +2 (${h.raged})</span>`:'');
+    return `<div class="card ${S.active===h.id?'active':''} ${h.hp<=0?'down':''}">
+      <h3>${h.name}<em>1d${h.wpn} ${h.wname}</em></h3>
+      <div class="stats"><div><small>AC</small><b>${h.ac}</b></div><div><small>DEX</small><b>+${h.dex}</b></div><div><small>ATK</small><b>+${h.atk}</b></div><div><small>FRAY</small><b>d${h.fray}</b></div></div>
+      <div class="hpline"><span class="cinzel" style="font-size:11px;letter-spacing:.1em">HP</span><b>${Math.max(0,h.hp)} / ${h.max}</b></div>
+      <div class="hpbar"><i style="width:${pct}%"></i></div>
+      <div class="res">${res}${cond}</div>
+    </div>`;
+  }).join('');
+
+  const q = S.q, combo = q.writings + q.pentacles + q.witnesses;
+  const conds = [
+    [`2 of writings, pentacles, witnesses`, `${Math.min(combo,2)}/2`, combo>=2],
+    [`Satanic Priest defeated`, q.priest?'✓':'—', q.priest],
+    [`Found wand or athame`, (q.wand||q.athame)?'✓':'—', q.wand||q.athame]
+  ];
+  $('quest').innerHTML = $('quest2').innerHTML = `<h2 class="sec">Victory</h2>
+    <ul>
+      <li class="${S.room>=12?'met':''}"><span>Search 12 rooms</span><span>${Math.min(S.room,12)}/12</span></li>
+      ${conds.map(c=>`<li class="${c[2]?'met':''}"><span>${c[0]}</span><span>${c[1]}</span></li>`).join('')}
+    </ul>
+    <div class="inv">Relics ${q.relics} · Writings ${q.writings} · Pentacles ${q.pentacles} · Witnesses ${q.witnesses}${q.athame?' · Athame':''}${q.wand?' · Wand':''}</div>`;
+
+  const showFoes = S.foes.length > 0;
+  $('foesWrap').hidden = !showFoes;
+  $('foes').classList.toggle('many', S.foes.length > 6);
+  $('foes').innerHTML = S.foes.map(f => `<div class="foe ${f.boss?'boss':''} ${f.hp<=0?'dead':''}">
+    <div class="hpline"><h4>${f.boss && S.foes.length > 6 ? 'Priest' : f.label}</h4><b>${Math.max(0,f.hp)}/${f.max}</b></div>
+    <div class="hpbar"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div>
+    ${(() => { const c = [f.hp<=0?'Slain':'', f.hp>0&&f.daze>0?`Dazed ${f.daze}`:'', f.hp>0&&S.smoke>0?`Smoke −2 (${S.smoke})`:''].filter(Boolean).join(' · ');
+       return c ? `<div class="meta cond">${c}</div>` : `<div class="meta">AC ${f.ac} · +${f.atk}, 1d${f.dmg}</div>`; })()}
+  </div>`).join('');
+}
+
+// No visible log: keep short notes from outside combat to summarise each room.
+function log(text, cls=''){
+  if (!S || S.combat || cls === 'room') return;
+  (S.notes = S.notes || []).push(`<span class="n-${cls}">${text}</span>`);
+}
+
+/* ---------- interaction primitives ---------- */
+function isAuto(foe){ return $('autoAll').checked || (foe && $('autoFoe').checked); }
+const wait = ms => new Promise(res => setTimeout(res, ms));
+
+/* ---------- 3D scene: full-screen temple ruins with the dice on a stone dais (PropaganDICE-style) ---------- */
+const Tray = (() => {
+  const SPEED = 1;
+  const api = {ok:false, onFrame:null};
+  let host, renderer, scene, camera, dice = [], W = 1, H = 1, onDone = null;
+  // Orbiting camera, as in PropaganDICE: slow drift, drag to orbit, wheel / pinch to zoom.
+  let theta = 0.3, phi = 0.72, zoom = 1, dist = 18, setTheta = 0.3, shake = 0, lastT = performance.now();
+  const PHI_MIN = 0.3, PHI_MAX = 1.2, ZOOM_MIN = 0.6, ZOOM_MAX = 1.8, SP = 2.8;
+  let free = null;                    // screen rect not covered by the HUD: {l,t,r,b}
+  const flames = [];
+  const TYPES = {
+    d4:{sides:4,color:'#d99a3e',ink:'#241705',font:54},
+    d6:{sides:6,color:'#e8dfc4',ink:'#1a140e',font:130},
+    d8:{sides:8,color:'#2f7d4a',ink:'#f5f0e6',font:78,cy:10},
+    d10:{sides:10,color:'#5c6a6e',ink:'#f5f0e6',font:70,cy:22},
+    d10u:{sides:10,color:'#5c6a6e',ink:'#f5f0e6',font:76,cy:22,label:v=>String(v%10)},
+    'd%':{sides:10,color:'#3a3d42',ink:'#f0be6c',font:62,cy:22,label:v=>String((v%10)*10).padStart(2,'0')},
+    d12:{sides:12,color:'#a8221a',ink:'#f5f0e6',font:96},
+    d20:{sides:20,color:'#c9a227',ink:'#241705',font:66,cy:10}
+  };
+  const NUMFONT = '"Oswald", "Arial Narrow", sans-serif';
+  let UP, edgeMat;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const protos = {};
+  function facesFromGeometry(geo){
+    if(geo.index)geo=geo.toNonIndexed();
+    const pos=geo.attributes.position,faces=[];
+    for(let i=0;i<pos.count;i+=3){
+      const a=new THREE.Vector3().fromBufferAttribute(pos,i);
+      let b=new THREE.Vector3().fromBufferAttribute(pos,i+1);
+      let c=new THREE.Vector3().fromBufferAttribute(pos,i+2);
+      const n=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a)).normalize();
+      const cen=a.clone().add(b).add(c);
+      if(n.dot(cen)<0){n.negate();const t=b;b=c;c=t;}
+      let f=faces.find(f=>f.normal.dot(n)>0.999);
+      if(!f){f={normal:n,tris:[],verts:[]};faces.push(f);}
+      f.tris.push([a,b,c]);
+      [a,b,c].forEach(p=>{if(!f.verts.some(v=>v.distanceToSquared(p)<1e-8))f.verts.push(p);});
+    }
+    return faces;
+  }
+  function d10Faces(r){
+    const h=r,cs=Math.cos(Math.PI/5),a=h*(1-cs)/(1+cs);
+    const T=new THREE.Vector3(0,h,0),B=new THREE.Vector3(0,-h,0);
+    const U=[],L=[];
+    for(let k=0;k<5;k++){const au=k*2*Math.PI/5,al=au+Math.PI/5;
+      U.push(new THREE.Vector3(r*Math.cos(au),a,r*Math.sin(au)));
+      L.push(new THREE.Vector3(r*Math.cos(al),-a,r*Math.sin(al)));}
+    const faces=[];
+    function add(apex,quad){
+      let t1=[apex,quad[0],quad[1]],t2=[apex,quad[1],quad[2]];
+      const n=new THREE.Vector3().subVectors(t1[1],t1[0]).cross(new THREE.Vector3().subVectors(t1[2],t1[0])).normalize();
+      const cen=apex.clone().add(quad[0]).add(quad[1]).add(quad[2]);
+      if(n.dot(cen)<0){n.negate();t1=[t1[0],t1[2],t1[1]];t2=[t2[0],t2[2],t2[1]];}
+      faces.push({normal:n,tris:[t1,t2],verts:[apex,quad[0],quad[1],quad[2]],upRef:apex});
+    }
+    for(let k=0;k<5;k++){const k1=(k+1)%5;add(T,[U[k],L[k],U[k1]]);add(B,[L[k],U[k1],L[k1]]);}
+    return faces;
+  }
+  function faceTexture(type,face){
+    const S=256,cv=document.createElement('canvas');cv.width=cv.height=S;
+    const g=cv.getContext('2d'),T=TYPES[type];
+    g.fillStyle=T.color;g.fillRect(0,0,S,S);
+    const grd=g.createRadialGradient(S*.38,S*.32,8,S*.5,S*.5,S*.72);
+    grd.addColorStop(0,'rgba(255,255,255,.16)');grd.addColorStop(1,'rgba(0,0,0,.14)');
+    g.fillStyle=grd;g.fillRect(0,0,S,S);
+    g.fillStyle=T.ink;g.textAlign='center';g.textBaseline='middle';
+    if(type==='d4'){
+      g.font='700 '+T.font+'px '+NUMFONT;
+      face.corners.forEach(({uv,value})=>{
+        const x=uv.x*S,y=(1-uv.y)*S,dx=x-S/2,dy=y-S/2;
+        g.save();g.translate(S/2+dx*0.58,S/2+dy*0.58);g.rotate(Math.atan2(dx,-dy));g.fillText(String(value),0,2);g.restore();
+      });
+    }else{
+      const size=T.font,cy=S/2+(T.cy||0);
+      const txt=T.label?T.label(face.value):String(face.value);
+      g.font='700 '+size+'px '+NUMFONT;
+      g.fillText(txt,S/2,cy+size*0.04);
+      if(txt==='6'||txt==='9'){const w=size*0.4;g.fillRect(S/2-w/2,cy+size*0.43,w,Math.max(4,size*0.065));}
+    }
+    const tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;
+  }
+  function getProto(type){
+    if(protos[type])return protos[type];
+    const T=TYPES[type];let faces,radius;
+    switch(type){
+      case 'd4':radius=1.4;faces=facesFromGeometry(new THREE.TetrahedronGeometry(radius));break;
+      case 'd6':faces=facesFromGeometry(new THREE.BoxGeometry(1.45,1.45,1.45));radius=1.45*0.866;break;
+      case 'd8':radius=1.15;faces=facesFromGeometry(new THREE.OctahedronGeometry(radius));break;
+      case 'd10':case 'd10u':case 'd%':radius=1.1;faces=d10Faces(radius);break;
+      case 'd12':radius=1.15;faces=facesFromGeometry(new THREE.DodecahedronGeometry(radius));break;
+      default:radius=1.22;faces=facesFromGeometry(new THREE.IcosahedronGeometry(radius));
+    }
+    if(type==='d6'){faces.forEach(f=>{const v0=f.verts[0];let best=null,bd=Infinity;
+      f.verts.forEach(v=>{if(v===v0)return;const dd=v.distanceToSquared(v0);if(dd<bd){bd=dd;best=v;}});
+      f.upRef=v0.clone().add(best).multiplyScalar(0.5);});}
+    const verts=[];
+    faces.forEach(f=>f.verts.forEach(p=>{if(!verts.some(v=>v.distanceToSquared(p)<1e-8))verts.push(p);}));
+    if(type!=='d4'){let k=1;faces.forEach(f=>{if(f.value)return;f.value=k;
+      const o=faces.find(g=>!g.value&&g.normal.dot(f.normal)<-0.999);if(o)o.value=T.sides+1-k;k++;});}
+    const positions=[],normals=[],uvs=[];const geo=new THREE.BufferGeometry();
+    faces.forEach((f,fi)=>{
+      const n=f.normal;
+      const c=f.verts.reduce((s,p)=>s.add(p),new THREE.Vector3()).divideScalar(f.verts.length);
+      const up=(f.upRef||f.verts[0]).clone().sub(c);
+      up.sub(n.clone().multiplyScalar(up.dot(n))).normalize();
+      const right=new THREE.Vector3().crossVectors(up,n).normalize();
+      const R=Math.max.apply(null,f.verts.map(p=>p.distanceTo(c)));
+      const uvOf=p=>{const d=p.clone().sub(c);return new THREE.Vector2(0.5+d.dot(right)/(2*R),0.5+d.dot(up)/(2*R));};
+      f.upDir=up;
+      const start=positions.length/3;
+      f.tris.forEach(t=>t.forEach(p=>{positions.push(p.x,p.y,p.z);normals.push(n.x,n.y,n.z);const uv=uvOf(p);uvs.push(uv.x,uv.y);}));
+      geo.addGroup(start,f.tris.length*3,fi);
+      if(type==='d4')f.corners=f.verts.map(p=>({uv:uvOf(p),value:verts.findIndex(v=>v.distanceToSquared(p)<1e-8)+1}));
+    });
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geo.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+    const mats=faces.map(f=>{const t=faceTexture(type,f);return new THREE.MeshStandardMaterial({map:t,roughness:0.35,metalness:0.02,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0.24});});
+    const edges=new THREE.EdgesGeometry(geo,12);
+    const targets=type==='d4'?verts.map((v,i)=>({dir:v.clone().normalize(),value:i+1,up:null})):faces.map(f=>({dir:f.normal,value:f.value,up:f.upDir}));
+    return(protos[type]={geo,mats,edges,targets,verts,radius});
+  }
+
+  function makeDie(type){
+    const p=getProto(type);const obj=new THREE.Group();
+    const mesh=new THREE.Mesh(p.geo,p.mats);mesh.castShadow=true;mesh.receiveShadow=true;
+    obj.add(mesh);obj.add(new THREE.LineSegments(p.edges,edgeMat));scene.add(obj);
+    return{type,obj,p,value:null,anim:null,home:new THREE.Vector3(),jx:(Math.random()-.5)*.5,jz:(Math.random()-.5)*.5};
+  }
+  // Screen-aligned axes for a camera at angle th: right, and toward the camera (both on the ground plane).
+  const axRight = th => new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
+  const axToward = th => new THREE.Vector3(Math.sin(th), 0, Math.cos(th));
+
+  // Orientation that shows `value` face-up, upright for a viewer at camera angle yawBase.
+  function chooseOrientation(d,value,yawBase){
+    const pool=value==null?d.p.targets:d.p.targets.filter(t=>t.value===value);
+    const tg=pool[Math.floor(Math.random()*pool.length)]||d.p.targets[0];
+    const q=new THREE.Quaternion().setFromUnitVectors(tg.dir,UP);
+    let yaw;
+    if(tg.up){const u=tg.up.clone().applyQuaternion(q);yaw=Math.PI-Math.atan2(u.x,u.z)+(Math.random()-.5)*0.7;}
+    else yaw=Math.random()*Math.PI*2;
+    yaw+=yawBase;
+    const qf=new THREE.Quaternion().setFromAxisAngle(UP,yaw).multiply(q);
+    let minY=Infinity;d.p.verts.forEach(v=>{minY=Math.min(minY,v.clone().applyQuaternion(qf).y);});
+    return{qf,rest:-minY,value:tg.value};
+  }
+  function settle(d){const o=chooseOrientation(d,null,setTheta);d.qf=o.qf;d.rest=o.rest;d.obj.quaternion.copy(o.qf);d.obj.position.set(d.home.x,o.rest,d.home.z);}
+
+  // Rest spots on the dais, laid out in the camera's frame so a row of dice reads left to right.
+  function layoutHomes(corners){
+    const R=axRight(setTheta), C=axToward(setTheta), n=dice.length;
+    if(corners){
+      // Initiative: heroes' die front-left, foes' die back-right.
+      const a=(fAspect()>1.2)?2.5:1.8, b=1.7;
+      dice[0].home.copy(R.clone().multiplyScalar(-a).add(C.clone().multiplyScalar(b)));
+      dice[1].home.copy(R.clone().multiplyScalar(a).add(C.clone().multiplyScalar(-b)));
+      return;
+    }
+    // Up to three dice sit side by side; front-to-back rows would hide each other from this camera angle.
+    const cols=n<=3?n:Math.max(1,Math.min(n,Math.round(Math.sqrt(n*fAspect()*1.1))));
+    const rows=Math.ceil(n/cols);
+    dice.forEach((d,i)=>{const r=Math.floor(i/cols),c=i%cols;const inRow=r===rows-1?n-r*cols:cols;
+      const x=(c-(inRow-1)/2)*SP+d.jx, z=(r-(rows-1)/2)*SP*0.95+d.jz;
+      d.home.copy(R.clone().multiplyScalar(x).add(C.clone().multiplyScalar(z)));});
+  }
+  function freeRect(){ return free || {l:0,t:0,r:W,b:H}; }
+  function fAspect(){ const f=freeRect(); return Math.max(.3,(f.r-f.l)/Math.max(80,f.b-f.t)); }
+
+  // Distance that fits the dice into the part of the screen the HUD leaves open.
+  function fitDistance(){
+    const R=axRight(theta), C=axToward(theta);
+    let hw=3, hd=3;
+    if(dice.length){ hw=0; hd=0; dice.forEach(d=>{hw=Math.max(hw,Math.abs(d.home.dot(R)));hd=Math.max(hd,Math.abs(d.home.dot(C)));}); hw+=SP/2+0.6; hd+=SP/2+0.9; }
+    const f=freeRect(), fw=Math.max(80,f.r-f.l), fh=Math.max(80,f.b-f.t);
+    const tan=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+    const diceFit=Math.max(hd/(tan*fh/H), hw/(tan*fw/H))*1.2+3;
+    // Keep the whole dais (and some of the ruins around it) in view, as PropaganDICE does.
+    const daisFit=Math.max(6.6/(tan*fh/H), 4.8/(tan*fw/H))*1.12;
+    return Math.max(diceFit, daisFit);
+  }
+  function placeCamera(dt){
+    const target=fitDistance()*zoom;
+    dist += (target-dist)*Math.min(1,dt*4);
+    const s=Math.sin(phi);
+    camera.position.set(dist*s*Math.sin(theta), dist*Math.cos(phi), dist*s*Math.cos(theta));
+    if(shake>0.001){ camera.position.x+=(Math.random()-.5)*shake; camera.position.y+=(Math.random()-.5)*shake*.6; camera.position.z+=(Math.random()-.5)*shake; shake*=Math.exp(-6*dt); }
+    camera.lookAt(0,0,0);
+    // Shift the picture so the dais sits in the centre of the open area, not the centre of the screen.
+    const f=freeRect();
+    camera.setViewOffset(W,H,W/2-(f.l+f.r)/2,H/2-(f.t+f.b)/2,W,H);
+    scene.fog.near=dist*1.1; scene.fog.far=dist*3.4;
+  }
+
+  function throwDie(d,now,delay,quickThrow,far){
+    const o=chooseOrientation(d,d.target,setTheta);d.value=o.value;d.obj.visible=true;
+    const R=axRight(setTheta), C=axToward(setTheta);
+    const to=new THREE.Vector3(d.home.x,0,d.home.z);
+    const side=4+Math.random()*3, back=5+Math.random()*2.5;
+    const from=far?to.clone().add(R.clone().multiplyScalar(side)).add(C.clone().multiplyScalar(-back))
+                  :to.clone().add(R.clone().multiplyScalar(-side)).add(C.clone().multiplyScalar(back));
+    const dir=to.clone().sub(from);dir.y=0;dir.normalize();
+    const axis=new THREE.Vector3().crossVectors(UP,dir).add(new THREE.Vector3((Math.random()-.5)*.8,(Math.random()-.5)*.8,(Math.random()-.5)*.8)).normalize();
+    const quick=reduceMotion;
+    d.anim={t0:now+delay,dur:(quick?260:(quickThrow?800:1250+Math.random()*450))*SPEED,from,to,qf:o.qf,rest:o.rest,axis,
+      spin:(quick?0.4:(quickThrow?1.6:2.5+Math.random()*2))*Math.PI*2,h:quick?0.3:(quickThrow?1.4:1.6+Math.random()*1.2),R:d.p.radius*1.05};
+  }
+  function applyAnim(d,now){
+    const a=d.anim;let t=(now-a.t0)/a.dur;t=Math.min(1,Math.max(0,t));
+    const e=1-Math.pow(1-t,3);
+    d.obj.position.lerpVectors(a.from,a.to,e);
+    const lift=Math.max(0,a.R-a.rest)*(1-e);
+    const bounce=a.h*Math.pow(1-t,2)*Math.abs(Math.cos(t*Math.PI*3));
+    d.obj.position.y=a.rest+lift+bounce;
+    if(a.spin)d.obj.quaternion.setFromAxisAngle(a.axis,a.spin*(1-e)).multiply(a.qf);else d.obj.quaternion.copy(a.qf);
+    if(t>=1){d.anim=null;d.qf=a.qf;d.rest=a.rest;if(!reduceMotion)shake=Math.max(shake,0.12);}
+  }
+  function resize(){
+    const w=host.clientWidth,h=host.clientHeight;
+    if(w<2||h<2)return;
+    W=w;H=h;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
+  }
+  function loop(now){
+    const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
+    if(!reduceMotion && !dragging) theta+=dt*0.015;
+    let any=false;
+    dice.forEach(d=>{if(d.anim){applyAnim(d,now);any=any||!!d.anim;}});
+    flames.forEach((f,i)=>{const k=0.82+0.18*Math.sin(now*0.011+i*1.7)*Math.sin(now*0.0047+i);f.light.intensity=f.base*k;f.mesh.scale.set(1,0.85+0.3*k,1);});
+    if(W>1){placeCamera(dt);renderer.render(scene,camera);}
+    if(api.onFrame) api.onFrame();
+    if(!any&&onDone){const f=onDone;onDone=null;f();}
+    requestAnimationFrame(loop);
+  }
+
+  // ----- camera controls (drag to orbit; a drag doesn't count as a tap) -----
+  let dragging=false, lx=0, ly=0, moved=0, pinch=null;
+  function bindControls(cv){
+    cv.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;moved=0;});
+    window.addEventListener('pointermove',e=>{ if(!dragging)return; const dx=e.clientX-lx,dy=e.clientY-ly; lx=e.clientX;ly=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+      if(moved>6){ theta-=dx*0.0062; phi=Math.max(PHI_MIN,Math.min(PHI_MAX,phi-dy*0.0062)); } });
+    window.addEventListener('pointerup',()=>{dragging=false;});
+    window.addEventListener('pointercancel',()=>{dragging=false;});
+    host.addEventListener('click',e=>{ if(moved>8){ e.stopImmediatePropagation(); e.preventDefault(); } moved=0; },true);
+    cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,zoom+e.deltaY*0.0012));},{passive:false});
+    cv.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);moved=99;}},{passive:true});
+    cv.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      zoom=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,zoom*(pinch/d)));pinch=d;}},{passive:true});
+    cv.addEventListener('touchend',()=>{pinch=null;});
+  }
+
+  // ----- the temple ruins, in PropaganDICE's low-poly, flat-shaded style -----
+  function buildTemple(){
+    const g=new THREE.Group(), GY=-0.9, blobs=[];
+    const phong=c=>new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:0});
+    const tmp=new THREE.Object3D();
+    const inst=(geo,mat,ms)=>{ if(!ms.length)return; const m=new THREE.InstancedMesh(geo,mat,ms.length); ms.forEach((x,i)=>m.setMatrixAt(i,x)); m.instanceMatrix.needsUpdate=true; g.add(m); };
+    const mat=(x,y,z,sx,sy,sz,ry=0,rx=0,rz=0)=>{tmp.position.set(x,y,z);tmp.rotation.set(rx,ry,rz);tmp.scale.set(sx,sy,sz);tmp.updateMatrix();return tmp.matrix.clone();};
+
+    // Ground: worn flagstones and moss, gently uneven.
+    const gg=new THREE.PlaneGeometry(220,220,48,48), pa=gg.attributes.position, cols=[];
+    const cA=new THREE.Color(0x4a4a4e), cB=new THREE.Color(0x343a32);
+    for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i);pa.setZ(i,Math.sin(x*.9)*.04+Math.cos(y*1.1)*.04);
+      const c=cA.clone().lerp(cB,Math.abs(Math.sin(x*.21)*Math.cos(y*.17)));cols.push(c.r,c.g,c.b);}
+    gg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));gg.computeVertexNormals();
+    const ground=new THREE.Mesh(gg,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0}));
+    ground.rotation.x=-Math.PI/2;ground.position.y=GY;ground.receiveShadow=true;g.add(ground);
+
+    // The dais: two octagonal stone steps.
+    const top=new THREE.Mesh(new THREE.CylinderGeometry(5.4,5.7,0.9,8),phong(0x4a4950));
+    top.position.y=-0.45;top.receiveShadow=true;g.add(top);
+    const step=new THREE.Mesh(new THREE.CylinderGeometry(6.6,7.0,0.5,8),phong(0x3c3b42));
+    step.position.y=-0.65;step.receiveShadow=true;g.add(step);
+
+    // A ring of columns, some standing, some snapped off, with fallen drums.
+    const colMat=[phong(0x56555d),phong(0x48474f)], capMat=phong(0x3f3e46);
+    const colGeo=new THREE.CylinderGeometry(1,1.1,1,8), boxGeo=new THREE.BoxGeometry(1,1,1);
+    const colMs=[[],[]], capMs=[], drumMs=[];
+    for(let i=0;i<10;i++){
+      const a=i/10*Math.PI*2+0.2, r=11.5+Math.random()*1.5, x=Math.cos(a)*r, z=Math.sin(a)*r;
+      const broken=i%3===1, h=broken?1.4+Math.random()*2.2:7+Math.random()*2.5;
+      colMs[i%2].push(mat(x,GY+h/2,z,0.75,h,0.75,Math.random()));
+      capMs.push(mat(x,GY+0.25,z,2,0.5,2,a));
+      if(!broken) capMs.push(mat(x,GY+h+0.25,z,2.1,0.5,2.1,a));
+      else { const da=a+(Math.random()-.5)*.8, dr=r+2+Math.random()*2; drumMs.push(mat(Math.cos(da)*dr,GY+0.75,Math.sin(da)*dr,0.75,1.6,0.75,0,0,Math.PI/2)); blobs.push([Math.cos(da)*dr,Math.sin(da)*dr,2.6]); }
+      blobs.push([x,z,2.6]);
+    }
+    inst(colGeo,colMat[0],colMs[0]); inst(colGeo,colMat[1],colMs[1]); inst(boxGeo,capMat,capMs); inst(colGeo,colMat[1],drumMs);
+
+    // Rubble scattered through the nave.
+    const rubA=[], rubB=[];
+    for(let i=0;i<26;i++){
+      const a=Math.random()*Math.PI*2, r=8.5+Math.random()*24, s=0.5+Math.random()*1.1;
+      (Math.random()>.5?rubA:rubB).push(mat(Math.cos(a)*r,GY+s*0.35,Math.sin(a)*r,s*1.3,s*0.8,s,Math.random()*3,Math.random()*.3,Math.random()*.3));
+      blobs.push([Math.cos(a)*r,Math.sin(a)*r,s*2.2]);
+    }
+    inst(boxGeo,phong(0x5a5960),rubA); inst(boxGeo,phong(0x46454c),rubB);
+
+    // Broken walls on the horizon, and a few spires.
+    const wA=[], wB=[];
+    for(let i=0;i<18;i++){
+      const a=i/18*Math.PI*2+Math.random()*.2, r=34+Math.random()*10, w=4+Math.random()*6, h=6+Math.random()*14;
+      (Math.random()>.5?wA:wB).push(mat(Math.cos(a)*r,GY+h/2-0.5,Math.sin(a)*r,w,h,2+Math.random()*2,-a+Math.PI/2));
+    }
+    inst(boxGeo,phong(0x35373f),wA); inst(boxGeo,phong(0x40424a),wB);
+    const spireMat=phong(0x2e2f36);
+    [[0.9,40],[2.6,44],[4.1,38],[5.3,46]].forEach(([a,r])=>{
+      const x=Math.cos(a)*r, z=Math.sin(a)*r, h=14+Math.random()*8;
+      const t=new THREE.Mesh(new THREE.CylinderGeometry(2,2.5,h,8),spireMat); t.position.set(x,GY+h/2,z); g.add(t);
+      const c=new THREE.Mesh(new THREE.ConeGeometry(2.7,8+Math.random()*4,8),spireMat); c.position.set(x,GY+h+5,z); g.add(c);
+    });
+
+    // Braziers at the four corners of the dais: warm, flickering light like PropaganDICE's lamps.
+    const iron=phong(0x2a2c30), ironL=phong(0x3a3d42);
+    const flameMat=new THREE.MeshBasicMaterial({color:0xffb84d}), coreMat=new THREE.MeshBasicMaterial({color:0xfff0a0});
+    [1,3,5,7].forEach(k=>{
+      const a=k*Math.PI/4, r=8, x=Math.cos(a)*r, z=Math.sin(a)*r, b=new THREE.Group();
+      const foot=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.7,0.3,6),iron); foot.position.y=0.15; b.add(foot);
+      const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,2.4,6),iron); pole.position.y=1.5; b.add(pole);
+      const bowl=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.35,0.45,8),ironL); bowl.position.y=2.85; b.add(bowl);
+      const fl=new THREE.Group(); fl.position.y=3.05;
+      const outer=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.1,6),flameMat); outer.position.y=0.5; fl.add(outer);
+      const core=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.6,6),coreMat); core.position.y=0.3; fl.add(core);
+      b.add(fl);
+      const light=new THREE.PointLight(0xff9a3c,1.5,18,2); light.position.y=3.6; b.add(light);
+      flames.push({light,mesh:fl,base:1.5});
+      b.position.set(x,GY,z); g.add(b); blobs.push([x,z,1.6]);
+    });
+
+    // Soft blob shadows under props, as in PropaganDICE.
+    const bc=document.createElement('canvas');bc.width=bc.height=64;const bx=bc.getContext('2d');
+    const gr=bx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(5,5,5,0.55)');gr.addColorStop(1,'rgba(5,5,5,0)');bx.fillStyle=gr;bx.fillRect(0,0,64,64);
+    inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(bc),transparent:true,depthWrite:false}),
+      blobs.map(([x,z,s])=>mat(x,GY+0.03,z,s,s,1,0,-Math.PI/2)));
+    return g;
+  }
+
+  api.init = (el) => {
+    host = el;
+    if (typeof THREE === 'undefined') return false;
+    try {
+      renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+      if (!renderer.getContext()) return false;
+    } catch(e){ return false; }
+    UP = new THREE.Vector3(0,1,0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    host.prepend(renderer.domElement);
+    scene=new THREE.Scene();
+    scene.fog=new THREE.Fog(0x5e5a52,16,60);
+    camera=new THREE.PerspectiveCamera(38,1,0.1,300);
+    scene.add(new THREE.HemisphereLight(0x8a8f9a,0x1c1a18,0.8));
+    const moon=new THREE.DirectionalLight(0xdcdcd0,0.85);moon.position.set(6,15,7);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);
+    Object.assign(moon.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});moon.shadow.bias=-0.0008;moon.shadow.radius=4;scene.add(moon);
+    const fill=new THREE.DirectionalLight(0xffb84d,0.28);fill.position.set(-7,4,7);scene.add(fill);
+    scene.add(buildTemple());
+    edgeMat=new THREE.LineBasicMaterial({color:0x000000,transparent:true,opacity:0.35});
+    new ResizeObserver(resize).observe(host);
+    bindControls(renderer.domElement);
+    try { document.fonts && document.fonts.load('700 64px "Oswald"'); } catch(e){}
+    resize();
+    requestAnimationFrame(loop);
+    api.ok = true;
+    return true;
+  };
+  // list: [{type, value}] — places the dice at rest on the dais, ready to throw.
+  // opts.corners: initiative layout; opts.hidden: [bool,...] dice kept out of sight until thrown.
+  api.set = (list, opts={}) => {
+    if (onDone){ const f=onDone; onDone=null; f(); }
+    dice.forEach(d=>scene.remove(d.obj));
+    setTheta = theta;
+    dice = list.map((x,i) => { const d = makeDie(x.type); d.target = x.value; if (opts.hidden && opts.hidden[i]) d.obj.visible = false; return d; });
+    layoutHomes(!!opts.corners); dice.forEach(settle);
+  };
+  // Throws one die (by index); far = thrown in from the back of the table.
+  api.throwOne = (i, quick, far) => new Promise(res => {
+    throwDie(dice[i], performance.now(), 0, quick, far);
+    onDone = res;
+  });
+  // Throws all dice; resolves when every die has landed on its target value.
+  api.throwAll = (quick) => new Promise(res => {
+    const now = performance.now();
+    dice.forEach((d,k) => throwDie(d, now, k*55, quick));
+    onDone = res;
+  });
+  api.refresh = () => { if (host) resize(); };
+  api.setFree = (rect) => { free = rect; };
+  // Screen position (CSS px) of a point `lift` units above die i's resting spot.
+  api.project = (i, lift=0) => { camera.updateMatrixWorld(); const v = dice[i].home.clone().setY(lift).project(camera); return {x:(v.x+1)/2*W, y:(1-v.y)/2*H}; };
+  return api;
+})();
+
+// Map a game roll to the dice shown in the tray. d100 = tens die (00–90) + units die (0–9).
+function trayDice(sides, vals){
+  if (sides === 100){
+    const v = vals[0], tens = Math.floor(v/10) % 10, units = v % 10;
+    return [{type:'d%', value: tens || 10}, {type:'d10u', value: units || 10}];
+  }
+  return vals.map(v => ({type:'d'+sides, value:v}));
+}
+
+function setTop(prompt, sub){
+  $('stTop').innerHTML = `<div class="prompt">${prompt}</div>${sub?`<div class="sub">${sub}</div>`:''}`;
+}
+// The scene is always on screen; this only shows or hides the roll readout in the stage panel.
+function showTray(on){
+  $('trayTags').hidden = true; Tray.onFrame = null;
+  $('rollbar').hidden = !on;
+}
+
+// Pause on a roll's result so it can be read. Tapping the dice moves on early.
+function hold(auto, busy, el){
+  const ms = auto ? 1400 : (busy ? 2800 : 2300);
+  return new Promise(res => {
+    let t;
+    const done = () => { clearTimeout(t); el.removeEventListener('click', done); res(); };
+    t = setTimeout(done, ms);
+    setTimeout(() => el.addEventListener('click', done), 250);
+  });
+}
+
+// Roll n dice of `sides`. Resolves with array of results once tapped (or auto).
+function roll(prompt, n, sides, opts={}){
+  return rollSet(prompt, Array(n).fill(sides), opts);
+}
+
+// Roll a set of dice together (sides may differ, e.g. [20, 8, 6]).
+// opts: mod, sub, foe, judge(vals,total) -> [text, cls], readout(vals,total) -> {lbl, val}
+function rollSet(prompt, sidesList, opts={}){
+  const gen = S.gen;
+  const {mod=0, sub='', foe=false, judge=null, readout=null} = opts;
+  return new Promise(resolve => {
+    const vals = sidesList.map(sd => r(sd));
+    const n = vals.length, same = sidesList.every(x => x === sidesList[0]);
+    const label = (same ? `${n>1?n:''}d${sidesList[0]}` : sidesList.map(x=>'d'+x).join(' + '))
+      + (mod ? (mod>0?' + '+mod:' − '+(-mod)) : '');
+    const total = sum(vals) + mod;
+    const ro = readout ? readout(vals, total) : {lbl: (n>1||mod) ? 'Total' : 'Rolled', val: total};
+    setTop(prompt, sub);
+    let done = false;
+
+    if (Tray.ok){
+      showTray(true);
+      $('stBot').innerHTML = '';
+      const tray = $('tray'), hint = $('trayHint'), out = $('trayOutcome');
+      hint.textContent = 'Tap to roll ' + label; hint.hidden = false;
+      out.textContent = ''; out.className = 'tray-outcome';
+      Tray.set(sidesList.flatMap((sd,i) => trayDice(sd, [vals[i]])));
+      const go = async () => {
+        if (done || gen !== S.gen) return; done = true;
+        hint.hidden = true;
+        await Tray.throwAll(isAuto(foe));
+        if (gen !== S.gen) return;
+        if (judge){ const j = judge(vals, total); if (j){ out.innerHTML = j[0]; out.className = 'tray-outcome ' + (j[1]||''); } }
+        await hold(isAuto(foe), n > 1 && !same, tray);
+        if (gen !== S.gen) return;
+        resolve(vals);
+      };
+      tray.onclick = go;
+      tray.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
+      if (isAuto(foe)) setTimeout(go, 250);
+      return;
+    }
+
+    // Fallback when 3D isn't available: flat dice.
+    showTray(false);
+    const size = n > 2 ? 'sm' : '';
+    $('stBot').innerHTML = `
+      <button class="diebtn" id="dieBtn" aria-label="Roll ${label}">
+        <div class="dice">${sidesList.map(sd=>`<div class="die d${sd} ${size}">${sd===100?'%':sd}</div>`).join('')}</div>
+        <div class="tap">TAP TO ROLL ${label.toUpperCase()}</div>
+      </button>
+      <div class="outcome" id="outcome"></div>`;
+    const btn = $('dieBtn');
+    const go = async () => {
+      if (done || gen !== S.gen) return; done = true;
+      btn.disabled = true; btn.classList.add('rolling');
+      btn.querySelector('.tap').textContent = 'ROLLING…';
+      const dice = [...btn.querySelectorAll('.die')];
+      const t0 = Date.now(), dur = isAuto(foe) ? 220 : 520;
+      while (Date.now() - t0 < dur){ dice.forEach((d,i) => d.textContent = r(sidesList[i])); await wait(55); }
+      if (gen !== S.gen) return;
+      btn.classList.remove('rolling');
+      dice.forEach((d,i) => d.textContent = vals[i]);
+      btn.querySelector('.tap').outerHTML = `<div class="total">${readout ? `${ro.lbl} ${ro.val}` : (n>1||mod? `Total ${total}` : '')}</div>`;
+      if (judge){ const j = judge(vals, total); if (j){ const o=$('outcome'); o.innerHTML=j[0]; o.className='outcome '+(j[1]||''); } }
+      await hold(isAuto(foe), n > 1 && !same, btn);
+      if (gen !== S.gen) return;
+      resolve(vals);
+    };
+    btn.addEventListener('click', go);
+    if (isAuto(foe)) setTimeout(go, 220);
+  });
+}
+
+// Initiative: heroes' d6 lands near (front-left), then the foes' d6 is thrown in from the back (far-right).
+function rollInitiative(){
+  const gen = S.gen;
+  const hv = r(6), fv = r(6);
+  const verdict = () => `${hv} vs ${fv} · ${fv > hv ? 'Foes first!' : 'Heroes first'}`;
+  setTop(`Round ${S.round} — Initiative`, 'Best d6 goes first · ties go to the heroes');
+  if (!Tray.ok){
+    return (async () => {
+      const [a] = await roll('Initiative — heroes', 1, 6, {sub:'Best d6 goes first'});
+      const [b] = await roll('Initiative — foes', 1, 6, {foe:true, judge:x=>x[0]>a?['Foes strike first!','bad']:['Heroes act first','good']});
+      return [a, b];
+    })();
+  }
+  return new Promise(resolve => {
+    showTray(true);
+    $('stBot').innerHTML = '';
+    const tray = $('tray'), hint = $('trayHint'), out = $('trayOutcome'), tags = $('trayTags');
+    out.textContent = ''; out.className = 'tray-outcome';
+    tags.hidden = false;
+    Tray.set([{type:'d6', value:hv}, {type:'d6', value:fv}], {corners:true, hidden:[false, true]});
+    const placeTags = () => {
+      [['.tag-heroes',0],['.tag-foes',1]].forEach(([sel,i]) => {
+        const p = Tray.project(i, 2.4), el = tags.querySelector(sel);
+        el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
+      });
+    };
+    Tray.onFrame = placeTags;
+    let step = 0;
+    const finish = async () => {
+      out.textContent = verdict(); out.className = 'tray-outcome ' + (fv > hv ? 'bad' : 'good');
+      await hold(isAuto(true), true, tray);
+      tags.hidden = true; Tray.onFrame = null;
+      if (gen !== S.gen) return;
+      resolve([hv, fv]);
+    };
+    const go = async () => {
+      if (gen !== S.gen) return;
+      if (step === 0){
+        step = 1; hint.hidden = true;
+        await Tray.throwOne(0, isAuto(false), false);
+        if (gen !== S.gen) return;
+        out.textContent = `Heroes rolled ${hv}`; out.className = 'tray-outcome';
+        step = 2;
+        if (isAuto(true)) setTimeout(go, 450);
+        else { await wait(500); if (gen !== S.gen || step !== 2) return; out.textContent = ''; hint.textContent = "Tap to roll the foes' d6"; hint.hidden = false; }
+      } else if (step === 2){
+        step = 3; hint.hidden = true;
+        await Tray.throwOne(1, isAuto(true), true);
+        if (gen !== S.gen) return;
+        finish();
+      }
+    };
+    hint.textContent = "Tap to roll the heroes' d6"; hint.hidden = false;
+    tray.onclick = go;
+    tray.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
+    if (isAuto(false)) setTimeout(go, 250);
+  });
+}
+
+// Show choices; resolves with chosen value.
+function choose(prompt, options, sub=''){
+  const gen = S.gen;
+  return new Promise(resolve => {
+    setTop(prompt, sub);
+    showTray(false);
+    $('stBot').innerHTML = `<div class="choices">${options.map((o,i)=>`<button class="choice ${o.cls||''}" data-i="${i}" ${o.disabled?'disabled':''}>${o.label}${o.small?`<small>${o.small}</small>`:''}</button>`).join('')}</div>`;
+    $('stBot').querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+      if (gen !== S.gen) return;
+      resolve(options[+b.dataset.i].value);
+    }));
+  });
+}
+
+/* ---------- helpers ---------- */
+const liveHeroes = () => S.heroes.filter(h => h.hp > 0);
+const liveFoes = () => S.foes.filter(f => f.hp > 0);
+const partyDown = () => liveHeroes().length === 0;
+
+function hurtHero(h, d){
+  h.hp = Math.max(0, h.hp - d);
+  if (h.hp === 0){ h.poss = 0; log(`<b>${h.name}</b> falls!`, 'bad'); }
+}
+function hurtFoe(f, d){
+  if (d <= 0 || f.hp <= 0) return;
+  f.hp -= d;
+  if (f.hp <= 0){
+    f.hp = 0;
+    log(`<b>${f.label}</b> is slain.`, 'good');
+    if (f.boss){ S.q.priest = true; log('The Satanic Priest is defeated!', 'good'); }
+  }
+}
+
+/* ---------- game ---------- */
+async function game(){
+  S = newState();
+  render();
+  log('An elf cleric of the Church and a hired human fighter reach the Dark Temple on the edge of the moors.', 'dim');
+  await choose('The Dark Temple', [{label:'Enter the temple', value:1, cls:'primary'}],
+    '<span class="intro">You are an elf cleric sworn to the Church, sent with a hired human fighter to investigate an old temple on the edge of the moors. The locals call it the Dark Temple. Its bells have not rung in a hundred years, yet each night the villagers hear chanting, the grind of stone on stone, and hoofbeats where no horse should be.<br><span style="display:block;height:6px"></span>Rumor says the ruins have become a site for black magic. The Church wants the truth. Descend into the temple, search its halls, and gather proof of whether dark rites are truly afoot. Destroy any practitioners you come across.<i style="display:block;margin-top:8px">Some say a priest still keeps the altar below. Pray he is only a rumor.</i><span style="display:block;margin-top:8px;font-size:14px">Tap each die to roll it.</span></span>');
+
+  while (!S.over){
+    S.room++; S.notes = [];
+    render();
+    log(`Room ${S.room} — ${isDeep()?'Deep':'Shallow'}`, 'room');
+    if (S.room === DEEP_FROM) log('You descend deeper into the temple. Foes grow stronger and travel in company.', 'bad');
+    if (S.room === 12 && !S.facedPriest){
+      await choose('Room 12 — The Altar', [{label:'Face the Priest', value:1, cls:'danger'}],
+        '<i>Candles gutter around a blackened altar. The rumor was true: the Satanic Priest turns from his rite to face you.</i>');
+      log('The Satanic Priest awaits at the altar.', 'bad');
+      await encounter('p');
+      S.foes = []; S.combat = false; S.active = null; S.smoke = 0;
+      render();
+      if (partyDown()){ return defeat(); }
+      if (won()){ return victory(); }
+      await choose(`Room ${S.room} searched`, [{label:'Search on', small:'You still need a victory condition', value:1, cls:'primary'}], (S.notes||[]).join('<br>'));
+      continue;
+    }
+    const [rv] = await roll(`Room ${S.room}`, 1, 20, {
+      sub:'What lies within?',
+      judge:(v)=>[v[0]<=7?'Foes!':v[0]<=11?'An empty room — rest':v[0]<=14?'A trap!':v[0]<=17?'Treasure':v[0]<=19?'A stranger':'Foes guarding treasure!', v[0]<=7||(v[0]>=12&&v[0]<=14)||v[0]===20?'bad':'good']
+    });
+    if (rv <= 7){ log('Foes lurk here.', 'bad'); await encounter(); }
+    else if (rv <= 11){ emptyRoom(); }
+    else if (rv <= 14){ await trap(); }
+    else if (rv <= 17){ await treasure(); }
+    else if (rv <= 19){ await stranger(); }
+    else { log('Foes guard a hoard!', 'bad'); await encounter(); if (!partyDown()) await treasure(); }
+
+    S.foes = []; S.combat = false; S.active = null; S.smoke = 0;
+    render();
+
+    if (partyDown()){ return defeat(); }
+    if (won()){ return victory(); }
+    const label = S.room >= 12 ? 'Search on' : 'Next room';
+    const small = S.room === DEEP_FROM - 1 ? 'You descend into the deep' : (S.room >= 12 ? 'You still need a victory condition' : `${12 - S.room} rooms to go`);
+    await choose(`Room ${S.room} searched`, [{label, small, value:1, cls:'primary'}], (S.notes||[]).join('<br>'));
+  }
+}
+
+function won(){
+  const q = S.q;
+  return S.room >= 12 && ((q.writings + q.pentacles + q.witnesses) >= 2 || q.priest || q.wand || q.athame);
+}
+
+async function encounter(forced){
+  const deep = isDeep();
+  let type = forced;
+  if (!type){
+    const [v] = await roll(`Who stirs in the dark?`, 1, 12, {
+      sub:`Foes Encountered — ${deep?'Deep':'Shallow'} column`, foe:true,
+      judge:(x)=>{ const t = pickFoeType(x[0], deep); return [FOES[t].name + (t==='p'?'!':''), 'bad']; }
+    });
+    type = pickFoeType(v, deep);
+  }
+  if (type === 'p') S.facedPriest = true;
+  const groups = [];
+  if (type === 'g'){
+    const [n] = await roll('How many gargoyles?', 1, 6, {foe:true, judge:x=>[`${x[0]} gargoyle${x[0]>1?'s':''}`,'bad']});
+    groups.push(['g', n]);
+  } else if (type === 'c'){
+    const [n] = await roll('How many centaurs?', 1, 6, {sub:'1d6 ÷ 2, rounded up', foe:true, judge:x=>[`${half(x[0])} centaur${half(x[0])>1?'s':''}`,'bad']});
+    groups.push(['c', half(n)]);
+    if (deep){ const [ch] = await roll('Gargoyles with them?', 1, 6, {sub:'Join on 4–6', foe:true, judge:x=>x[0]>=4?['Gargoyles swoop in!','bad']:['They come alone','good']});
+    if (ch >= 4){ const [m] = await roll('How many gargoyles?', 1, 6, {sub:'1d3 (d6 ÷ 2, rounded up)', foe:true, judge:x=>[`${half(x[0])} gargoyle${half(x[0])>1?'s':''}`,'bad']}); groups.push(['g', half(m)]); } }
+  } else {
+    groups.push(['p', 1]);
+    if (deep){
+    // Deep: a chance (4–6) of centaurs and of gargoyles at the Priest's side, in their usual numbers.
+    const [c1] = await roll('Centaurs at the Priest\'s side?', 1, 6, {sub:'Join on 4–6', foe:true, judge:x=>x[0]>=4?['Centaurs stamp forward!','bad']:['No centaurs','good']});
+    if (c1 >= 4){ const [m1] = await roll('How many centaurs?', 1, 6, {sub:'1d6 ÷ 2, rounded up', foe:true, judge:x=>[`${half(x[0])} centaur${half(x[0])>1?'s':''}`,'bad']}); groups.push(['c', half(m1)]); }
+    const [c2] = await roll('Gargoyles in the rafters?', 1, 6, {sub:'Join on 4–6', foe:true, judge:x=>x[0]>=4?['Gargoyles descend!','bad']:['No gargoyles','good']});
+    if (c2 >= 4){ const [m2] = await roll('How many gargoyles?', 1, 6, {sub:'1d6', foe:true, judge:x=>[`${x[0]} gargoyle${x[0]>1?'s':''}`,'bad']}); groups.push(['g', m2]); }
+    }
+  }
+
+  // build foes and roll their HP
+  S.foes = [];
+  for (const [t, n] of groups){
+    const def = FOES[t];
+    for (let i = 0; i < n; i++){
+      // HP rolled behind the scenes with the foe's dice (gargoyle 1d6, centaur 2d6, priest 1d8+6).
+      const hp = sum(Array.from({length:def.hpN}, () => r(def.hpS))) + (def.hpMod || 0);
+      const label = n > 1 ? `${def.name} ${String.fromCharCode(65+i)}` : def.name;
+      S.foes.push({...def, label, hp, max:hp, daze:0});
+    }
+  }
+  log('You face: ' + S.foes.map(f => `${f.label} (${f.hp} HP)`).join(', ') + '.', 'bad');
+  render();
+  await combat();
+}
+
+function pickFoeType(v, deep){
+  if (deep) return v <= 4 ? 'g' : v <= 9 ? 'c' : 'p';
+  return v <= 6 ? 'g' : v <= 11 ? 'c' : 'p';
+}
+
+async function combat(){
+  S.combat = true; S.round = 0; S.smoke = 0;
+  while (liveFoes().length && !partyDown()){
+    S.round++; S.active = null; render();
+    // Initiative is rolled fresh at the start of every round.
+    const [hv, fv] = await rollInitiative();
+    const heroesFirst = hv >= fv;
+    log(`Round ${S.round} initiative: heroes ${hv}, foes ${fv}. ${heroesFirst?'Heroes':'Foes'} go first.`);
+    if (heroesFirst){ await heroPhase(); if (liveFoes().length) await foePhase(); }
+    else { await foePhase(); if (!partyDown()) await heroPhase(); }
+  }
+  S.active = null; S.combat = false;
+  S.heroes.forEach(h => h.raged = 0);
+  if (!partyDown()) log('The room falls quiet. Victory in battle.', 'good');
+  render();
+}
+
+async function heroPhase(){
+  for (const h of S.heroes){
+    if (!liveFoes().length || partyDown()) return;
+    if (h.id === 'fighter' && S.smoke > 0){
+      S.smoke--; render();
+    }
+    if (h.hp <= 0) continue;
+    S.active = h.id; render();
+    const raging = h.raged > 0;   // holy rage counts down over the raged hero's own turns
+    if (h.poss > 0){
+      await possessedTurn(h);
+      h.poss--;
+    } else {
+      await heroTurn(h);
+    }
+    if (raging && h.raged > 0) h.raged--;
+    render();
+  }
+  S.active = null;
+}
+
+// A possessed hero turns their weapon on their ally (no fray). If the ally is down, they only writhe.
+async function possessedTurn(h){
+  const ally = S.heroes.find(x => x !== h);
+  const left = `${h.poss} turn${h.poss>1?'s':''} of possession left`;
+  if (!ally || ally.hp <= 0){
+    await choose(`${h.name} is possessed!`, [{label:'Struggle…', value:1}], `With no one beside them, they writhe and cannot act. (${left})`);
+    log(`${h.name} writhes under possession.`, 'bad');
+    return;
+  }
+  const atk = heroAtk(h);
+  const [d, dm] = await rollSet(`${h.name} is possessed and attacks ${ally.name}!`, [20, h.wpn], {
+    foe:true,
+    sub:`d20 ${atkText(h)} vs AC ${ally.ac} · d${h.wpn} ${h.wname} · ${left}`,
+    readout: v => ({lbl:'To hit', val: v[0] + atk}),
+    judge: v => v[0] + atk >= ally.ac ? [`Hit! ${v[1]} dmg to ${ally.short}`, 'bad'] : ['Miss!', 'good']
+  });
+  if (d + atk >= ally.ac){
+    log(`Possessed, ${h.name} strikes ${ally.name} for <b>${dm}</b>.`, 'bad');
+    hurtHero(ally, dm);
+  } else log(`Possessed, ${h.name} swings at ${ally.name} and misses.`, 'dim');
+  render();
+}
+
+async function heroTurn(h, starThrown = false){
+  const opts = [{label:`Attack`, small:`1d${h.wpn} ${h.wname}`, value:'atk', cls:'primary'}];
+  if (h.id === 'cleric'){
+    const needs = S.heroes.some(x => x.hp < x.max);
+    opts.push({label:'Heal', small:`1d8+2 · ${h.heal} left`, value:'heal', disabled: !h.heal || !needs});
+    opts.push({label:'Daze', small:`stun a foe · ${h.myst} left`, value:'myst', disabled: !h.myst});
+    opts.push({label:'Holy rage', small:`+2 ATK · ${h.rage} left`, value:'rage', disabled: !h.rage});
+  } else {
+    opts.push({label:'Smoke bomb', small:`−2 ATK to others · ${h.smoke} left`, value:'smoke', disabled: !h.smoke || S.smoke > 0});
+    if (!starThrown) opts.push({label:'Throwing star', small:`auto-hit · 3 dmg · ${h.stars} left`, value:'star', disabled: !h.stars});
+  }
+  const a = await choose(`${h.name}'s turn`, opts, starThrown || '');
+
+  if (a === 'star'){
+    // A bonus attack that always hits for a flat 3 damage; then the Fighter still takes their turn.
+    const t = await pickFoe('Throw a star at…');
+    h.stars--;
+    log(`${h.name}'s star strikes ${t.label} for <b>3</b>.`);
+    hurtFoe(t, 3);
+    render();
+    if (!liveFoes().length) return;
+    return heroTurn(h, `Star hits ${t.label} for 3${t.hp <= 0 ? ' — slain!' : ` (${t.hp} HP left)`}. Now take your turn.`);
+  }
+
+  if (a === 'atk'){
+    const t = await pickFoe(`${h.name} attacks…`);
+    const others = liveFoes().filter(f => f !== t);
+    const ft = others.length ? others.sort((a,b)=>a.hp-b.hp)[0] : t;
+    const atk = heroAtk(h);
+    const [d, dm, fr] = await rollSet(`${h.name} attacks ${t.label}`, [20, h.wpn, h.fray], {
+      sub: `d20 ${atkText(h)} vs AC ${t.ac} · d${h.wpn} ${h.wname} · d${h.fray} fray${ft !== t ? ' → ' + ft.label : ''}`,
+      readout: v => ({lbl:'To hit', val: v[0] + atk}),
+      judge: v => {
+        const hit = v[0] + atk >= t.ac, fd = frayDmg(v[2]);
+        return [`${hit ? `Hit! ${v[1]} dmg` : 'Miss'} · Fray ${fd}`, hit ? 'good' : 'bad'];
+      }
+    });
+    if (d + atk >= t.ac){
+      log(`${h.name} hits ${t.label} for <b>${dm}</b>.`);
+      hurtFoe(t, dm);
+    } else log(`${h.name} misses ${t.label}.`, 'dim');
+    const fd = frayDmg(fr);
+    if (fd && ft.hp > 0){ log(`Fray: ${fd} to ${ft.label}.`); hurtFoe(ft, fd); }
+    render();
+  } else if (a === 'heal'){
+    const cands = S.heroes.filter(x => x.hp < x.max);
+    const target = cands.length === 1 ? cands[0] : await choose('Heal whom?', cands.map(x => ({label:x.name, small:`${x.hp}/${x.max} HP${x.hp<=0?' · down':''}`, value:x})));
+    const [v] = await roll(`Healing ${target.name}`, 1, 8, {mod:2, judge:(x,tot)=>[`+${tot} HP`,'good']});
+    const was = target.hp; target.hp = Math.min(target.max, target.hp + v + 2); h.heal--;
+    log(`${h.name} heals ${target.name} for ${target.hp - was}${was<=0?' — back on their feet!':''}.`, 'good');
+  } else if (a === 'myst'){
+    const t = await pickFoe('Daze which foe?');
+    const [v] = await roll(`Daze ${t.label}`, 1, 4, {sub:'Dazed for 1d4 turns', judge:x=>[`Dazed ${x[0]} turn${x[0]>1?'s':''}`,'good']});
+    t.daze = v; h.myst--;
+    log(`${t.label} is dazed for ${v} turn${v>1?'s':''}.`, 'good');
+  } else if (a === 'rage'){
+    const cands = liveHeroes();
+    const target = cands.length === 1 ? cands[0] : await choose('Holy rage on whom?', cands.map(x => ({label:x.name, small:`ATK +${x.atk} → +${x.atk+2}${x.raged>0?` · raging ${x.raged}`:''}`, value:x})));
+    const [v] = await roll(`Holy rage on ${target.name}`, 1, 4, {sub:'+2 ATK for their next 1d4 turns', judge:x=>[`+2 ATK for ${x[0]} turn${x[0]>1?'s':''}`,'good']});
+    target.raged = v; h.rage--;
+    log(`Holy rage fills ${target.name}: +2 ATK for ${v} turn${v>1?'s':''}.`, 'good');
+  } else if (a === 'smoke'){
+    const [v] = await roll('Smoke bomb!', 1, 4, {sub:'Everyone but the Fighter attacks at −2 for 1d4 turns', judge:x=>[`−2 ATK for ${x[0]} turn${x[0]>1?'s':''}`,'good']});
+    S.smoke = v; h.smoke--;
+    log(`Smoke fills the room — everyone but the Fighter attacks at −2 for ${v} turn${v>1?'s':''}.`, 'good');
+  }
+  render();
+}
+
+// A hero's attack bonus right now: base ATK, +2 holy rage, −2 smoke (Cleric only).
+const heroAtk = h => h.atk + (h.raged > 0 ? 2 : 0) - smokePenalty(h.id);
+const atkText = h => `+ ${h.atk}${h.raged > 0 ? ' + 2 rage' : ''}${smokePenalty(h.id) ? ' − 2 smoke' : ''}`;
+// Smoke bomb: −2 ATK for everyone except the Fighter who threw it.
+const smokePenalty = who => (S.smoke > 0 && who !== 'fighter') ? 2 : 0;
+const frayDmg = v => v === 1 ? 0 : v <= 5 ? 1 : 2;
+
+async function pickFoe(prompt){
+  const fs = liveFoes();
+  if (fs.length === 1) return fs[0];
+  return choose(prompt, fs.map(f => ({label:f.label, small:`${f.hp} HP · AC ${f.ac}`, value:f, cls:f.boss?'danger':''})));
+}
+
+async function foePhase(){
+  S.active = null; render();
+  for (const f of S.foes){
+    if (f.hp <= 0 || partyDown()) continue;
+    if (f.daze > 0){ log(`${f.label} is dazed and does nothing.`, 'dim'); f.daze--; render(); continue; }
+    const tv = r(6); // target chosen behind the scenes: odd = Cleric, even = Fighter
+    // Foes leave a possessed hero alone; they go after whoever else is standing.
+    const valid = liveHeroes().filter(h => h.poss <= 0);
+    if (!valid.length){ log(`${f.label} circles the possessed hero but holds back.`, 'dim'); continue; }
+    let target = S.heroes[tv % 2 ? 0 : 1];
+    if (!valid.includes(target)) target = valid[0];
+    const fatk = f.atk - smokePenalty('foe');
+    const [a, dm] = await rollSet(`${f.label} attacks ${target.name}`, [20, f.dmg], {
+      foe:true,
+      sub:`d20 + ${f.atk}${fatk !== f.atk ? ' − 2 smoke' : ''} vs AC ${target.ac} · d${f.dmg} damage${f.boss ? ' · above 6 possesses' : ''}`,
+      readout: v => ({lbl:'To hit', val: v[0] + fatk}),
+      judge: v => v[0] + fatk >= target.ac
+        ? [`Hit! ${v[1]} dmg${f.boss && v[1] > 6 ? ' — possession!' : ''}`, 'bad']
+        : ['Miss!', 'good']
+    });
+    if (a + fatk >= target.ac){
+      log(`${f.label} hits ${target.name} for <b>${dm}</b>.`, 'bad');
+      hurtHero(target, dm);
+      if (f.boss && dm > 6 && target.hp > 0){
+        const [p] = await roll(`${target.name} is possessed!`, 1, 4, {foe:true, sub:'For 1d4 turns', judge:x=>[`${x[0]} turn${x[0]>1?'s':''}`,'bad']});
+        target.poss = p;
+        log(`${target.name} is possessed for ${p} turn${p>1?'s':''}!`, 'bad');
+      }
+    } else log(`${f.label} misses ${target.name}.`, 'dim');
+    render();
+  }
+}
+
+async function trap(){
+  log('A trap!', 'bad');
+  const tdie = isDeep() ? 8 : 4;   // shallow 1d4+8, deep 1d8+8
+  const [v] = await roll('A trap springs!', 1, tdie, {mod:8, sub:`Score to beat: 1d${tdie} + 8 (${isDeep()?'deep':'shallow'})`, foe:true, judge:(x,t)=>[`Beat ${t}`,'bad']});
+  const dc = v + 8;
+  for (const h of liveHeroes()){
+    S.active = h.id; render();
+    const [s] = await roll(`${h.name} dodges`, 1, 20, {mod:h.dex, sub:`d20 + DEX, beat ${dc}`, judge:(x,t)=>t>dc?['Safe!','good']:['Caught!','bad']});
+    if (s + h.dex > dc) log(`${h.name} avoids the trap (${s+h.dex} vs ${dc}).`, 'good');
+    else {
+      const [d] = await roll(`${h.name} takes damage`, 1, 4, {foe:true, judge:x=>[`${x[0]} damage`,'bad']});
+      log(`${h.name} is caught by the trap for <b>${d}</b> damage.`, 'bad');
+      hurtHero(h, d);
+    }
+    render();
+  }
+  S.active = null;
+}
+
+// An empty room lets the party catch its breath: each standing hero recovers up to 2 HP (never above max).
+function emptyRoom(){
+  const gains = liveHeroes().map(h => { const was = h.hp; h.hp = Math.min(h.max, h.hp + 2); return [h, h.hp - was]; });
+  log('The room is empty. You catch your breath in the dust and silence.', 'dim');
+  const healed = gains.filter(g => g[1] > 0);
+  if (healed.length) log(healed.map(([h,d]) => `${h.short} +${d} HP`).join(' · '), 'good');
+  render();
+}
+
+async function treasure(){
+  const [v] = await roll('Treasure!', 1, 100, {sub:'What do you find?', judge:x=>[TREASURE.find(t=>x[0]<=t[0])[1],'good']});
+  const t = TREASURE.find(t => v <= t[0]);
+  S.q[t[2]]++;
+  log(`Found: <b>${t[1]}</b>.`, 'good');
+  render();
+  if (t[2] === 'relics') await relicPrayer();
+}
+
+// Church relics: the Cleric prays and rolls d6 to learn another spell (1–2 heal, 3–4 daze, 5–6 holy rage). No cap.
+async function relicPrayer(title = 'The Cleric prays over the relics'){
+  const c = S.heroes[0];
+  if (c.hp <= 0) return;
+  const spells = [['heal','Heal'],['myst','Daze'],['rage','Holy rage']];
+  const [v] = await roll(title, 1, 6, {
+    sub:'1–2 heal · 3–4 daze · 5–6 holy rage',
+    judge: x => [`+1 ${spells[Math.floor((x[0]-1)/2)][1]}`, 'good']
+  });
+  const [k, n] = spells[Math.floor((v-1)/2)];
+  c[k]++;
+  log(`The prayer grants the Cleric another ${n.toLowerCase()} (now ${c[k]}).`, 'good');
+  render();
+}
+
+async function stranger(){
+  const [v] = await roll('A stranger in the shadows', 1, 6, {judge:x=>[x[0]<=2?'Startled villager — drops something':x[0]<=4?'Lost ascetic — +1 heal':'A cleric — a witness!','good']});
+  if (v <= 2){ log('A startled villager bolts into the dark, dropping something as they run.', 'dim'); render(); await treasure(); return; }
+  if (v <= 4){ S.heroes[0].heal++; log('You aid a lost ascetic, who blesses the Cleric: +1 heal.', 'good'); render(); return; }
+  S.q.witnesses++; log('A fellow cleric has seen the rites with their own eyes. They will bear witness.', 'good');
+  render();
+  await relicPrayer('The Cleric prays with the witness');
+}
+
+async function defeat(){
+  S.over = true; render();
+  log('Both heroes have fallen. The Dark Temple keeps its secrets.', 'bad');
+  const go = await choose('The temple claims you', [{label:'Try again', value:1, cls:'primary'}], `You fell in room ${S.room}.`);
+  if (go) game();
+}
+async function victory(){
+  S.over = true; render();
+  const q = S.q, why = [];
+  if (q.priest) why.push('the Satanic Priest is defeated');
+  if (q.wand || q.athame) why.push(`you hold the ${[q.wand&&'wand', q.athame&&'athame'].filter(Boolean).join(' and ')}`);
+  if (q.writings + q.pentacles + q.witnesses >= 2) why.push('you carry proof of dark rites');
+  log('VICTORY — ' + why.join('; ') + '.', 'good');
+  const go = await choose('Victory!', [{label:'Play again', value:1, cls:'primary'}], `After ${S.room} rooms, ${why.join(', ')}.`);
+  if (go) game();
+}
+
+/* ---------- controls ---------- */
+try {
+  $('autoFoe').checked = localStorage.getItem('bc-autoFoe') === '1';
+  $('autoAll').checked = localStorage.getItem('bc-autoAll') === '1';
+} catch(e){}
+['autoFoe','autoAll'].forEach(id => $(id).addEventListener('change', e => {
+  try { localStorage.setItem('bc-'+id, e.target.checked ? '1' : '0'); } catch(_){}
+  // if a die is waiting and auto now applies, roll it
+  if (e.target.checked){ const b = $('dieBtn'); if (b && !b.disabled && id === 'autoAll') b.click(); }
+}));
+$('rulesBtn').onclick = () => $('rules').classList.add('on');
+$('questBtn').onclick = () => $('questOverlay').classList.add('on');
+$('closeQuest').onclick = () => $('questOverlay').classList.remove('on');
+$('questOverlay').addEventListener('click', e => { if (e.target.id === 'questOverlay') $('questOverlay').classList.remove('on'); });
+$('trayHint').addEventListener('click', () => $('tray').click());
+$('titleRulesBtn').onclick = () => $('rules').classList.add('on');
+$('beginBtn').onclick = () => { $('title-ui').classList.add('gone'); if (Tray.ok) Tray.refresh(); };
+$('closeRules').onclick = () => $('rules').classList.remove('on');
+$('rules').addEventListener('click', e => { if (e.target.id === 'rules') $('rules').classList.remove('on'); });
+let confirmNew = false;
+$('newBtn').onclick = () => {
+  if (S && !S.over && S.room > 0 && !confirmNew){ confirmNew = true; $('newBtn').textContent = 'Tap again to restart'; setTimeout(()=>{confirmNew=false;$('newBtn').textContent='New game';}, 2500); return; }
+  confirmNew = false; $('newBtn').textContent = 'New game'; game();
+};
+
+Tray.init($('tray'));
+// Tell the scene which part of the screen the HUD leaves open, so the dice land there.
+function measureFree(){
+  if (!Tray.ok) return;
+  const W = innerWidth, H = innerHeight, narrow = W < 1000;
+  const box = id => { const el = document.querySelector(id); if (!el || el.hidden) return null; const r = el.getBoundingClientRect(); return (r.width && r.height) ? r : null; };
+  let l = 0, r = W, t = 0, b = H;
+  (narrow ? ['.hud-head','#heroesPanel','#foesWrap'] : ['.hud-head','.bar']).forEach(s => { const q = box(s); if (q) t = Math.max(t, q.bottom); });
+  // The prompt panel changes height as text comes and goes; use a fixed allowance for it so the camera doesn't zoom with it.
+  const bar = narrow ? box('.bar') : null;
+  b = (bar ? bar.top : H) - (narrow ? 180 : 150);
+  if (!narrow){ const a = box('#heroesPanel'); if (a) l = a.right; const f = box('#foesWrap'); if (f) r = f.left; else r = W - l; }
+  if (b - t < 120){ const m = (t + b) / 2; t = m - 60; b = m + 60; }
+  Tray.setFree({l, t, r, b});
+}
+measureFree(); setInterval(measureFree, 200); addEventListener('resize', measureFree);
+game();
+})();
+</script>
+</body>
+</html>

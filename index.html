@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arcade">
+<meta name="theme-color" content="#060a07">
+<title>BIGGUN Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%95%B9%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&family=VT323&family=Black+Ops+One&family=MedievalSharp&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --night:#0c120d; --night-deep:#060a07;
+  --bone:#e8dfc4; --bone-dim:#b9ad8d;
+  --amber:#e8701e; --amber-bright:#ff9a3c;
+  --green:#2f9e44; --green-bright:#7fe08f;
+  --line:rgba(232,112,30,0.3);
+  --g-color:#2f9e44; --g-accent:#ff8a2a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;}
+body{
+  font-family:'EB Garamond',serif; color:var(--bone);
+  background:radial-gradient(circle at 50% 30%, #1a2219 0%, var(--night) 45%, var(--night-deep) 100%);
+  height:100dvh; -webkit-user-select:none; user-select:none;
+}
+#scene{position:fixed; inset:0; z-index:0; touch-action:none; cursor:grab;}
+#scene.dragging{cursor:grabbing;}
+#scene canvas{display:block;}
+
+/* ---------- top HUD ---------- */
+.hud-top{
+  position:fixed; z-index:5; left:0; right:0; top:max(0.6rem, env(safe-area-inset-top));
+  display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;
+  padding:0 max(0.9rem, env(safe-area-inset-right)) 0 max(0.9rem, env(safe-area-inset-left));
+  pointer-events:none;
+}
+.logo h1{
+  margin:0; font-family:'Bebas Neue',sans-serif; font-weight:400; line-height:0.9;
+  font-size:clamp(2rem, 9vw, 3.4rem); letter-spacing:0.05em; color:#ff8a2a;
+  -webkit-text-stroke:1.5px var(--green);
+  text-shadow:3px 3px 0 #14401c, 0 0 34px rgba(232,112,30,0.5);
+}
+.logo p{
+  margin:0.25rem 0 0; font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase;
+  letter-spacing:0.32em; font-size:0.66rem; color:var(--green-bright);
+}
+.credits{
+  text-align:right; font-family:'VT323',monospace; font-size:1.5rem; line-height:1;
+  color:var(--amber-bright); text-shadow:0 0 8px rgba(255,154,60,0.6);
+}
+.credits small{
+  display:block; font-family:'Black Ops One',sans-serif; font-size:0.55rem; letter-spacing:0.12em;
+  color:var(--bone-dim); text-shadow:none; margin-bottom:0.15rem;
+}
+
+/* ---------- bottom selection panel ---------- */
+#panel{
+  position:fixed; z-index:5; left:50%; transform:translateX(-50%);
+  bottom:max(0.7rem, env(safe-area-inset-bottom));
+  width:min(94vw, 470px);
+  background:radial-gradient(ellipse at 50% 0%, rgba(232,112,30,0.12), transparent 60%), linear-gradient(180deg, rgba(13,20,13,0.92), rgba(5,8,5,0.94));
+  border:2px solid var(--g-color); border-radius:16px; padding:0.7rem 0.75rem 0.65rem;
+  box-shadow:0 0 26px -4px var(--g-color), 0 18px 44px rgba(0,0,0,0.65);
+  transition:border-color 300ms ease, box-shadow 300ms ease;
+}
+.pn-row{display:flex; align-items:center; gap:0.6rem;}
+.nav{
+  flex-shrink:0; width:44px; height:44px; border-radius:50%; cursor:pointer;
+  background:#0b120b; border:1.5px solid var(--amber); color:var(--amber-bright);
+  font-family:'Bebas Neue',sans-serif; font-size:1.8rem; line-height:1; padding:0 0 2px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.6); transition:transform 120ms ease, filter 120ms ease;
+}
+.nav:active{transform:scale(0.92); filter:brightness(1.35);}
+.pn-info{flex:1; min-width:0; text-align:center;}
+.pn-info.swap{animation:infoSwap 320ms ease;}
+@keyframes infoSwap{0%{opacity:0; transform:translateY(6px);} 100%{opacity:1; transform:none;}}
+.pn-count{font-family:'Black Ops One',sans-serif; font-size:0.6rem; letter-spacing:0.14em; color:var(--bone-dim); text-transform:uppercase;}
+.pn-count b{color:var(--amber-bright); font-weight:400;}
+#pn-title{
+  margin:0.1rem 0 0.15rem; font-family:'Bebas Neue',sans-serif; font-weight:400; letter-spacing:0.05em;
+  font-size:clamp(2rem, 9vw, 2.6rem); line-height:0.95; color:var(--g-accent);
+  -webkit-text-stroke:1px var(--g-color); text-shadow:3px 3px 0 rgba(0,0,0,0.7), 0 0 22px var(--g-color);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+#pn-tag{margin:0; font-style:italic; font-size:0.95rem; color:var(--bone-dim); line-height:1.25; min-height:2.5em;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.chips{display:flex; justify-content:center; flex-wrap:wrap; gap:0.35rem; margin-top:0.4rem;}
+.chip{
+  font-family:'Black Ops One',sans-serif; font-size:0.58rem; letter-spacing:0.08em; text-transform:uppercase;
+  padding:0.22rem 0.5rem; border-radius:999px; border:1px solid rgba(232,223,196,0.25); color:var(--bone);
+  background:rgba(232,223,196,0.06);
+}
+.chip.new{border-color:var(--amber); color:var(--amber-bright); background:rgba(255,154,60,0.12);}
+#play-btn{
+  display:block; width:100%; margin-top:0.6rem; cursor:pointer; border:none; border-radius:999px;
+  font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.16em; font-size:1rem;
+  padding:0.72rem 1rem; color:#241705;
+  background:linear-gradient(180deg, var(--amber-bright), var(--amber));
+  box-shadow:0 6px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.45), 0 0 18px rgba(255,154,60,0.35);
+  animation:startPulse 1.6s ease-in-out infinite; transition:transform 120ms ease;
+}
+#play-btn:active{transform:scale(0.97);}
+#play-btn:disabled{opacity:0.5; animation:none;}
+@keyframes startPulse{0%,100%{box-shadow:0 6px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.45), 0 0 10px rgba(255,154,60,0.25);} 50%{box-shadow:0 6px 16px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.45), 0 0 26px rgba(255,154,60,0.7);}}
+.hint{margin-top:0.45rem; text-align:center; font-size:0.72rem; color:var(--bone-dim); opacity:0.75;}
+.hint kbd{font-family:'VT323',monospace; font-size:0.9rem; color:var(--amber-bright);}
+@media (hover:none){ .hint .keys{display:none;} }
+@media (hover:hover){ .hint .touch{display:none;} }
+
+/* ---------- veil, toast ---------- */
+#veil{
+  position:fixed; inset:0; z-index:50; background:#000; opacity:1; pointer-events:none;
+  transition:opacity 600ms ease; display:flex; align-items:center; justify-content:center;
+}
+#veil.clear{opacity:0;}
+#veil.flash{background:#fff4dd; transition:opacity 160ms ease;}
+#veil span{font-family:'VT323',monospace; font-size:1.4rem; color:var(--amber-bright); letter-spacing:0.1em; animation:blink 0.9s steps(1) infinite;}
+#veil.clear span, #veil.flash span{display:none;}
+@keyframes blink{50%{opacity:0;}}
+.toast{
+  position:fixed; z-index:60; top:max(4.6rem, calc(env(safe-area-inset-top) + 4rem)); left:50%; transform:translateX(-50%);
+  max-width:92vw; text-align:center; padding:0.55rem 1rem; border-radius:10px;
+  background:linear-gradient(180deg,#1c1710,#0d0a06); border:1px solid var(--amber); color:var(--amber-bright);
+  font-size:0.9rem; opacity:0; pointer-events:none; transition:opacity 250ms ease;
+}
+.toast.show{opacity:1;}
+
+/* if WebGL / three.js can't load, the panel alone still works */
+body.no3d #scene{display:none;}
+body.no3d #panel{top:50%; bottom:auto; transform:translate(-50%,-50%);}
+</style>
+</head>
+<body>
+
+<div id="scene"></div>
+
+<div class="hud-top">
+  <div class="logo"><h1 id="arcade-name">BIGGUN Arcade</h1><p>Select your game</p></div>
+  <div class="credits"><small>CREDITS</small><span id="credits">99</span></div>
+</div>
+
+<div id="panel">
+  <div class="pn-row">
+    <button class="nav" id="prev-btn" aria-label="Previous game">‹</button>
+    <div class="pn-info" id="pn-info">
+      <div class="pn-count" id="pn-count"></div>
+      <h2 id="pn-title"></h2>
+      <p id="pn-tag"></p>
+      <div class="chips" id="pn-chips"></div>
+    </div>
+    <button class="nav" id="next-btn" aria-label="Next game">›</button>
+  </div>
+  <button id="play-btn">▶ Press Start</button>
+  <div class="hint">
+    <span class="keys"><kbd>←</kbd> <kbd>→</kbd> choose · <kbd>Enter</kbd> play · drag to look around</span>
+    <span class="touch">Swipe to browse · tap the glowing cabinet to play</span>
+  </div>
+</div>
+
+<div id="veil"><span>LOADING…</span></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+// ====================================================================
+//  ADD GAMES HERE
+//  Each entry becomes a cabinet. Only `title` and `file` are required;
+//  everything else has a sensible default.
+//
+//    title    – name on the marquee and the panel
+//    file     – path to the game's HTML, relative to this index.html
+//    tagline  – one line under the title
+//    players / genre – little chips on the panel
+//    color    – cabinet body + glow colour        (default amber)
+//    accent   – marquee title colour              (default bone)
+//    font     – CSS font family for the marquee   (default Bebas Neue)
+//    icon     – emoji for the side art and default attract screen
+//    attract  – name of an attract-mode screen in ATTRACT below, or
+//               leave it out to get the generic one automatically
+//    isNew    – true to show a "NEW" chip
+// ====================================================================
+const ARCADE_NAME = 'BIGGUN Arcade';
+const GAMES = [
+  {
+    title:'Orc Tower', file:'Orc-Tower.html',
+    tagline:'Raise a tower. Crown a dragon. Burn the foe.',
+    players:'1 Player', genre:'Card Solitaire',
+    color:'#2f9e44', accent:'#ff8a2a', font:"'Bebas Neue'", icon:'🐉', attract:'orcTower'
+  },
+  {
+    title:'PropaganDICE', file:'Propagandice.html',
+    tagline:'No cards. Three dice. Twenty GDP apiece — roll for it.',
+    players:'1P vs CPU', genre:'Dice Duel',
+    color:'#c8102e', accent:'#f2e8d5', font:"'Bebas Neue'", icon:'💣', attract:'propagandice'
+  },
+  {
+    title:'Dark Temple', file:'Dark-Temple.html',
+    tagline:'An elf cleric, a hired sword, and an old temple on the edge of the moors.',
+    players:'1 Player', genre:'Dice Dungeon Crawl',
+    color:'#7a4a8a', accent:'#f0be6c', font:"'Cinzel Decorative'", icon:'🕯️', attract:'darkTemple'
+  }
+];
+
+// ====================================================================
+//  ATTRACT-MODE SCREENS — little animations that loop on each cabinet.
+//  Signature: (ctx, t, W, H, game). The scanlines and the blinking
+//  PRESS START line are drawn on top automatically.
+// ====================================================================
+const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+function emoji(ctx, ch, x, y, size){ ctx.font = `${size}px ${EMOJI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, x, y); }
+function title(ctx, text, x, y, size, font, fill, stroke, lw){
+  ctx.font = `${size}px ${font}`;
+  const maxW = ctx.canvas.width * 0.9;
+  while (size > 10 && ctx.measureText(text).width > maxW){ size--; ctx.font = `${size}px ${font}`; } ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = lw || 4; ctx.strokeStyle = stroke; ctx.strokeText(text, x, y);
+  ctx.fillStyle = fill; ctx.fillText(text, x, y);
+}
+function rays(ctx, cx, cy, t, color, n){
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 0.25); ctx.fillStyle = color;
+  for (let i = 0; i < n; i++){
+    ctx.beginPath(); ctx.moveTo(0, 0);
+    ctx.arc(0, 0, 400, (i / n) * Math.PI * 2, (i / n) * Math.PI * 2 + Math.PI / n * 0.5); ctx.fill();
+  }
+  ctx.restore();
+}
+
+const ATTRACT = {
+  orcTower(ctx, t, W, H){
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#13261a'); bg.addColorStop(1, '#020402');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    rays(ctx, W/2, H*0.32, t, 'rgba(240,230,210,0.05)', 14);
+    // the same tower silhouette the Orc Tower title screen uses
+    const P = [22,100, 27,34, 16,34, 16,6, 29,6, 29,15, 40,15, 40,6, 60,6, 60,15, 71,15, 71,6, 84,6, 84,34, 73,34, 78,100, 59,100, 59,82, 50,74, 41,82, 41,100];
+    const tx = W*0.31, ty = H*0.14, tw = W*0.38, th = H*0.66;
+    ctx.fillStyle = 'rgba(47,158,68,0.55)'; ctx.beginPath();
+    for (let i = 0; i < P.length; i += 2){ const x = tx + P[i]/100*tw, y = ty + P[i+1]/100*th; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.closePath(); ctx.fill();
+    // dragon circling the battlements
+    const dx = Math.sin(t*0.9) * W*0.3, dir = Math.cos(t*0.9) >= 0 ? 1 : -1;
+    ctx.save(); ctx.translate(W/2 + dx, H*0.2 + Math.sin(t*2.4)*5); ctx.scale(-dir, 1); emoji(ctx, '🐉', 0, 0, 30); ctx.restore();
+    // a fireball arcing down
+    const p = (t*0.55) % 1;
+    ctx.globalAlpha = p < 0.9 ? 1 : (1 - p) * 10;
+    emoji(ctx, '🔥', W*0.12 + p*W*0.76, H*0.18 + p*p*H*0.5, 18 + p*8);
+    ctx.globalAlpha = 1;
+    title(ctx, 'ORC TOWER', W/2, H*0.66, 46, "'Bebas Neue'", '#ff8a2a', '#14401c', 6);
+  },
+
+  propagandice(ctx, t, W, H){
+    const bg = ctx.createRadialGradient(W/2, H*0.38, 4, W/2, H*0.45, W*0.8);
+    bg.addColorStop(0, '#4a1414'); bg.addColorStop(1, '#0b0605');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    rays(ctx, W/2, H*0.3, -t, 'rgba(240,230,210,0.05)', 16);
+    // slowly turning star
+    ctx.save(); ctx.translate(W/2, H*0.32); ctx.rotate(Math.sin(t*0.4)*0.25);
+    ctx.fillStyle = 'rgba(200,16,46,0.45)'; ctx.beginPath();
+    for (let i = 0; i < 10; i++){ const r = i % 2 ? 22 : 56, a = -Math.PI/2 + i*Math.PI/5; ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+    // three gold dice tumbling through their faces
+    const FACES = ['✈️','🔨','🔫','🌾','💣','🛡️'];
+    for (let i = 0; i < 3; i++){
+      const x = W*0.28 + i*W*0.22, bounce = Math.abs(Math.sin(t*2.2 + i*1.1)), y = H*0.36 - bounce*22;
+      const s = 38, rot = Math.sin(t*2.2 + i*1.1) * 0.35;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      ctx.fillStyle = '#c9a227'; ctx.strokeStyle = '#f5f0e6'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-s/2, -s/2, s, s, 6) : ctx.rect(-s/2, -s/2, s, s); ctx.fill(); ctx.stroke();
+      emoji(ctx, FACES[Math.floor(t*2.2 + i*2.7) % 6], 0, 1, 22);
+      ctx.restore();
+    }
+    title(ctx, 'PROPAGANDICE', W/2, H*0.66, 40, "'Bebas Neue'", '#f2e8d5', '#c8102e', 5);
+  },
+
+  darkTemple(ctx, t, W, H){
+    // dungeon bricks
+    ctx.fillStyle = '#1c1a20'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#0b0a0d'; ctx.lineWidth = 2;
+    for (let r = 0, y = 0; y < H; r++, y += 16){
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      for (let x = (r % 2) * 16; x < W; x += 32){ ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 16); ctx.stroke(); }
+    }
+    // the temple doorway
+    const dw = W*0.3, dh = H*0.5, dx = W/2 - dw/2, dy = H*0.16;
+    const glow = ctx.createRadialGradient(W/2, dy + dh*0.6, 4, W/2, dy + dh*0.6, dw);
+    glow.addColorStop(0, 'rgba(240,190,108,0.18)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = '#3a3440'; ctx.beginPath(); ctx.moveTo(dx - 8, dy + dh); ctx.lineTo(dx - 8, dy + dw/2); ctx.arc(W/2, dy + dw/2, dw/2 + 8, Math.PI, 0); ctx.lineTo(dx + dw + 8, dy + dh); ctx.fill();
+    ctx.fillStyle = '#040305'; ctx.beginPath(); ctx.moveTo(dx, dy + dh); ctx.lineTo(dx, dy + dw/2); ctx.arc(W/2, dy + dw/2, dw/2, Math.PI, 0); ctx.lineTo(dx + dw, dy + dh); ctx.fill();
+    ctx.fillStyle = glow; ctx.fillRect(dx, dy, dw, dh);
+    // something blinks in the dark
+    if (Math.sin(t*1.3) > -0.75){
+      const ey = dy + dh*0.55, ex = W/2 + Math.sin(t*0.5)*8;
+      ctx.fillStyle = '#ff3a2e'; ctx.shadowColor = '#ff3a2e'; ctx.shadowBlur = 8;
+      ctx.fillRect(ex - 9, ey, 5, 3); ctx.fillRect(ex + 4, ey, 5, 3); ctx.shadowBlur = 0;
+    }
+    // flickering torches
+    [W*0.17, W*0.83].forEach((x, i) => {
+      const f = 1 + Math.sin(t*14 + i*2)*0.12 + Math.sin(t*23 + i)*0.08, y = H*0.36;
+      const g = ctx.createRadialGradient(x, y, 2, x, y, 44*f); g.addColorStop(0, 'rgba(255,170,60,0.45)'); g.addColorStop(1, 'rgba(255,120,30,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - 50, y - 50, 100, 100);
+      ctx.fillStyle = '#4a3a26'; ctx.fillRect(x - 3, y + 4, 6, 26);
+      ctx.fillStyle = '#f0be6c'; ctx.beginPath(); ctx.ellipse(x, y - 4, 6, 12*f, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#fff3cf'; ctx.beginPath(); ctx.ellipse(x, y - 1, 2.5, 5*f, 0, 0, Math.PI*2); ctx.fill();
+    });
+    title(ctx, 'DARK TEMPLE', W/2, H*0.76, 25, "'Cinzel Decorative'", '#f0be6c', '#2a1306', 5);
+  },
+
+  // used automatically by any game that doesn't name its own
+  generic(ctx, t, W, H, g){
+    const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, shade(g.color, 0.45)); bg.addColorStop(1, '#030403');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    rays(ctx, W/2, H*0.34, t, 'rgba(240,230,210,0.06)', 14);
+    emoji(ctx, g.icon || '🎮', W/2, H*0.34 - Math.abs(Math.sin(t*2))*12, 56);
+    const size = fitText(ctx, g.title.toUpperCase(), g.font, 44, W*0.9);
+    title(ctx, g.title.toUpperCase(), W/2, H*0.68, size, g.font, g.accent, shade(g.color, 0.4), 5);
+  }
+};
+
+// ====================================================================
+//  helpers
+// ====================================================================
+const DEFAULTS = { tagline:'', players:'', genre:'', color:'#e8701e', accent:'#e8dfc4', font:"'Bebas Neue'", icon:'🎮' };
+GAMES.forEach((g, i) => { Object.keys(DEFAULTS).forEach(k => { if (g[k] == null) g[k] = DEFAULTS[k]; }); g.index = i; });
+function shade(hex, k){ const c = new THREE.Color(hex).multiplyScalar(k); return '#' + c.getHexString(); }
+function fitText(ctx, text, font, max, width){ let s = max; do { ctx.font = `${s}px ${font}`; } while (ctx.measureText(text).width > width && --s > 10); return s; }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const $ = id => document.getElementById(id);
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
+
+$('arcade-name').textContent = ARCADE_NAME;
+document.title = ARCADE_NAME;
+
+// ---------------- tiny chiptune blips ----------------
+let AC = null;
+function blip(freq, dur, type, vol, slide){
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain(), now = AC.currentTime;
+    o.type = type || 'square'; o.frequency.setValueAtTime(freq, now);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, now + dur);
+    g.gain.setValueAtTime(vol || 0.06, now); g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+    o.connect(g); g.connect(AC.destination); o.start(now); o.stop(now + dur + 0.02);
+  } catch(e){}
+}
+const sfxMove = () => blip(660, 0.07, 'square', 0.05);
+const sfxStart = () => { blip(523, 0.1); setTimeout(() => blip(784, 0.1), 90); setTimeout(() => blip(1047, 0.35, 'square', 0.06, 1568), 180); };
+const sfxCoin = () => { blip(988, 0.06); setTimeout(() => blip(1319, 0.25), 70); };
+
+// ====================================================================
+//  STATE + PANEL
+// ====================================================================
+const N = GAMES.length;
+let sel = Math.min(N - 1, Math.max(0, parseInt(store.get('arcade_sel'), 10) || 0));
+let launching = false;
+let credits = 99;
+let arcade = null;     // the 3D hall, if WebGL is available
+
+function renderPanel(animate){
+  const g = GAMES[sel];
+  const root = document.documentElement.style;
+  root.setProperty('--g-color', g.color); root.setProperty('--g-accent', g.accent);
+  $('pn-count').innerHTML = `Game <b>${sel + 1}</b> / ${N}`;
+  $('pn-title').textContent = g.title;
+  $('pn-tag').textContent = g.tagline;
+  $('pn-chips').innerHTML = [g.isNew ? '<span class="chip new">New</span>' : '', g.players, g.genre]
+    .filter(Boolean).map(c => c.startsWith('<') ? c : `<span class="chip">${c}</span>`).join('');
+  if (animate){ const el = $('pn-info'); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+  $('prev-btn').style.visibility = N > 1 ? '' : 'hidden';
+  $('next-btn').style.visibility = N > 1 ? '' : 'hidden';
+}
+function select(i, wrap){
+  if (launching) return;
+  const n = wrap ? (i + N) % N : Math.max(0, Math.min(N - 1, i));
+  if (n === sel){ if (arcade) arcade.snap(); return; }
+  sel = n; store.set('arcade_sel', String(sel));
+  sfxMove(); renderPanel(true);
+  if (arcade) arcade.snap();
+}
+let toastTimer = null;
+function toast(msg){
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+async function launch(){
+  if (launching) return;
+  const g = GAMES[sel];
+  // when served over http(s), check the file is really there first
+  if (/^https?:/.test(location.protocol)){
+    try {
+      const r = await fetch(g.file, { method:'HEAD', cache:'no-store' });
+      if (!r.ok){ toast(`Can't find ${g.file} next to this page.`); blip(140, 0.25, 'sawtooth', 0.06); return; }
+    } catch(e){ /* offline or blocked: try anyway */ }
+  }
+  launching = true; $('play-btn').disabled = true;
+  credits = Math.max(0, credits - 1); $('credits').textContent = String(credits).padStart(2, '0');
+  sfxCoin(); setTimeout(sfxStart, 160);
+  if (arcade) await arcade.zoomIn(); else await sleep(300);
+  const veil = $('veil');
+  veil.classList.add('flash'); veil.classList.remove('clear');
+  await sleep(170);
+  veil.classList.remove('flash');
+  await sleep(380);
+  location.href = g.file;
+}
+
+$('prev-btn').addEventListener('click', () => select(sel - 1, true));
+$('next-btn').addEventListener('click', () => select(sel + 1, true));
+$('play-btn').addEventListener('click', launch);
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === 'ArrowLeft' || k === 'a' || k === 'A'){ e.preventDefault(); select(sel - 1, true); }
+  else if (k === 'ArrowRight' || k === 'd' || k === 'D'){ e.preventDefault(); select(sel + 1, true); }
+  else if (k === 'Enter' || k === ' '){ e.preventDefault(); launch(); }
+  else if (/^[1-9]$/.test(k) && +k <= N){ select(+k - 1); }
+});
+// coming back with the browser's Back button restores this page from cache
+addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  launching = false; $('play-btn').disabled = false;
+  $('veil').classList.add('clear');
+  if (arcade) arcade.reset();
+});
+
+// ====================================================================
+//  THE 3D ARCADE HALL — same low-poly, flat-shaded, foggy look as the
+//  games. Cabinets stand on an arc; the camera glides between them.
+// ====================================================================
+function buildArcade(){
+  const wrap = $('scene');
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setClearColor(0x000000, 0);
+  wrap.appendChild(renderer.domElement);
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x15111c, 7, 24);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.05, 80);
+
+  scene.add(new THREE.HemisphereLight(0x8f7fc0, 0x1c2414, 0.55));
+  const moon = new THREE.DirectionalLight(0xd9b877, 0.35); moon.position.set(4, 9, 6); scene.add(moon);
+
+  // ---- layout: cabinets on an arc of radius R, STEP radians apart ----
+  const SPACING = 1.9;
+  const R = Math.max(6, (N * SPACING) / (Math.PI * 1.6));
+  const STEP = SPACING / R;
+  const angleOf = i => (i - (N - 1) / 2) * STEP;
+
+  // ---- floor: classic arcade-carpet confetti, chunky nearest-filtered ----
+  function carpetTexture(){
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d');
+    x.fillStyle = '#100d18'; x.fillRect(0, 0, 128, 128);
+    const cols = ['#ff3fa4', '#3ff0ff', '#f0e04a', '#7fe08f', '#ff9a3c'];
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 46; i++){
+      x.fillStyle = cols[i % cols.length]; x.globalAlpha = 0.55;
+      const px = rnd()*128, py = rnd()*128, r = 2 + rnd()*4, k = i % 3;
+      x.beginPath();
+      if (k === 0){ x.arc(px, py, r, 0, Math.PI*2); }
+      else if (k === 1){ x.moveTo(px, py - r); x.lineTo(px + r, py + r); x.lineTo(px - r, py + r); }
+      else { x.rect(px - r, py - 1, r*2, 2.5); }
+      x.fill();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 14);
+    t.magFilter = THREE.NearestFilter; t.anisotropy = maxAniso;
+    return t;
+  }
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(R + 7, 10), new THREE.MeshPhongMaterial({ map: carpetTexture(), flatShading:true, shininess:0 }));
+  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+  // ---- walls, with neon tubes running round them ----
+  const WALL_R = R + 4;
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(WALL_R, WALL_R, 6, 12, 1, true),
+    new THREE.MeshPhongMaterial({ color:0x2a2333, emissive:0x0d0a12, flatShading:true, shininess:0, side:THREE.BackSide }));
+  wall.position.y = 3; scene.add(wall);
+  [[3.1, 0xff9a3c], [3.25, 0x2f9e44], [0.18, 0x7a4a8a]].forEach(([y, col]) => {
+    const tube = new THREE.Mesh(new THREE.TorusGeometry(WALL_R * Math.cos(Math.PI / 12) - 0.06, 0.035, 4, 60), new THREE.MeshBasicMaterial({ color:col }));
+    tube.rotation.x = Math.PI / 2; tube.position.y = y; scene.add(tube);
+  });
+
+  // floating dust in the light
+  const dustGeo = new THREE.BufferGeometry(), dustPts = [];
+  for (let i = 0; i < 260; i++){ const a = Math.random()*Math.PI*2, r = Math.random()*(R + 2); dustPts.push(Math.sin(a)*r, Math.random()*3.2, -Math.cos(a)*r); }
+  dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(dustPts, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color:0xf0be6c, size:0.025, transparent:true, opacity:0.55 }));
+  scene.add(dust);
+
+  // soft round glow sprite used under the selected cabinet
+  function glowTexture(){
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.45, 'rgba(255,255,255,0.25)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+  }
+  const glowTex = glowTexture();
+
+  // ---------------- textures drawn per game ----------------
+  function canvasTex(c, nearest){
+    const t = new THREE.CanvasTexture(c); t.anisotropy = maxAniso;
+    if (nearest){ t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; }
+    return t;
+  }
+  function marqueeCanvas(g){
+    const W = 512, H = 150, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, shade(g.color, 0.75)); bg.addColorStop(1, shade(g.color, 0.25));
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.save(); x.globalAlpha = 0.12; x.fillStyle = '#fff';
+    for (let i = -H; i < W; i += 34){ x.beginPath(); x.moveTo(i, H); x.lineTo(i + 14, H); x.lineTo(i + 14 + H, 0); x.lineTo(i + H, 0); x.fill(); }
+    x.restore();
+    x.strokeStyle = 'rgba(0,0,0,0.6)'; x.lineWidth = 10; x.strokeRect(5, 5, W - 10, H - 10);
+    x.strokeStyle = g.accent; x.lineWidth = 3; x.strokeRect(16, 16, W - 32, H - 32);
+    const text = g.title.toUpperCase(), size = fitText(x, text, g.font, 88, W - 80);
+    x.shadowColor = g.accent; x.shadowBlur = 18;
+    title(x, text, W/2, H/2 + 4, size, g.font, g.accent, '#0b0805', 8);
+    x.shadowBlur = 0;
+    return c;
+  }
+  function sideCanvas(g){
+    const W = 128, H = 320, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    x.fillStyle = shade(g.color, 0.5); x.fillRect(0, 0, W, H);
+    x.fillStyle = g.accent; x.globalAlpha = 0.85;
+    x.beginPath(); x.moveTo(0, H*0.55); x.lineTo(W, H*0.3); x.lineTo(W, H*0.42); x.lineTo(0, H*0.67); x.fill();
+    x.fillStyle = '#0b0805'; x.beginPath(); x.moveTo(0, H*0.62); x.lineTo(W, H*0.37); x.lineTo(W, H*0.4); x.lineTo(0, H*0.65); x.fill();
+    x.globalAlpha = 1;
+    emoji(x, g.icon, W/2, H*0.2, 60);
+    return c;
+  }
+
+  // ---------------- cabinets ----------------
+  const blackMat = new THREE.MeshPhongMaterial({ color:0x0b0a09, flatShading:true, shininess:20 });
+  const metalMat = new THREE.MeshPhongMaterial({ color:0x2a2c30, flatShading:true, shininess:40 });
+  const stoneMat = new THREE.MeshPhongMaterial({ color:0x504f58, flatShading:true, shininess:0 });
+  const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+  const withLights = N <= 10;
+  const SCR_W = 256, SCR_H = 200;
+
+  const cabinets = GAMES.map((g, i) => {
+    const grp = new THREE.Group();
+    const col = new THREE.Color(g.color);
+    const bodyMat = new THREE.MeshPhongMaterial({ color: col.clone().multiplyScalar(0.55), flatShading:true, shininess:10 });
+    const sideMat = new THREE.MeshPhongMaterial({ map: canvasTex(sideCanvas(g)), flatShading:true, shininess:0 });
+    const accentMat = new THREE.MeshPhongMaterial({ color: new THREE.Color(g.accent), flatShading:true, shininess:60 });
+
+    // octagonal stone plinth, like the dais in the games
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.86, 0.12, 8), stoneMat);
+    plinth.position.y = 0.06; grp.add(plinth);
+
+    const lower = box(0.98, 0.95, 0.8, bodyMat); lower.position.set(0, 0.6, 0); grp.add(lower);
+    const kick = box(0.99, 0.12, 0.02, blackMat); kick.position.set(0, 0.2, 0.41); grp.add(kick);
+    const coin = box(0.34, 0.3, 0.02, metalMat); coin.position.set(0, 0.58, 0.41); grp.add(coin);
+    [-0.07, 0.07].forEach(x => { const s = box(0.035, 0.09, 0.012, new THREE.MeshBasicMaterial({ color:0xff9a3c })); s.position.set(x, 0.62, 0.425); grp.add(s); });
+
+    // control deck, tilted toward the player, with stick and buttons
+    const deck = new THREE.Group(); deck.position.set(0, 1.1, 0.3); deck.rotation.x = 0.26; grp.add(deck);
+    deck.add(box(0.98, 0.1, 0.5, bodyMat));
+    const deckTop = box(0.9, 0.012, 0.42, blackMat); deckTop.position.y = 0.056; deck.add(deckTop);
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.15, 6), metalMat); stick.position.set(-0.24, 0.13, 0); deck.add(stick);
+    const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.05, 1), new THREE.MeshPhongMaterial({ color:0xc8102e, flatShading:true, shininess:60 }));
+    ball.position.set(-0.24, 0.21, 0); deck.add(ball);
+    [0.02, 0.15, 0.28].forEach((x, k) => {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.035, 8), k === 1 ? accentMat : new THREE.MeshPhongMaterial({ color:0xe8dfc4, flatShading:true }));
+      b.position.set(x, 0.07, k === 1 ? -0.04 : 0.03); deck.add(b);
+    });
+
+    // upper body with the tilted screen
+    const upper = box(0.98, 1.06, 0.66, bodyMat); upper.position.set(0, 1.66, -0.07); grp.add(upper);
+    const screenG = new THREE.Group(); screenG.position.set(0, 1.64, 0.27); screenG.rotation.x = -0.12; grp.add(screenG);
+    screenG.add(box(0.88, 0.76, 0.04, blackMat));
+    const sc = document.createElement('canvas'); sc.width = SCR_W; sc.height = SCR_H;
+    const screenTex = canvasTex(sc, true);
+    const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.61), screenMat);
+    screen.position.z = 0.022; screenG.add(screen);
+
+    // lit marquee
+    const marq = box(1.04, 0.34, 0.62, blackMat); marq.position.set(0, 2.36, -0.05); grp.add(marq);
+    const marqMat = new THREE.MeshBasicMaterial({ map: canvasTex(marqueeCanvas(g)) });
+    const marqFace = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.3), marqMat);
+    marqFace.position.set(0, 2.36, 0.262); grp.add(marqFace);
+    const visor = box(1.06, 0.04, 0.16, metalMat); visor.position.set(0, 2.55, 0.2); grp.add(visor);
+
+    // side panels carry the game's colours and icon
+    [-0.52, 0.52].forEach(x => { const s = box(0.06, 2.46, 0.86, sideMat); s.position.set(x, 1.35, -0.02); grp.add(s); });
+
+    // pool of light on the floor (bright for the selected cabinet)
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map:glowTex, color:col, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.13, 0.55); grp.add(pool);
+
+    let light = null;
+    if (withLights){ light = new THREE.PointLight(col, 0.6, 4, 2); light.position.set(0, 2.1, 1.0); grp.add(light); }
+
+    const a = angleOf(i);
+    grp.position.set(Math.sin(a) * R, 0, -Math.cos(a) * R);
+    grp.rotation.y = -a;
+    grp.userData.index = i;
+    scene.add(grp);
+    return { g, grp, screenCtx: sc.getContext('2d'), screenTex, screenMat, marqMat, pool, light, heat: i === sel ? 1 : 0, lastDraw: -1 };
+  });
+
+  // ---------------- camera ----------------
+  let camYaw = angleOf(sel), dragYaw = 0, dist = 3.4, baseDist = 3.4;
+  let zoom = 0;                 // 0 = standing back, 1 = nose against the screen
+  let intro = 1;                // swoops down on load
+  function layout(){
+    const w = window.innerWidth, h = window.innerHeight, aspect = w / h;
+    camera.aspect = aspect;
+    camera.fov = aspect < 1 ? 60 : 48;
+    const vt = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), ht = vt * aspect;
+    // far enough back to show a whole cabinet (plus a peek at its neighbours on wide screens)
+    baseDist = Math.max(1.5 / (2 * ht), (aspect < 1 ? 4.4 : 4.0) / (2 * vt), 2.8);
+    camera.setViewOffset(w, h, 0, h * (aspect < 1 ? 0.13 : 0.1), w, h);
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  layout(); addEventListener('resize', layout);
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  // ---------------- input: drag to swing, tap to pick ----------------
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', e => {
+    if (launching) return;
+    down = { x:e.clientX, y:e.clientY, t:performance.now(), moved:0 };
+    try { renderer.domElement.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  renderer.domElement.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - down.x;
+    down.moved = Math.max(down.moved, Math.hypot(dx, e.clientY - down.y));
+    if (down.moved > 8){ wrap.classList.add('dragging'); dragYaw = -dx / (window.innerWidth * 0.4) * STEP; }
+  });
+  function endPointer(e){
+    if (!down) return;
+    const d = down; down = null; wrap.classList.remove('dragging');
+    if (d.moved <= 8 && performance.now() - d.t < 450){
+      dragYaw = 0;
+      const r = renderer.domElement.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(cabinets.map(c => c.grp), true)[0];
+      if (hit){
+        let o = hit.object; while (o && o.userData.index === undefined) o = o.parent;
+        if (o){ if (o.userData.index === sel) launch(); else select(o.userData.index); }
+      }
+      return;
+    }
+    // released after a drag: settle on the nearest cabinet
+    const target = Math.round((camYaw + dragYaw) / STEP + (N - 1) / 2);
+    camYaw += dragYaw; dragYaw = 0;
+    select(Math.max(0, Math.min(N - 1, target)));
+  }
+  renderer.domElement.addEventListener('pointerup', endPointer);
+  renderer.domElement.addEventListener('pointercancel', () => { down = null; dragYaw = 0; wrap.classList.remove('dragging'); });
+  let wheelLock = 0;
+  renderer.domElement.addEventListener('wheel', e => {
+    e.preventDefault();
+    const now = performance.now(), d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (now < wheelLock || Math.abs(d) < 4) return;
+    wheelLock = now + 260; select(sel + Math.sign(d));
+  }, { passive:false });
+
+  // ---------------- gamepad (d-pad / stick + A or Start) ----------------
+  let padNext = 0, padHeld = false;
+  function pollPad(now){
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    for (const p of pads){
+      if (!p) continue;
+      const x = p.axes[0] || 0, left = x < -0.5 || (p.buttons[14] && p.buttons[14].pressed), right = x > 0.5 || (p.buttons[15] && p.buttons[15].pressed);
+      if ((left || right) && now > padNext){ select(sel + (right ? 1 : -1), true); padNext = now + 260; }
+      if (!left && !right) padNext = 0;
+      const go = (p.buttons[0] && p.buttons[0].pressed) || (p.buttons[9] && p.buttons[9].pressed);
+      if (go && !padHeld) launch();
+      padHeld = !!go;
+      return;
+    }
+  }
+
+  // ---------------- render loop ----------------
+  const clock = new THREE.Clock(); let elapsed = 0;
+  const camTarget = new THREE.Vector3(), camPos = new THREE.Vector3();
+  function frame(){
+    const dt = Math.min(0.05, clock.getDelta()); elapsed += dt;
+    const now = performance.now();
+    pollPad(now);
+
+    const goal = angleOf(sel);
+    if (!down) camYaw = lerp(camYaw, goal, 1 - Math.exp(-7 * dt));
+    intro = Math.max(0, intro - dt * 0.7);
+    const ie = intro * intro * (3 - 2 * intro);
+    const yaw = camYaw + dragYaw + Math.sin(elapsed * 0.35) * 0.012;
+    dist = lerp(baseDist, 0.72, zoom) + ie * 4.5;
+    const dirX = Math.sin(yaw), dirZ = -Math.cos(yaw);
+    const sway = Math.sin(elapsed * 0.5) * 0.04 * (1 - zoom);
+    camTarget.set(dirX * R, lerp(1.42, 1.64, zoom), dirZ * R);
+    camPos.set(dirX * (R - dist) + sway, lerp(1.72, 1.66, zoom) + ie * 2.6, dirZ * (R - dist));
+    camera.position.copy(camPos); camera.lookAt(camTarget);
+
+    cabinets.forEach((c, i) => {
+      const on = i === sel ? 1 : 0;
+      c.heat = lerp(c.heat, on, 1 - Math.exp(-6 * dt));
+      const lum = 0.5 + 0.5 * c.heat;
+      c.screenMat.color.setScalar(lum);
+      c.marqMat.color.setScalar(0.55 + 0.45 * c.heat * (0.94 + Math.sin(elapsed * 9 + i) * 0.06));
+      c.pool.material.opacity = 0.55 * c.heat;
+      if (c.light) c.light.intensity = 0.35 + 1.1 * c.heat;
+      // selected screen animates every frame; the others tick slowly
+      const interval = on ? 0 : 0.12;
+      if (elapsed - c.lastDraw >= interval){ drawScreen(c, elapsed, on); c.lastDraw = elapsed; }
+    });
+
+    const p = dust.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++){ let y = p.getY(i) + dt * 0.05; if (y > 3.2) y = 0; p.setY(i, y); }
+    p.needsUpdate = true;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  function drawScreen(c, t, on){
+    const x = c.screenCtx, W = SCR_W, H = SCR_H;
+    x.save();
+    (ATTRACT[c.g.attract] || ATTRACT.generic)(x, t + c.g.index * 3.1, W, H, c.g);
+    x.restore();
+    if (on || Math.floor(t * 1.4) % 2 === 0){
+      x.font = "12px 'Black Ops One', sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = Math.floor(t * 2.2) % 2 ? '#ffffff' : '#ff9a3c';
+      x.fillText(on ? 'PRESS START' : 'INSERT COIN', W/2, H - 22);
+    }
+    x.fillStyle = 'rgba(0,0,0,0.22)';
+    for (let y = 0; y < H; y += 3) x.fillRect(0, y, W, 1);
+    const v = x.createRadialGradient(W/2, H/2, H*0.35, W/2, H/2, W*0.7);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
+    x.fillStyle = v; x.fillRect(0, 0, W, H);
+    c.screenTex.needsUpdate = true;
+  }
+  requestAnimationFrame(frame);
+
+  return {
+    snap(){ /* the loop eases toward `sel` on its own */ },
+    zoomIn(){
+      return new Promise(res => {
+        const t0 = performance.now(), from = zoom;
+        (function step(now){
+          const k = Math.min(1, (now - t0) / 850), e = k * k * (3 - 2 * k);
+          zoom = from + (1 - from) * e;
+          if (k < 1) requestAnimationFrame(step); else res();
+        })(t0);
+      });
+    },
+    reset(){ zoom = 0; intro = 0; camYaw = angleOf(sel); }
+  };
+}
+
+// ====================================================================
+//  BOOT — wait for the fonts so the marquees draw in the right type
+// ====================================================================
+async function fontsReady(){
+  const fams = new Set(["'Bebas Neue'", "'Black Ops One'", "'Cinzel Decorative'", "'VT323'"]);
+  GAMES.forEach(g => fams.add(g.font));
+  try {
+    await Promise.race([
+      Promise.all([...fams].map(f => document.fonts.load(`40px ${f}`)).concat(document.fonts.ready)),
+      sleep(2500)
+    ]);
+  } catch(e){}
+}
+
+(async function boot(){
+  renderPanel(false);
+  await fontsReady();
+  try {
+    if (!window.THREE) throw new Error('three.js did not load');
+    arcade = buildArcade();
+  } catch(e){
+    console.warn('3D arcade unavailable:', e);
+    document.body.classList.add('no3d');
+  }
+  $('veil').classList.add('clear');
+})();
+
+})();
+</script>
+</body>
+</html>
