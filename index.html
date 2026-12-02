@@ -41,6 +41,13 @@ body{
   bottom:max(0.9rem, calc(env(safe-area-inset-bottom) + 0.3rem));
   width:min(96vw, 560px); display:flex; align-items:center; justify-content:space-between; gap:0.6rem;
   pointer-events:none;
+  /* translucent banner: the hall still shows through it */
+  padding:0.45rem 0.55rem; border-radius:999px;
+  background:linear-gradient(180deg, rgba(13,20,13,0.55), rgba(5,8,5,0.6));
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  border:1.5px solid rgba(232,112,30,0.35);
+  box-shadow:0 0 22px -6px var(--g-color), 0 10px 26px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  transition:box-shadow 300ms ease;
 }
 #bar > *{pointer-events:auto;}
 #arcade-name{
@@ -123,12 +130,6 @@ body.no3d #arcade-name{cursor:pointer;}
 const ARCADE_NAME = 'BIGGUN Arcade';
 const GAMES = [
   {
-    id:'sheep', title:'Sheep!', file:'Sheep.html',
-    tagline:'Graze the meadow. Grass, flowers, pumpkins — and mind the wolf.',
-    players:'1 Player', genre:'Retro Arcade',
-    color:'#4fae4a', accent:'#f5efd8', font:"'Pixelify Sans'", icon:'🐑', attract:'sheep'
-  },
-  {
     id:'propagandice', title:'PropaganDICE', file:'Propagandice.html',
     tagline:'No cards. Three dice. Twenty GDP apiece — roll for it.',
     players:'1P vs CPU', genre:'Dice Duel',
@@ -145,6 +146,12 @@ const GAMES = [
     tagline:'An elf cleric, a hired sword, and an old temple on the edge of the moors.',
     players:'1 Player', genre:'Dice Dungeon Crawl',
     color:'#7a4a8a', accent:'#f0be6c', font:"'Cinzel Decorative'", icon:'🕯️', attract:'darkTemple'
+  },
+  {
+    id:'sheep', title:'Sheep!', file:'Sheep.html',
+    tagline:'Graze the meadow. Grass, flowers, pumpkins — and mind the wolf.',
+    players:'1 Player', genre:'Retro Arcade',
+    color:'#4fae4a', accent:'#f5efd8', font:"'Pixelify Sans'", icon:'🐑', attract:'sheep'
   }
 ];
 

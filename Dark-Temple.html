@@ -2,1482 +2,1019 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dark Temple</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=VT323&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=MedievalSharp&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#0c120d">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Dark Temple 8-Bit</title>
 <style>
-:root{
-  --night:#0c120d; --night-deep:#060a07;
-  --bone:#e8dfc4; --bone-dim:#b9ad8d;
-  --amber:#d99a3e; --amber-bright:#f0be6c;
-  --blood:#c8102e; --blood-dark:#7a0f1c;
-  --hit:#ff6b5a; --heal:#6fe08f; --gold:#f5d442;
-  --line:rgba(217,154,62,0.3); --line-soft:rgba(217,154,62,0.15);
-  --panel:rgba(6,10,7,0.74);
+@font-face{font-family:"Press Start 2P";src:url(data:font/woff2;base64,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) format("woff2");font-display:block}
+/* VOICE: a coin-op cabinet in a dark arcade — loud, lit, a little ominous.
+   IDEA: an upright arcade machine: backlit marquee, CRT in a black bezel, a four-button d-pad and A/B on the control deck.
+   PICTURE: the 160x144 game screen, as large as the cabinet allows, with faint scanlines.
+   COLOUR and TYPE: oxblood side panels and red T-molding, amber marquee light, red/blue buttons; Press Start 2P.
+   LAYOUT: portrait = marquee, screen, control deck; landscape phones = d-pad | screen | buttons. */
+:root{color-scheme:dark;--side:#5a0c1e;--trim:#d0142f;--deck:#2b1430;--ink:#e8dcc8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#07040a;color:var(--ink);overscroll-behavior:none}
+body{font-family:"Press Start 2P",monospace;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#shell{position:fixed;inset:0;display:grid;
+  background:linear-gradient(90deg,var(--side) 0 6px,var(--trim) 6px 8px,transparent 8px calc(100% - 8px),var(--trim) calc(100% - 8px) calc(100% - 6px),var(--side) calc(100% - 6px)),
+    radial-gradient(ellipse at 50% 35%,#2a1530,#120914 70%);
+  padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"mq mq" "scr scr" "dpad ab" "ss ss";gap:10px 8px}
+#mq{grid-area:mq;border-radius:6px 6px 2px 2px;padding:10px 8px 9px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 65%,#fff1b8 0%,#f8b030 42%,#b8401a 100%);
+  box-shadow:inset 0 0 0 3px #1a060c,inset 0 0 22px rgba(90,10,0,.75),0 0 26px rgba(248,168,40,.35)}
+#mq::before,#mq::after{content:'';position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;background:#a80c20;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);opacity:.85}
+#mq::before{left:14px}#mq::after{right:14px}
+.mq-t{font-size:clamp(17px,6vw,28px);color:#a80c20;letter-spacing:.04em;text-shadow:2px 2px 0 #3a0008}
+.mq-s{margin-top:7px;font-size:8px;color:#4a0410;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#bezel{grid-area:scr;justify-self:center;align-self:center}
+#frame{position:relative;background:#030204;padding:6px;border-radius:8px;
+  box-shadow:inset 0 0 0 2px #000,0 0 0 3px #1d0c22,0 0 0 5px #3c1d44,0 10px 24px rgba(0,0,0,.6)}
+#scr{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;border-radius:3px}
+.glass{position:absolute;inset:6px;pointer-events:none;border-radius:3px;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),linear-gradient(155deg,rgba(255,255,255,.09),transparent 38%),radial-gradient(ellipse at 50% 50%,transparent 62%,rgba(0,0,0,.35) 100%)}
+#deck{grid-row:3/5;grid-column:1/3;margin:0 -2px -4px;border-radius:6px 6px 12px 12px;border-top:6px solid var(--trim);
+  background:linear-gradient(180deg,#3c1d44,var(--deck) 22%,#1a0c1e);box-shadow:inset 0 3px 0 rgba(255,255,255,.1),0 -2px 0 #000}
+#dpad{grid-area:dpad;justify-self:center;align-self:center;position:relative;width:150px;height:150px;touch-action:none;z-index:1}
+#dpad .arm{position:absolute;width:50px;height:50px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#4c4656,#1e1b24 75%);
+  box-shadow:0 0 0 3px #0d0a10,0 5px 0 3px #000;transition:transform .05s}
+#dpad .u{left:50px;top:0}#dpad .d{left:50px;bottom:5px}#dpad .l{left:0;top:48px}#dpad .r{right:0;top:48px}
+#dpad .hub{position:absolute;left:58px;top:56px;width:34px;height:34px;border-radius:50%;background:#0d0a10;box-shadow:inset 0 2px 3px #000}
+#dpad .arm b{position:absolute;left:50%;top:50%;width:0;height:0;border:9px solid transparent;margin:-9px 0 0 -9px}
+#dpad .u b{border-bottom-color:#f8c040;margin-top:-14px}#dpad .d b{border-top-color:#f8c040;margin-top:-4px}
+#dpad .l b{border-right-color:#f8c040;margin-left:-14px}#dpad .r b{border-left-color:#f8c040;margin-left:-4px}
+#dpad.up .u,#dpad.down .d,#dpad.left .l,#dpad.right .r{transform:translateY(3px);background:radial-gradient(circle at 50% 35%,#6a6278,#2c2834 75%);box-shadow:0 0 0 3px #0d0a10,0 2px 0 3px #000,0 0 14px rgba(248,192,64,.45)}
+#ab{grid-area:ab;justify-self:center;align-self:center;display:flex;gap:20px;padding:10px;z-index:1}
+.rb{appearance:none;border:0;width:62px;height:62px;border-radius:50%;font:inherit;font-size:13px;color:#fff;cursor:pointer;touch-action:none;
+  background:radial-gradient(circle at 50% 38%,#ff6a7c,#d0142f 58%,#7a0614);box-shadow:0 0 0 5px #0d0a10,0 0 0 7px #4a4450,0 6px 0 7px #000;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+#bB{margin-top:26px;background:radial-gradient(circle at 50% 38%,#7aa8ff,#2a5ad8 58%,#0c2370)}
+.rb.on{transform:translateY(4px);box-shadow:0 0 0 5px #0d0a10,0 0 0 7px #4a4450,0 2px 0 7px #000;filter:brightness(1.25)}
+#ss{grid-area:ss;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:6px 22px;padding-bottom:4px;z-index:1}
+.keys{flex-basis:100%;text-align:center;font-size:6px;line-height:1.7;color:#8a7894;letter-spacing:.02em}
+.keys b{color:#c8b8d0;font-weight:400}
+.pill{appearance:none;border:0;background:none;color:#c8b8d0;font:inherit;font-size:7px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;touch-action:none;padding:4px}
+.pill span{display:block;width:44px;height:22px;border-radius:4px;background:linear-gradient(#fff8d0,#f8c040);box-shadow:0 0 10px rgba(248,192,64,.55),0 3px 0 #6a4000}
+#bSel span{background:linear-gradient(#e8f4ff,#8cc8ff);box-shadow:0 0 10px rgba(140,200,255,.5),0 3px 0 #204a7a}
+.pill.on span{transform:translateY(2px);filter:brightness(1.3)}
+.coin{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:7px;color:#c8b8d0;padding:4px}
+.coin i{display:block;width:30px;height:36px;border-radius:4px;background:linear-gradient(#1a1a1e,#0a0a0c);box-shadow:inset 0 0 0 2px #555,0 0 8px rgba(224,20,47,.5);position:relative}
+.coin i::after{content:'';position:absolute;left:13px;top:7px;width:4px;height:20px;border-radius:2px;background:#000;box-shadow:0 0 5px #e0142f,inset 0 0 2px #e0142f}
+button:focus-visible{outline:2px solid #f8d878;outline-offset:3px}
+/* BIGGUN Arcade return button: a red pill beside SELECT and START */
+#arcade-return{text-decoration:none}
+#arcade-return span{background:linear-gradient(#ff9aa6,#d0142f);box-shadow:0 0 10px rgba(224,20,47,.55),0 3px 0 #5a0610}
+#arcade-return em{font-style:normal;text-transform:uppercase}
+#arcade-return.armed span{background:linear-gradient(#fff1b8,#f83800);box-shadow:0 0 14px rgba(248,56,0,.8),0 3px 0 #5a1a00}
+#arcade-return.armed em{color:#f8d878}
+
+@media (orientation:landscape) and (max-height:620px){
+  #shell{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"dpad scr ab" "ss scr ab";gap:6px 16px}
+  #mq,#deck,.coin,.keys{display:none}
+  #ss{flex-direction:column;align-items:center;gap:12px;align-self:start}
 }
-*{box-sizing:border-box}
-html{color-scheme:dark}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;color:var(--bone);background:var(--night-deep)}
-body{font-family:'EB Garamond',Georgia,serif;font-size:17px;line-height:1.35;-webkit-tap-highlight-color:transparent;
-  height:100dvh;background:radial-gradient(circle at 50% 30%, #1a2219 0%, var(--night) 45%, var(--night-deep) 100%)}
-.cinzel{font-family:'Black Ops One',sans-serif;color:var(--bone-dim)}
-.n-good{color:var(--heal)}.n-bad{color:var(--hit)}
-[hidden]{display:none!important}
-
-/* ---------- the 3D scene fills the screen ---------- */
-#tray{position:fixed;inset:0;z-index:0;cursor:pointer;outline:none}
-#tray canvas{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
-#tray::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%)}
-.tray-tags span{position:absolute;z-index:2;pointer-events:none;font-family:'Black Ops One',sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--bone);background:rgba(6,10,7,.85);border:1px solid var(--line);border-radius:5px;padding:2px 8px;transform:translate(-50%,-100%)}
-.tray-tags .tag-heroes{border-color:var(--heal);color:var(--heal)}
-.tray-tags .tag-foes{border-color:var(--hit);color:var(--hit)}
-
-/* ---------- HUD overlay ---------- */
-.hud{position:fixed;inset:0;z-index:2;pointer-events:none;display:grid;gap:12px;
-  padding:calc(12px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
-  grid-template-columns:270px minmax(0,1fr) 250px;grid-template-rows:auto minmax(0,1fr) auto;
-  grid-template-areas:"head head bar" "left mid right" "left stage right"}
-.hud > *{pointer-events:auto}
-.hud-head{grid-area:head;display:flex;align-items:center;gap:16px;flex-wrap:wrap;align-self:start;justify-self:start;
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px 6px 14px}
-.hud-head h1{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:42px;letter-spacing:.05em;line-height:.95;white-space:nowrap;
-  color:#f2e8d5;-webkit-text-stroke:1.2px var(--blood);text-shadow:3px 3px 0 var(--blood-dark),0 0 26px rgba(200,16,30,.5)}
-.status{display:flex;gap:6px}
-.chip{border:1px solid var(--line);background:rgba(0,0,0,.3);border-radius:6px;padding:3px 10px;display:flex;flex-direction:column;align-items:center;min-width:78px}
-.chip small{font-family:'Black Ops One',sans-serif;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--bone-dim)}
-.chip span{font-family:'VT323',monospace;font-size:22px;line-height:1;color:var(--amber-bright);text-shadow:0 0 6px rgba(240,190,108,.5)}
-.chip.deep{border-color:rgba(255,107,90,.55)}
-.chip.deep span{color:var(--hit);text-shadow:0 0 6px rgba(255,107,90,.5)}
-
-.bar{grid-area:bar;align-self:start;display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:flex-end;align-items:center;
-  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
-.toggle{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--bone-dim);cursor:pointer;user-select:none;white-space:nowrap}
-.toggle input{accent-color:var(--amber);width:16px;height:16px;margin:0}
-.ghost{appearance:none;background:none;border:1px solid var(--line);color:var(--bone-dim);border-radius:6px;padding:4px 10px;font-family:'EB Garamond',serif;font-size:14px;cursor:pointer;white-space:nowrap}
-.ghost:hover,.ghost:active{background:rgba(217,154,62,.15);color:var(--bone)}
-.mob-only{display:none}
-
-h2.sec{margin:0 0 6px;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-bright)}
-h2.sec.red{color:var(--hit)}
-
-#heroesPanel{grid-area:left;align-self:start;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
-.heroes{display:grid;grid-template-columns:1fr;gap:8px}
-.card{background:linear-gradient(180deg,rgba(23,20,16,.88),rgba(13,11,8,.88));border:1px solid var(--line);border-radius:8px;padding:10px 11px;display:flex;flex-direction:column;gap:7px;transition:box-shadow .2s,border-color .2s}
-.card.active{border-color:var(--amber-bright);box-shadow:0 0 12px rgba(240,190,108,.3)}
-.card.down{opacity:.45;filter:grayscale(.7)}
-.card h3{margin:0;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:14px;color:var(--bone);display:flex;justify-content:space-between;align-items:baseline;gap:6px;white-space:nowrap}
-.card h3 em{font-family:'EB Garamond',serif;font-style:italic;font-size:13px;color:var(--bone-dim)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
-.stats div{border:1px solid var(--line-soft);border-radius:4px;padding:1px 0;background:rgba(0,0,0,.25);line-height:1.1}
-.stats small{display:block;font-family:'Black Ops One',sans-serif;font-size:8px;letter-spacing:.04em;color:var(--bone-dim)}
-.stats b{font-family:'VT323',monospace;font-weight:400;font-size:20px;line-height:1;color:var(--amber-bright)}
-.hpbar{height:7px;background:rgba(0,0,0,.45);border:1px solid var(--line-soft);border-radius:4px;overflow:hidden}
-.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#2f7d4a,var(--heal));box-shadow:0 0 6px rgba(111,224,143,.45);transition:width .35s}
-.foe .hpbar i{background:linear-gradient(90deg,#7a0f1c,var(--hit));box-shadow:0 0 6px rgba(255,107,90,.45)}
-.hpline{display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:1.1;color:var(--bone-dim)}
-.hpline b{font-family:'VT323',monospace;font-weight:400;color:var(--amber-bright);font-size:20px;line-height:1;text-shadow:0 0 6px rgba(240,190,108,.45)}
-.res{display:flex;flex-wrap:wrap;gap:4px}
-.pill{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:0 7px;color:var(--bone);background:rgba(232,223,196,.05)}
-.pill.cond{font-weight:600;font-style:italic;color:var(--hit);border-color:rgba(255,107,90,.5)}
-.pill.zero{opacity:.35}
-
-.quest{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 11px}
-.quest ul{margin:0;padding:0;list-style:none;font-size:14px}
-.quest li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid var(--line-soft)}
-.quest li span:last-child{font-family:'VT323',monospace;font-size:18px;line-height:1.1;color:var(--bone-dim)}
-.quest li:last-child{border:none}
-.quest li.met, .quest li.met span:last-child{color:var(--heal)}
-.quest .inv{margin-top:6px;font-size:13px;color:var(--bone-dim);font-style:italic}
-
-#foesWrap{grid-area:right;align-self:start;max-height:100%;overflow:auto;scrollbar-width:none;
-  background:var(--panel);border:1px solid rgba(200,16,46,.35);border-radius:8px;padding:8px}
-.foegrid{display:grid;grid-template-columns:1fr;gap:6px}
-.foegrid.many{grid-template-columns:1fr 1fr}
-.foe{background:linear-gradient(180deg,rgba(36,18,17,.9),rgba(20,9,8,.9));border:1px solid rgba(200,16,46,.45);border-radius:6px;padding:6px 9px;display:flex;flex-direction:column;gap:4px}
-.foe.boss{border:2px solid var(--blood);box-shadow:0 0 14px rgba(200,16,30,.35)}
-.foe.dead{opacity:.3}
-.foe h4{margin:0;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:12px;color:var(--bone);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.foe.boss h4{color:var(--hit)}
-.foe .hpline{align-items:baseline;gap:6px}
-.foe .hpline b{color:var(--hit);text-shadow:0 0 6px rgba(255,107,90,.4);font-size:18px}
-.foe .meta{font-size:13px;color:var(--bone-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.foe .meta.cond{color:var(--hit);font-style:italic}
-.foegrid.many .foe{padding:4px 6px;gap:2px}
-.foegrid.many .foe h4{font-size:10px}
-.foegrid.many .foe .hpline b{font-size:15px}
-.foegrid.many .foe .meta:not(.cond){display:none}
-.foegrid.many .hpbar{height:5px}
-
-/* ---------- the stage: prompt + roll readout + choices, bottom centre ---------- */
-.stage{grid-area:stage;justify-self:center;align-self:end;width:min(100%,640px);max-height:52vh;overflow:auto;scrollbar-width:none;
-  background:rgba(6,10,7,.84);border:1px solid var(--amber-bright);border-radius:10px;padding:12px 14px 14px;text-align:center;
-  display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 30px rgba(240,190,108,.12)}
-.stage .prompt{font-family:'Black Ops One',sans-serif;font-size:18px;color:var(--amber-bright);letter-spacing:.02em}
-.stage .sub{font-size:15.5px;color:var(--bone-dim);max-width:580px}
-.stage .sub i{color:var(--bone)}
-.intro{display:block;text-align:left;font-size:15.5px;line-height:1.3}
-.stage .outcome{font-family:'Black Ops One',sans-serif;font-size:18px;color:var(--bone);min-height:1.4em}
-.stage .outcome.bad{color:var(--hit)} .stage .outcome.good{color:var(--heal)}
-.st-part{display:flex;flex-direction:column;align-items:center;gap:inherit;width:100%}
-.st-part:empty{display:none}
-#rollbar{display:flex;justify-content:center;min-height:34px;align-items:center}
-.tray-hint{font-family:'Black Ops One',sans-serif;font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;
-  color:var(--gold);background:rgba(245,212,66,.08);border:1px solid var(--gold);border-radius:6px;padding:7px 14px;animation:flow 1.6s ease-in-out infinite}
-@keyframes flow{0%,100%{box-shadow:0 0 0 0 rgba(245,212,66,0)}50%{box-shadow:0 0 12px 3px rgba(245,212,66,.45)}}
-.tray-outcome{font-family:'Black Ops One',sans-serif;font-size:19px;color:var(--bone);border:1px solid var(--line);border-radius:8px;padding:3px 14px;background:rgba(0,0,0,.3)}
-.tray-outcome:empty,.tray-hint:empty{display:none}
-.tray-outcome.bad{color:var(--hit);border-color:rgba(255,107,90,.6)}
-.tray-outcome.good{color:var(--heal);border-color:rgba(111,224,143,.6)}
-
-.diebtn{appearance:none;border:none;background:none;cursor:pointer;padding:6px;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;font:inherit;touch-action:manipulation}
-.diebtn:disabled{cursor:default}
-.dice{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.die{width:80px;height:80px;display:grid;place-items:center;font-family:'Black Ops One',sans-serif;font-size:30px;color:#241705;
-  background:linear-gradient(160deg,var(--amber-bright),#c9a227);position:relative;transition:transform .15s}
-.die.sm{width:56px;height:56px;font-size:22px}
-.d4{clip-path:polygon(50% 4%,97% 92%,3% 92%);padding-top:22%}
-.d6{border-radius:12px}
-.d8{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.d10{clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
-.d20{clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
-.d100{border-radius:50%}
-.diebtn:not(:disabled):hover .die{transform:scale(1.05)}
-.rolling .die{animation:shake .09s infinite alternate}
-@keyframes shake{from{transform:rotate(-8deg) scale(1.04)}to{transform:rotate(8deg) scale(.97)}}
-.tap{font-family:'Black Ops One',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.total{font-family:'VT323',monospace;font-size:26px;color:var(--amber-bright);text-shadow:0 0 6px rgba(240,190,108,.5)}
-
-.choices{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:620px}
-.choice{appearance:none;cursor:pointer;background:rgba(232,223,196,.08);border:1px solid var(--line);color:var(--bone);border-radius:6px;padding:9px 16px;
-  font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:15px;min-width:140px;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:2px}
-.choice small{font-family:'EB Garamond',serif;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--bone-dim)}
-.choice:hover{background:rgba(217,154,62,.15)}
-.choice:active{transform:translateY(1px)}
-.choice.primary{background:linear-gradient(180deg,var(--amber-bright),var(--amber));color:#241705;border-color:var(--amber);font-weight:700;
-  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.4)}
-.choice.primary small{color:#4a3210}
-.choice.primary:hover{filter:brightness(1.07)}
-.choice.danger{border:2px solid var(--blood);color:#f2e8d5;background:rgba(200,16,46,.18);font-weight:700}
-.choice.danger:hover{background:rgba(200,16,46,.3)}
-.choice:disabled{opacity:.3;cursor:not-allowed}
-
-/* ---------- sheets ---------- */
-.overlay{position:fixed;inset:0;background:rgba(4,7,5,.88);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px;z-index:1300}
-.overlay.on{display:flex}
-.sheet{background:linear-gradient(180deg,#171410,#0d0b08);border:2px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);max-width:760px;width:100%;padding:20px 22px;font-size:16px;color:var(--bone)}
-.sheet h3{font-family:'MedievalSharp',serif;font-weight:400;color:var(--amber-bright);font-size:19px;margin:16px 0 6px}
-.sheet h3:first-child{margin-top:0}
-.sheet table{width:100%;border-collapse:collapse;font-size:15px}
-.sheet td,.sheet th{padding:4px 8px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
-.sheet td:first-child{white-space:nowrap;font-weight:600;color:var(--amber-bright)}
-.sheet th{font-family:'Black Ops One',sans-serif;font-weight:400;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--bone-dim);border-bottom:1px solid var(--line)}
-.sheet b{color:var(--amber-bright)}
-.sheet .note{color:var(--bone-dim);font-style:italic}
-.sheet ul{margin:4px 0;padding-left:20px}
-.sheet.rules{max-width:520px}
-.sheet.rules h3{text-align:center}
-#closeRules,#closeQuest{margin:0 auto}
-.sheet.rules .lead{margin:4px 0 6px;line-height:1.35}
-.sheet .dl{list-style:none;padding:0;margin:0}
-.sheet .dl li{padding:5px 0;border-bottom:1px solid var(--line-soft);line-height:1.3}
-.sheet .dl li:last-child{border-bottom:none}
-.sheet .dl b{display:block;font-family:'Black Ops One',sans-serif;font-weight:400;font-size:13px;letter-spacing:.04em;color:var(--amber-bright)}
-#questOverlay{align-items:center}
-#questOverlay .sheet{max-width:420px;padding:16px}
-#questOverlay .quest{background:none;border:none;padding:0}
-
-/* ---------- title screen ---------- */
-/* Title screen: a torch-lit dungeon wall with a gilded adventure-module panel */
-#title-ui{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='3'%3E%3Cpath d='M0 1.5H120M0 41.5H120M1.5 0V40M61.5 40V80'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.04' stroke-width='1'%3E%3Cpath d='M0 4H120M0 44H120M4 4V38M64 44V78'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(180deg,#1c1713 0%,#14100d 55%,#0b0907 100%)}
-#title-ui.gone{display:none}
-/* two torches flicker at the sides */
-#title-ui::before,#title-ui::after{content:'';position:fixed;top:18%;width:60vmin;height:60vmin;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle, rgba(255,170,70,.34) 0%, rgba(255,120,30,.12) 35%, transparent 70%);animation:torch 2.6s ease-in-out infinite alternate}
-#title-ui::before{left:-22vmin} #title-ui::after{right:-22vmin;animation-delay:-1.3s}
-@keyframes torch{0%{opacity:.75;transform:scale(1)}30%{opacity:1}55%{opacity:.82;transform:scale(1.04)}100%{opacity:.95;transform:scale(.98)}}
-.embers{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.embers i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffb347;box-shadow:0 0 6px 2px rgba(255,150,50,.7);opacity:0;animation:ember linear infinite}
-@keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-105vh);opacity:0}}
-@media (prefers-reduced-motion:reduce){#title-ui::before,#title-ui::after,.embers i{animation:none}.embers{display:none}}
-
-.tome{position:relative;z-index:1;width:min(94vw,520px);text-align:center;padding:34px 30px 26px;margin:auto;
-  background:linear-gradient(180deg,rgba(30,22,16,.94),rgba(16,11,8,.96));
-  border:2px solid #b8913f;outline:1px solid rgba(184,145,63,.45);outline-offset:-9px;border-radius:4px;
-  box-shadow:0 0 0 5px #1a120b,0 0 0 6px rgba(184,145,63,.5),0 25px 70px rgba(0,0,0,.8),inset 0 0 60px rgba(0,0,0,.6)}
-.tome .corner{position:absolute;width:26px;height:26px;color:#d9b45a;font-size:20px;line-height:26px;text-shadow:0 0 6px rgba(217,180,90,.5)}
-.tome .c1{top:4px;left:6px}.tome .c2{top:4px;right:6px}.tome .c3{bottom:4px;left:6px}.tome .c4{bottom:4px;right:6px}
-.emblem{width:76px;height:76px;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 10px rgba(217,180,90,.45))}
-.title-kicker{font-family:'Cinzel',serif;font-weight:600;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:#a88a4c}
-#title-ui h2{font-family:'Cinzel Decorative','Cinzel',serif;font-weight:900;font-size:clamp(2.5rem,11vw,3.9rem);line-height:1.02;margin:8px 0 4px;letter-spacing:.02em;
-  background:linear-gradient(180deg,#fff1c4 0%,#e9c46a 38%,#b0812c 62%,#f2d48a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 0 #3a2208) drop-shadow(0 0 18px rgba(233,180,80,.35))}
-.flourish{display:flex;align-items:center;gap:12px;margin:10px auto 12px;max-width:340px;color:#c79b45}
-.flourish::before,.flourish::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#b8913f,transparent)}
-.flourish span{font-size:18px;line-height:1}
-.title-tag{font-family:'Cinzel',serif;font-weight:700;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:#c8102e;text-shadow:0 0 10px rgba(200,16,46,.35)}
-.title-sub{font-family:'EB Garamond',serif;font-style:italic;color:#cbbd9a;font-size:1.08rem;line-height:1.4;max-width:24rem;margin:10px auto 4px}
-.party{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
-.party span{font-family:'Cinzel',serif;font-weight:600;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#e2cf9e;
-  border:1px solid rgba(184,145,63,.55);background:rgba(184,145,63,.08);border-radius:3px;padding:5px 10px}
-.title-buttons{display:flex;flex-direction:column;gap:10px;width:min(100%,300px);margin:22px auto 0}
-.title-buttons button{font-family:'Cinzel',serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;padding:.8rem 1rem;cursor:pointer;border-radius:3px;
-  color:#2a1a06;border:1px solid #f3d98f;text-shadow:0 1px 0 rgba(255,240,200,.6);
-  background:linear-gradient(180deg,#f0d48a 0%,#c99a3f 48%,#a8792a 52%,#d8b25e 100%);
-  box-shadow:0 0 0 2px #3b2710,0 6px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,250,220,.7),inset 0 -2px 4px rgba(80,45,10,.5)}
-.title-buttons button:hover{filter:brightness(1.08)}
-.title-buttons button.alt{color:#e9d6a3;text-shadow:none;border:1px solid #b8913f;
-  background:linear-gradient(180deg,#3a2a1c,#22180f);box-shadow:0 0 0 2px #120c07,inset 0 1px 0 rgba(255,220,150,.12)}
-.title-buttons button:active{transform:translateY(1px)}
-.title-foot{margin-top:18px;font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:#7f6a44}
-@media (max-width:480px){.tome{padding:30px 20px 22px}.title-kicker{letter-spacing:.16em;font-size:.66rem}.title-tag{letter-spacing:.06em;font-size:.84rem}.title-foot{letter-spacing:.12em;font-size:.6rem}.party span{letter-spacing:.08em}}
-@media (max-height:640px){.tome{padding:22px 22px 18px}.emblem{width:56px;height:56px}.party{margin:10px 0 14px}.title-foot{display:none}}
-
-/* ---------- phones and narrow windows: stack top / bottom, dice in the middle ---------- */
-@media(max-width:999px){
-  .hud{gap:6px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;
-    grid-template-areas:"head" "left" "right" "mid" "stage" "bar";
-    padding:calc(6px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left))}
-  .hud-head{justify-self:stretch;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:4px 6px 4px 10px}
-  .hud-head h1{font-size:28px;-webkit-text-stroke:1px var(--blood);text-shadow:2px 2px 0 var(--blood-dark)}
-  .status{gap:4px}
-  .chip{min-width:0;padding:2px 7px}
-  .chip small{font-size:8px;letter-spacing:.03em}
-  .chip span{font-size:19px}
-  #heroesPanel{max-height:none;overflow:visible}
-  #heroesPanel .quest{display:none}
-  .heroes{grid-template-columns:1fr 1fr;gap:6px}
-  .card{padding:7px 8px;gap:5px}
-  .card h3{font-size:12.5px}
-  .card h3 em{display:none}
-  .stats{gap:3px}
-  .stats b{font-size:18px}
-  .hpline b{font-size:19px}
-  .pill{font-size:13px;padding:0 6px}
-  #foesWrap{max-height:none;overflow:visible;padding:5px;background:rgba(6,10,7,.6)}
-  #foesWrap h2.sec{display:none}
-  .foegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-  .foegrid.many{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-  .foe{padding:4px 6px;gap:2px}
-  .foe .hpline b{font-size:16px}
-  .foe .meta{font-size:12px}
-  .stage{width:100%;max-height:46vh;padding:9px 9px 11px;gap:6px}
-  .stage .prompt{font-size:16.5px}
-  .stage .sub{font-size:15px;line-height:1.28}
-  .intro{font-size:14.5px;line-height:1.26}
-  .choice{padding:9px 10px;font-size:14.5px;min-width:104px}
-  .choice small{font-size:13px}
-  .tray-outcome{font-size:16px}
-  .tray-hint{font-size:11px}
-  .bar{justify-content:center;flex-wrap:nowrap;padding:4px 6px;gap:6px;background:rgba(6,10,7,.6)}
-  .toggle{font-size:14px;gap:4px}
-  .ghost{font-size:14px;padding:3px 8px}
-  .lg{display:none}
-  .mob-only{display:inline-block}
+@media (max-height:700px) and (orientation:portrait){
+  #dpad{transform:scale(.84)}
+  .rb{width:54px;height:54px}.mq-t{font-size:clamp(15px,5vw,22px)}.mq-s{display:none}
 }
-@media(max-width:999px) and (max-height:700px){
-  .stats{display:none}
-}
-
-/* BIGGUN Arcade return button */
-.arcade-return{display:inline-flex; align-items:center; gap:4px; text-decoration:none; background:var(--night-deep); color:var(--amber-bright); border-color:var(--amber);}
-.arcade-return span[aria-hidden]{font-size:13px;}
-.arcade-return.armed{background:#2a0c0e; border-color:var(--hit); color:var(--hit);}
-/* phones: let the button bar wrap to a second line instead of running off the edges */
-@media(max-width:999px){ .bar{flex-wrap:wrap !important; row-gap:4px} }
 </style>
 </head>
 <body>
-<div id="title-ui">
-  <div class="embers" aria-hidden="true"></div>
-  <div class="tome">
-    <span class="corner c1">❧</span><span class="corner c2" style="transform:scaleX(-1)">❧</span>
-    <span class="corner c3" style="transform:scaleY(-1)">❧</span><span class="corner c4" style="transform:scale(-1,-1)">❧</span>
-    <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
-      <defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset=".5" stop-color="#d9a94a"/><stop offset="1" stop-color="#8a5f1e"/></linearGradient></defs>
-      <g fill="none" stroke="url(#gg)" stroke-width="3" stroke-linejoin="round">
-        <polygon points="50,4 91,27 91,73 50,96 9,73 9,27"/>
-        <polygon points="50,24 74,64 26,64"/>
-        <path d="M50,4 L50,24 M91,27 L74,64 M91,73 L74,64 M50,96 L74,64 M50,96 L26,64 M9,73 L26,64 M9,27 L26,64 M9,27 L50,24 M91,27 L50,24"/>
-      </g>
-      <text x="50" y="56" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="17" fill="#f3d98f">20</text>
-    </svg>
-    <div class="title-kicker">A Solo Adventure for Two Heroes</div>
-    <h2>Dark Temple</h2>
-    <div class="flourish"><span>⚔</span></div>
-    <div class="title-tag">A One-Shot Dungeon Crawl</div>
-    <div class="title-buttons">
-      <button id="beginBtn">Begin the Adventure</button>
-      <button class="alt" id="titleRulesBtn">How to Play</button>
-    </div>
-    <div class="title-foot">12 Rooms · 1 Satanic Priest · Countless Dice</div>
-  </div>
+<div id="shell">
+  <div id="mq"><div class="mq-t">DARK TEMPLE</div><div class="mq-s">INSERT COIN</div></div>
+  <div id="bezel"><div id="frame"><canvas id="scr" width="160" height="144" aria-label="Dark Temple game screen"></canvas><div class="glass"></div></div></div>
+  <div id="deck"></div>
+  <div id="dpad" aria-label="Direction pad"><i class="arm u"><b></b></i><i class="arm l"><b></b></i><i class="arm r"><b></b></i><i class="arm d"><b></b></i><i class="hub"></i></div>
+  <div id="ab"><button class="rb" id="bB" aria-label="B button">B</button><button class="rb" id="bA" aria-label="A button">A</button></div>
+  <div id="ss"><a class="pill" id="arcade-return" data-game="dark-temple" href="index.html" aria-label="Back to the arcade"><span></span><em class="ar-label">ARCADE</em></a><button class="pill" id="bSel" aria-label="Select"><span></span>SELECT</button><div class="coin" aria-hidden="true"><i></i>25&cent;</div><button class="pill" id="bSt" aria-label="Start"><span></span>START</button>
+    <div class="keys">KEYBOARD: <b>ARROWS/WASD</b> MOVE &middot; <b>Z/SPACE</b> A &middot; <b>X/ESC</b> B<br><b>ENTER</b> START &middot; <b>SHIFT</b> SELECT (SOUND)</div></div>
 </div>
-
-<div id="tray" role="button" tabindex="0" aria-label="Roll the dice">
-  <div class="tray-tags" id="trayTags" hidden><span class="tag-foes">Foes</span><span class="tag-heroes">Heroes</span></div>
-</div>
-
-<div class="hud">
-  <header class="hud-head">
-    <h1>Dark Temple</h1>
-    <div class="status" id="status"></div>
-  </header>
-  <div class="bar">
-    <label class="toggle"><input type="checkbox" id="autoFoe"> <span>Auto<span class="lg">-roll</span> foes</span></label>
-    <label class="toggle"><input type="checkbox" id="autoAll"> <span>Auto<span class="lg">-roll</span> all</span></label>
-    <button class="ghost mob-only" id="questBtn">Quest</button>
-    <button class="ghost" id="rulesBtn">Rules</button>
-    <button class="ghost" id="newBtn">New game</button>
-    <a id="arcade-return" class="ghost arcade-return" data-game="dark-temple" href="index.html" aria-label="Back to the arcade"><span aria-hidden="true">🕹️</span><span class="ar-label">Arcade</span></a>
-  </div>
-  <aside id="heroesPanel">
-    <div class="heroes" id="heroes"></div>
-    <div class="quest" id="quest"></div>
-  </aside>
-  <div id="foesWrap" hidden>
-    <h2 class="sec red">The Foes</h2>
-    <div class="foegrid" id="foes"></div>
-  </div>
-  <div class="stage" id="stage">
-    <div id="stTop" class="st-part"></div>
-    <div id="rollbar" hidden><div class="tray-hint" id="trayHint"></div><div class="tray-outcome" id="trayOutcome" aria-live="polite"></div></div>
-    <div id="stBot" class="st-part"></div>
-  </div>
-</div>
-
-<div class="overlay" id="questOverlay">
-  <div class="sheet">
-    <div class="quest" id="quest2"></div>
-    <p style="text-align:center;margin:12px 0 0"><button class="choice primary" id="closeQuest">Close</button></p>
-  </div>
-</div>
-
-<div class="overlay" id="rules">
-  <div class="sheet rules">
-    <h3>Combat dice</h3>
-    <ul class="dl">
-      <li><b>d6 Initiative</b> Each side rolls. High goes first; heroes win ties.</li>
-      <li><b>d20 Attack</b> Add ATK. Meet the target's AC to hit.</li>
-      <li><b>Weapon die</b> Damage on a hit. Sword d8, mace d10, gargoyle d6, centaur &amp; priest d8.</li>
-      <li><b>Fray die</b> Hits even on a miss: 1 = 0, 2–5 = 1, 6+ = 2, to another foe if there is one. Cleric d6, Fighter d8.</li>
-      <li><b>Hidden d6</b> Foe picks a target: odd Cleric, even Fighter.</li>
-      <li><b>Priest's 7–8</b> Possesses the target for d4 turns. They attack their ally.</li>
-    </ul>
-    <h3>Tricks</h3>
-    <ul class="dl">
-      <li><b>Heal</b> d8+2 HP. Revives the fallen.</li>
-      <li><b>Daze</b> One foe loses d4 turns.</li>
-      <li><b>Holy rage</b> +2 ATK for d4 turns.</li>
-      <li><b>Smoke</b> Everyone but the Fighter −2 ATK for d4 turns.</li>
-      <li><b>Throwing star</b> Free extra hit for 3.</li>
-    </ul>
-    <h3>Exploring</h3>
-    <ul class="dl">
-      <li><b>d20 Room</b> 1–7 foes · 8–11 rest (+2 HP) · 12–14 trap · 15–17 treasure · 18–19 stranger · 20 foes + treasure.</li>
-      <li><b>d20 Trap</b> Add DEX to dodge, or take d4.</li>
-      <li><b>Room 5+</b> Deep: nastier foes, and they bring friends.</li>
-    </ul>
-    <h3>Win</h3>
-    <p class="lead">Search all 12 rooms and find evidence of black magic at the temple. Any one of these proves it:</p>
-    <ul class="dl">
-      <li>Slay the Satanic Priest.</li>
-      <li>Find the wand or the athame.</li>
-      <li>Gather 2 writings, pentacles or witnesses, in any mix.</li>
-    </ul>
-    <p class="lead">Both heroes down, you lose.</p>
-    <p style="text-align:center;margin-top:14px"><button class="choice primary" id="closeRules">Close</button></p>
-  </div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(() => {
+{
 const $ = id => document.getElementById(id);
-const r = s => 1 + Math.floor(Math.random() * s);
+const cv = $('scr'), ctx = cv.getContext('2d');
+const W = 160, H = 144;
+const rnd = n => 1 + Math.floor(Math.random() * n);
 const half = n => Math.max(1, Math.ceil(n / 2));
-const sum = a => a.reduce((x, y) => x + y, 0);
-const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+const GB = ['#e0f8d0', '#88c070', '#346856', '#081820'];
+const LAST_FLOOR = 5, DEEP_FROM = 3;
 
-const FOES = {
-  g: {name:'Gargoyle', ac:11, hpN:1, hpS:4, atk:1, dmg:6},
-  c: {name:'Centaur', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
-  p: {name:'Satanic Priest', ac:15, hpN:1, hpS:8, hpMod:6, atk:3, dmg:8, boss:true}
+/* ================= canvas + sprite helpers ================= */
+function mkc(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function rect(g, x, y, w, h, c){ g.fillStyle = c; g.fillRect(x, y, w, h); }
+function sprite(rows, map){
+  const c = mkc(16, 16), g = c.getContext('2d');
+  rows.forEach((r, y) => { r = (r + '................').slice(0, 16);
+    for (let x = 0; x < 16; x++){ const col = map[r[x]]; if (r[x] !== '.' && col) rect(g, x, y, 1, 1, col); } });
+  return c;
+}
+function flipH(src){ const c = mkc(src.width, src.height), g = c.getContext('2d'); g.translate(src.width, 0); g.scale(-1, 1); g.drawImage(src, 0, 0); return c; }
+// Recolour a sprite into the four Game Boy greens and scale it up for battle.
+function big(src, sc = 3){ const c = mkc(src.width * sc, src.height * sc), g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(src, 0, 0, c.width, c.height); return c; }
+function gbify(src, sc = 3, lift = 0){
+  const w = src.width, h = src.height, d = src.getContext('2d').getImageData(0, 0, w, h).data;
+  const c = mkc(w * sc, h * sc), g = c.getContext('2d');
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){
+    const i = (y * w + x) * 4; if (d[i + 3] < 128) continue;
+    const l = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2];
+    rect(g, x * sc, y * sc, sc, sc, GB[Math.max(lift, l > 200 ? 0 : l > 115 ? 1 : l > 45 ? 2 : 3)]);
+  }
+  return c;
+}
+
+/* Heroes share one body template; palettes make the Cleric, the Fighter and strangers. */
+const BODY_DOWN = ["................",".....kkkkkk.....","....kHHHHHHk....","...kHHHHHHHHk...","..EkHSSSSSSHkE..","...kSkSSSSkSk...","...kSSSSSSSSk...","....kSSSSSSk....","...kBBkSSkBBk...","..kBBBBTTBBBBk..","..kSkBBTTBBkSk..","..kSkBBTTBBkSk..","...kkTTTTTTkk..."];
+const BODY_UP   = ["................",".....kkkkkk.....","....kHHHHHHk....","...kHHHHHHHHk...","..EkHHHHHHHHkE..","...kHHHHHHHHk...","...kHHHHHHHHk...","....kHHHHHHk....","...kBBkkkkBBk...","..kBBBBBBBBBBk..","..kSkBBBBBBkSk..","..kSkBBBBBBkSk..","...kkTTTTTTkk..."];
+const BODY_SIDE = ["................","....kkkkkk......","...kHHHHHHk.....","..kHHHHHHHHk....","..kHHHHSSSSk....","..kHHESSSkSk....","..kHHESSSSSk....","...kkSSSSSk.....","....kBBkkk......","...kBBBBBBk.....","...kBBTBSSk.....","...kBBTBBk......","...kTTTTTTk....."];
+const LEGS_A = ["....kBBBBBBk....","....kFFkkFFk....",".....kk..kk....."];
+const LEGS_B = ["....kBBBBBBk....","....kFFk.kFk....",".....kk...k....."];
+const SLEG_A = ["....kBBBBk......","....kFkkFk......",".....k..k......."];
+const SLEG_B = ["....kBBBBk......","...kFk..kFk.....","...kk....kk....."];
+function heroSet(p){
+  const dA = sprite(BODY_DOWN.concat(LEGS_A), p), dB = sprite(BODY_DOWN.concat(LEGS_B), p);
+  const uA = sprite(BODY_UP.concat(LEGS_A), p), uB = sprite(BODY_UP.concat(LEGS_B), p);
+  const sA = sprite(BODY_SIDE.concat(SLEG_A), p), sB = sprite(BODY_SIDE.concat(SLEG_B), p);
+  return { down:[dA, dB, dA, flipH(dB)], up:[uA, uB, uA, flipH(uB)], right:[sA, sB, sA, sB], left:[flipH(sA), flipH(sB), flipH(sA), flipH(sB)], back: big(uA) };
+}
+const SPR = {
+  cleric:  heroSet({k:'#000', H:'#f8d878', S:'#fcbcb0', E:'#fcbcb0', B:'#fcfcfc', T:'#f8b800', F:'#7c4400'}),
+  fighter: heroSet({k:'#000', H:'#bcbcbc', S:'#fcbcb0', B:'#d82800', T:'#7c7c7c', F:'#503000'}),
+  stranger:heroSet({k:'#000', H:'#7c4400', S:'#e09070', B:'#887000', T:'#503000', F:'#503000'})
 };
-const TREASURE = [[50,'Church relics','relics'],[75,'Esoteric writing','writings'],[90,'Pentacles','pentacles'],[95,'Athame','athame'],[100,'Wand','wand']];
-
-let S, GEN = 0;
-const DEEP_FROM = 5;               // rooms 1–4 shallow, room 5 onward deep
-const isDeep = () => S.room >= DEEP_FROM;
-
-function newState(){
-  return {
-    gen: ++GEN, room:0, active:null, combat:false, over:false,
-    heroes:[
-      {id:'cleric', name:'Elf Cleric', short:'Cleric', ac:16, dex:2, atk:1, hp:15, max:15, fray:6, wpn:8, wname:'sword', heal:2, myst:2, rage:2, poss:0, raged:0},
-      {id:'fighter', name:'Human Fighter', short:'Fighter', ac:17, dex:1, atk:2, hp:20, max:20, fray:8, wpn:10, wname:'mace', smoke:4, stars:2, poss:0, raged:0}
-    ],
-    foes:[], smoke:0,
-    q:{relics:0, writings:0, pentacles:0, athame:0, wand:0, witnesses:0, priest:false}
-  };
+const FOE_ART = {
+  p: [["......kkkk......",".....kRRRRk.....","....kRRRRRRk....","...kRRkkkkRRk...","...kRkrkkrkRk...","...kRkkkkkkRk...","...kRRkkkkRRk...","..kRRRRRRRRRRk..",".kSkRRRyyRRRkSk.",".kSkRRyRRyRRkSk.","..kkRRRyyRRRkk..","...kRRRRRRRRk...","...kRRRRRRRRk...","..kRRRRRRRRRRk..","..kRRRRRRRRRRk..","..kkkkkkkkkkkk.."],
+      {k:'#000', R:'#a81000', r:'#f83800', y:'#f8b800', S:'#fcbcb0'}]
+};
+const FOE_SPR = {}, FOE_BIG = {};
+for (const t in FOE_ART){ FOE_SPR[t] = sprite(...FOE_ART[t]); FOE_BIG[t] = big(FOE_SPR[t]); }
+/* Skeleton (8 rolling frames) and demon (6 blink frames), cut from the supplied 16x16 sheet. */
+const SHEET = new Image(); SHEET.src = 'data:image/png;base64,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';
+const sheetReady = new Promise(r => { if (SHEET.complete) r(); else { SHEET.onload = r; SHEET.onerror = r; } });
+const SKULL = [], SKULL_BIG = [], DEMON = [], DEMON_BIG = [];
+function cutSheet(){
+  if (SKULL.length || !SHEET.naturalWidth) return;
+  const cut = (i, row) => { const c = mkc(16, 16); c.getContext('2d').drawImage(SHEET, i * 16, row * 16, 16, 16, 0, 0, 16, 16); return c; };
+  for (let i = 0; i < 8; i++){ SKULL.push(cut(i, 0)); SKULL_BIG.push(big(SKULL[i])); }
+  for (let i = 0; i < 6; i++){ DEMON.push(cut(i, 1)); DEMON_BIG.push(big(DEMON[i])); }
+  FOE_SPR.g = SKULL[0]; FOE_SPR.c = DEMON[0]; FOE_BIG.g = SKULL_BIG[0]; FOE_BIG.c = DEMON_BIG[0];
 }
-
-/* ---------- rendering ---------- */
-function render(){
-  $('status').innerHTML = `
-    <div class="chip"><small>Room</small><span>${S.room} / 12</span></div>
-    <div class="chip ${isDeep()?'deep':''}"><small>Depth</small><span>${isDeep()?'Deep':'Shallow'}</span></div>
-    <div class="chip"><small>Round</small><span>${S.combat? S.round : '—'}</span></div>`;
-
-  $('heroes').innerHTML = S.heroes.map(h => {
-    const pct = Math.max(0, h.hp / h.max * 100);
-    const res = h.id === 'cleric'
-      ? `<span class="pill ${h.heal?'':'zero'}">Heal ×${h.heal}</span><span class="pill ${h.myst?'':'zero'}">Daze ×${h.myst}</span><span class="pill ${h.rage?'':'zero'}">Rage ×${h.rage}</span>`
-      : `<span class="pill ${h.smoke?'':'zero'}">Smoke ×${h.smoke}</span><span class="pill ${h.stars?'':'zero'}">Stars ×${h.stars}</span>`;
-    const cond = (h.hp<=0?'<span class="pill cond">Down</span>':'') + (h.poss>0?`<span class="pill cond">Possessed ${h.poss}</span>`:'') + (S.smoke>0&&h.id!=='fighter'&&h.hp>0?`<span class="pill cond">Smoke −2</span>`:'') + (h.raged>0&&h.hp>0?`<span class="pill cond">Raging +2 (${h.raged})</span>`:'');
-    return `<div class="card ${S.active===h.id?'active':''} ${h.hp<=0?'down':''}">
-      <h3>${h.name}<em>1d${h.wpn} ${h.wname}</em></h3>
-      <div class="stats"><div><small>AC</small><b>${h.ac}</b></div><div><small>DEX</small><b>+${h.dex}</b></div><div><small>ATK</small><b>+${h.atk}</b></div><div><small>FRAY</small><b>d${h.fray}</b></div></div>
-      <div class="hpline"><span class="cinzel" style="font-size:11px;letter-spacing:.1em">HP</span><b>${Math.max(0,h.hp)} / ${h.max}</b></div>
-      <div class="hpbar"><i style="width:${pct}%"></i></div>
-      <div class="res">${res}${cond}</div>
-    </div>`;
-  }).join('');
-
-  const q = S.q, combo = q.writings + q.pentacles + q.witnesses;
-  const conds = [
-    [`2 of writings, pentacles, witnesses`, `${Math.min(combo,2)}/2`, combo>=2],
-    [`Satanic Priest defeated`, q.priest?'✓':'—', q.priest],
-    [`Found wand or athame`, (q.wand||q.athame)?'✓':'—', q.wand||q.athame]
-  ];
-  $('quest').innerHTML = $('quest2').innerHTML = `<h2 class="sec">Victory</h2>
-    <ul>
-      <li class="${S.room>=12?'met':''}"><span>Search 12 rooms</span><span>${Math.min(S.room,12)}/12</span></li>
-      ${conds.map(c=>`<li class="${c[2]?'met':''}"><span>${c[0]}</span><span>${c[1]}</span></li>`).join('')}
-    </ul>
-    <div class="inv">Relics ${q.relics} · Writings ${q.writings} · Pentacles ${q.pentacles} · Witnesses ${q.witnesses}${q.athame?' · Athame':''}${q.wand?' · Wand':''}</div>`;
-
-  const showFoes = S.foes.length > 0;
-  $('foesWrap').hidden = !showFoes;
-  $('foes').classList.toggle('many', S.foes.length > 6);
-  $('foes').innerHTML = S.foes.map(f => `<div class="foe ${f.boss?'boss':''} ${f.hp<=0?'dead':''}">
-    <div class="hpline"><h4>${f.boss && S.foes.length > 6 ? 'Priest' : f.label}</h4><b>${Math.max(0,f.hp)}/${f.max}</b></div>
-    <div class="hpbar"><i style="width:${Math.max(0,f.hp/f.max*100)}%"></i></div>
-    ${(() => { const c = [f.hp<=0?'Slain':'', f.hp>0&&f.daze>0?`Dazed ${f.daze}`:'', f.hp>0&&S.smoke>0?`Smoke −2 (${S.smoke})`:''].filter(Boolean).join(' · ');
-       return c ? `<div class="meta cond">${c}</div>` : `<div class="meta">AC ${f.ac} · +${f.atk}, 1d${f.dmg}</div>`; })()}
-  </div>`).join('');
+// The skull's rotation follows how far it has rolled, so it turns as it slides and rests upright.
+const rollFrame = dx => ((Math.floor(dx / 6) % 8) + 8) % 8;
+// The demon blinks every few seconds (frames 0-5 played in 12 ticks), each one on its own beat.
+const blinkFrame = seed => { const t = (frame + seed * 47) % 200; return t < 12 ? Math.min(5, t >> 1) : 0; };
+function foeImg(f, i){
+  if (f.type === 'g' && SKULL_BIG.length) return SKULL_BIG[rollFrame(B.foeX)];
+  if (f.type === 'c' && DEMON_BIG.length) return DEMON_BIG[blinkFrame(i)];
+  return FOE_BIG[f.type];
 }
+const CHEST_ROWS = ["................","................","...kkkkkkkkkk...","..kOOOOOOOOOOk..","..kOoooooooooOk.","..kOYooooooYOk..","..kkkkkkkkkkkk..","..kOYOOkkOOYOk..","..kOYOOYYOOYOk..","..kOYOOkkOOYOk..","..kOYOOOOOOYOk..","..kOYOOOOOOYOk..","..kkkkkkkkkkkk..","................","................","................"];
+const CHEST_PAL = {k:'#000', O:'#ac7c00', o:'#7c4400', Y:'#f8b800'};
+const CHEST = sprite(CHEST_ROWS, CHEST_PAL);
+const CHEST_OPEN = sprite(["................","...kkkkkkkkkk...","..kOOOOOOOOOOk..","..kkkkkkkkkkkk..","..kkkkkkkkkkkk..","..kOYkkkkkkYOk.."].concat(CHEST_ROWS.slice(6)), CHEST_PAL);
 
-// No visible log: keep short notes from outside combat to summarise each room.
-function log(text, cls=''){
-  if (!S || S.combat || cls === 'room') return;
-  (S.notes = S.notes || []).push(`<span class="n-${cls}">${text}</span>`);
+/* ================= tiles (painted, not authored) ================= */
+function tile(fn){ const c = mkc(16, 16); fn(c.getContext('2d')); return c; }
+const floorPaint = (g, v) => { rect(g,0,0,16,16,'#1e1a30'); rect(g,0,0,16,1,'#141022'); rect(g,0,0,1,16,'#141022');
+  if (v === 1){ rect(g,8,1,1,15,'#141022'); } if (v === 2){ rect(g,1,8,15,1,'#141022'); }
+  rect(g,4+v*3,5,1,1,'#2e2848'); rect(g,11-v,12,1,1,'#2e2848'); rect(g,2,13-v,1,1,'#2a2440'); };
+const T = {
+  floor: [0,1,2].map(v => tile(g => floorPaint(g, v))),
+  wall: tile(g => { rect(g,0,0,16,16,'#0f0c18');
+    for (let r = 0; r < 4; r++){ const off = r % 2 ? 4 : 0; for (let b = -1; b < 2; b++){ const x = b*8 + off; rect(g,x+1,r*4+1,7,3,'#4c3e6e'); rect(g,x+1,r*4+1,7,1,'#6c5c96'); } }
+    rect(g,0,15,16,1,'#06040a'); }),
+  top: tile(g => { rect(g,0,0,16,16,'#0b0912'); rect(g,0,0,16,1,'#1a1528'); }),
+  stairs: tile(g => { floorPaint(g,0); rect(g,1,1,14,14,'#0a0810'); ['#6c5c96','#4c3e6e','#33294c','#1e1830'].forEach((c,i)=>rect(g,2+i,2+i*3,12-i*2,3,c)); }),
+  spikes: tile(g => { floorPaint(g,0); for (let i=0;i<4;i++){ const x=2+(i%2)*7, y=2+(i>>1)*7; rect(g,x+2,y,1,1,'#fcfcfc'); rect(g,x+1,y+1,3,2,'#bcbcbc'); rect(g,x,y+3,5,2,'#7c7c7c'); } }),
+  altar: tile(g => { floorPaint(g,0); rect(g,1,5,14,10,'#000'); rect(g,2,6,12,8,'#5c5c5c'); rect(g,2,6,12,2,'#9c9c9c'); rect(g,5,8,6,6,'#a81000'); rect(g,7,9,2,3,'#f8b800');
+    rect(g,2,1,2,5,'#fcfcfc'); rect(g,12,1,2,5,'#fcfcfc'); rect(g,2,0,2,1,'#f8b800'); rect(g,12,0,2,1,'#f8b800'); })
+};
+function fountainTile(frame, used){ return tile(g => { floorPaint(g,0);
+  rect(g,1,4,14,11,'#000'); rect(g,2,5,12,9,'#8c8c8c'); rect(g,3,6,10,6,used?'#203060':'#3cbcfc'); rect(g,2,13,12,1,'#5c5c5c');
+  rect(g,7,1,2,6,'#8c8c8c'); rect(g,6,0,4,2,'#bcbcbc');
+  if (!used){ rect(g,4+frame*3,7+frame,1,1,'#fcfcfc'); rect(g,10-frame,9,1,1,'#bcf0fc'); } }); }
+const FOUNT = [fountainTile(0,false), fountainTile(1,false)], FOUNT_USED = fountainTile(0,true);
+const TORCH = [0,1].map(f => tile(g => { g.drawImage(T.wall,0,0); rect(g,7,9,2,5,'#7c4400'); rect(g,6,8,4,2,'#503000');
+  rect(g,6+f,3,3,5,'#f83800'); rect(g,7,4+f,2,3,'#f8b800'); rect(g,7,6,1,1,'#fcfcfc'); }));
+
+/* ================= dice faces (Game Boy palette) ================= */
+const DIE_POLY = {
+  4:[[12,1],[23,22],[0,22]], 6:[[2,2],[21,2],[21,21],[2,21]], 8:[[11.5,0],[23,11.5],[11.5,23],[0,11.5]],
+  10:[[11.5,0],[23,9],[11.5,23],[0,9]], 12:[[11.5,0],[23,8],[19,23],[4,23],[0,8]], 20:[[11.5,0],[22,6],[22,17],[11.5,23],[1,17],[1,6]]
+};
+function inPoly(px, py, p){ let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++){
+  if (((p[i][1] > py) !== (p[j][1] > py)) && (px < (p[j][0] - p[i][0]) * (py - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0])) c = !c; } return c; }
+const DIE_COL = {4:['#f0be6c','#d99a3e','#241705'], 6:['#fcfcfc','#e8dfc4','#1a140e'], 8:['#58b878','#2f7d4a','#f5f0e6'],
+  10:['#8c9ca0','#5c6a6e','#f5f0e6'], 12:['#d8503c','#a8221a','#f5f0e6'], 20:['#f8d878','#c9a227','#241705']};
+const DIE_IMG = {};
+for (const s in DIE_POLY){ const c = mkc(24, 24), g = c.getContext('2d'), p = DIE_POLY[s], dc = DIE_COL[s];
+  const ins = (x, y) => x >= 0 && y >= 0 && x < 24 && y < 24 && inPoly(x + .5, y + .5, p);
+  for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++){ if (!ins(x, y)) continue;
+    const edge = !ins(x-1,y) || !ins(x+1,y) || !ins(x,y-1) || !ins(x,y+1);
+    rect(g, x, y, 1, 1, edge ? '#000' : (x + y < 16 ? dc[0] : dc[1])); }
+  DIE_IMG[s] = c; }
+
+/* ================= pixel font (Press Start 2P, thresholded to hard pixels) ================= */
+let glyphs = {}, FONT_TOP = 5;
+function measureFont(){ const t = mkc(8, 16), g = t.getContext('2d'); g.font = '8px "Press Start 2P", monospace'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.fillText('H', 0, 12);
+  const d = g.getImageData(0, 0, 8, 16).data; for (let y = 0; y < 16; y++){ for (let x = 0; x < 8; x++) if (d[(y * 8 + x) * 4 + 3] > 110){ FONT_TOP = y; return; } } }
+function glyph(ch, col){
+  const k = ch + col; if (glyphs[k]) return glyphs[k];
+  const t = mkc(8, 16), tg = t.getContext('2d');
+  tg.font = '8px "Press Start 2P", monospace'; tg.textBaseline = 'alphabetic'; tg.fillStyle = '#fff'; tg.fillText(ch, 0, 12);
+  const c = mkc(8, 9), g = c.getContext('2d'); g.drawImage(t, 0, FONT_TOP, 8, 9, 0, 0, 8, 9);
+  const id = g.getImageData(0, 0, 8, 9), d = id.data, rgb = [1,3,5].map(i => parseInt(col.slice(i, i + 2), 16));
+  for (let i = 0; i < d.length; i += 4){ const on = d[i + 3] > 110; d[i] = rgb[0]; d[i+1] = rgb[1]; d[i+2] = rgb[2]; d[i+3] = on ? 255 : 0; }
+  g.putImageData(id, 0, 0); return (glyphs[k] = c);
 }
+function txt(s, x, y, col = '#fcfcfc', sc = 1){ s = String(s); for (let i = 0; i < s.length; i++) if (s[i] !== ' ') ctx.drawImage(glyph(s[i], col), x + i * 8 * sc, y, 8 * sc, 9 * sc); }
+const txtC = (s, y, col, sc = 1) => txt(s, Math.round(80 - String(s).length * 4 * sc), y, col, sc);
+function cursor(x, y, col){ for (let i = 0; i < 4; i++) rect(ctx, x + i, y + i, 1, 7 - i * 2, col); }
+function box(x, y, w, h, gb){ rect(ctx, x, y, w, h, gb ? GB[0] : '#000'); const c = gb ? GB[3] : '#fcfcfc';
+  rect(ctx, x+2, y+2, w-4, 2, c); rect(ctx, x+2, y+h-4, w-4, 2, c); rect(ctx, x+2, y+2, 2, h-4, c); rect(ctx, x+w-4, y+2, 2, h-4, c);
+  if (!gb){ rect(ctx, x+2, y+2, 1, 1, '#000'); rect(ctx, x+w-3, y+2, 1, 1, '#000'); rect(ctx, x+2, y+h-3, 1, 1, '#000'); rect(ctx, x+w-3, y+h-3, 1, 1, '#000'); } }
 
-/* ---------- interaction primitives ---------- */
-function isAuto(foe){ return $('autoAll').checked || (foe && $('autoFoe').checked); }
-const wait = ms => new Promise(res => setTimeout(res, ms));
+/* ================= sound: square-wave bleeps ================= */
+let AC = null, soundOn = true;
+try { soundOn = localStorage.getItem('dt8-sound') !== '0'; } catch(e){}
+function audio(){ if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} } if (AC && AC.state === 'suspended') AC.resume(); }
+function beep(f, d = .06, type = 'square', vol = .05, slide = 0, delay = 0){
+  if (!soundOn || !AC) return; const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.linearRampToValueAtTime(Math.max(30, f + slide), t + d);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); }
+const tune = (ns, st = .08, type = 'square', vol = .05) => ns.forEach((n, i) => n && beep(n, st * .95, type, vol, 0, i * st));
+const SFX = {
+  move:() => beep(990,.03,'square',.03), ok:() => beep(1320,.06), no:() => beep(180,.1,'square',.05),
+  text:() => beep(1700,.012,'square',.015), bump:() => beep(90,.06,'triangle',.08), dice:() => beep(300 + Math.random()*700,.025,'square',.03),
+  hit:() => beep(220,.14,'sawtooth',.08,-160), heal:() => tune([660,880,1175],.07), miss:() => beep(500,.12,'triangle',.05,-300),
+  trap:() => beep(420,.25,'sawtooth',.08,-360), faint:() => beep(700,.45,'square',.05,-600), chest:() => tune([523,659,784,1047],.07),
+  encounter:() => tune([880,0,880,0,1175,1047,988,932],.06,'square',.05), win:() => tune([523,523,523,659,0,587,659,784],.1),
+  stairs:() => tune([784,659,523,392],.09,'triangle',.08), lose:() => tune([392,370,349,330,0,262],.18,'triangle',.08), step:() => {}
+};
 
-/* ---------- 3D scene: full-screen temple ruins with the dice on a stone dais (PropaganDICE-style) ---------- */
-const Tray = (() => {
-  const SPEED = 1;
-  const api = {ok:false, onFrame:null};
-  let host, renderer, scene, camera, dice = [], W = 1, H = 1, onDone = null;
-  // Orbiting camera, as in PropaganDICE: slow drift, drag to orbit, wheel / pinch to zoom.
-  let theta = 0.3, phi = 0.72, zoom = 1, dist = 18, setTheta = 0.3, shake = 0, lastT = performance.now();
-  const PHI_MIN = 0.3, PHI_MAX = 1.2, ZOOM_MIN = 0.6, ZOOM_MAX = 1.8, SP = 2.8;
-  let free = null;                    // screen rect not covered by the HUD: {l,t,r,b}
-  const flames = [];
-  const TYPES = {
-    d4:{sides:4,color:'#d99a3e',ink:'#241705',font:54},
-    d6:{sides:6,color:'#e8dfc4',ink:'#1a140e',font:130},
-    d8:{sides:8,color:'#2f7d4a',ink:'#f5f0e6',font:78,cy:10},
-    d10:{sides:10,color:'#5c6a6e',ink:'#f5f0e6',font:70,cy:22},
-    d10u:{sides:10,color:'#5c6a6e',ink:'#f5f0e6',font:76,cy:22,label:v=>String(v%10)},
-    'd%':{sides:10,color:'#3a3d42',ink:'#f0be6c',font:62,cy:22,label:v=>String((v%10)*10).padStart(2,'0')},
-    d12:{sides:12,color:'#a8221a',ink:'#f5f0e6',font:96},
-    d20:{sides:20,color:'#c9a227',ink:'#241705',font:66,cy:10}
-  };
-  const NUMFONT = '"Oswald", "Arial Narrow", sans-serif';
-  let UP, edgeMat;
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const protos = {};
-  function facesFromGeometry(geo){
-    if(geo.index)geo=geo.toNonIndexed();
-    const pos=geo.attributes.position,faces=[];
-    for(let i=0;i<pos.count;i+=3){
-      const a=new THREE.Vector3().fromBufferAttribute(pos,i);
-      let b=new THREE.Vector3().fromBufferAttribute(pos,i+1);
-      let c=new THREE.Vector3().fromBufferAttribute(pos,i+2);
-      const n=new THREE.Vector3().subVectors(b,a).cross(new THREE.Vector3().subVectors(c,a)).normalize();
-      const cen=a.clone().add(b).add(c);
-      if(n.dot(cen)<0){n.negate();const t=b;b=c;c=t;}
-      let f=faces.find(f=>f.normal.dot(n)>0.999);
-      if(!f){f={normal:n,tris:[],verts:[]};faces.push(f);}
-      f.tris.push([a,b,c]);
-      [a,b,c].forEach(p=>{if(!f.verts.some(v=>v.distanceToSquared(p)<1e-8))f.verts.push(p);});
-    }
-    return faces;
-  }
-  function d10Faces(r){
-    const h=r,cs=Math.cos(Math.PI/5),a=h*(1-cs)/(1+cs);
-    const T=new THREE.Vector3(0,h,0),B=new THREE.Vector3(0,-h,0);
-    const U=[],L=[];
-    for(let k=0;k<5;k++){const au=k*2*Math.PI/5,al=au+Math.PI/5;
-      U.push(new THREE.Vector3(r*Math.cos(au),a,r*Math.sin(au)));
-      L.push(new THREE.Vector3(r*Math.cos(al),-a,r*Math.sin(al)));}
-    const faces=[];
-    function add(apex,quad){
-      let t1=[apex,quad[0],quad[1]],t2=[apex,quad[1],quad[2]];
-      const n=new THREE.Vector3().subVectors(t1[1],t1[0]).cross(new THREE.Vector3().subVectors(t1[2],t1[0])).normalize();
-      const cen=apex.clone().add(quad[0]).add(quad[1]).add(quad[2]);
-      if(n.dot(cen)<0){n.negate();t1=[t1[0],t1[2],t1[1]];t2=[t2[0],t2[2],t2[1]];}
-      faces.push({normal:n,tris:[t1,t2],verts:[apex,quad[0],quad[1],quad[2]],upRef:apex});
-    }
-    for(let k=0;k<5;k++){const k1=(k+1)%5;add(T,[U[k],L[k],U[k1]]);add(B,[L[k],U[k1],L[k1]]);}
-    return faces;
-  }
-  function faceTexture(type,face){
-    const S=256,cv=document.createElement('canvas');cv.width=cv.height=S;
-    const g=cv.getContext('2d'),T=TYPES[type];
-    g.fillStyle=T.color;g.fillRect(0,0,S,S);
-    const grd=g.createRadialGradient(S*.38,S*.32,8,S*.5,S*.5,S*.72);
-    grd.addColorStop(0,'rgba(255,255,255,.16)');grd.addColorStop(1,'rgba(0,0,0,.14)');
-    g.fillStyle=grd;g.fillRect(0,0,S,S);
-    g.fillStyle=T.ink;g.textAlign='center';g.textBaseline='middle';
-    if(type==='d4'){
-      g.font='700 '+T.font+'px '+NUMFONT;
-      face.corners.forEach(({uv,value})=>{
-        const x=uv.x*S,y=(1-uv.y)*S,dx=x-S/2,dy=y-S/2;
-        g.save();g.translate(S/2+dx*0.58,S/2+dy*0.58);g.rotate(Math.atan2(dx,-dy));g.fillText(String(value),0,2);g.restore();
-      });
-    }else{
-      const size=T.font,cy=S/2+(T.cy||0);
-      const txt=T.label?T.label(face.value):String(face.value);
-      g.font='700 '+size+'px '+NUMFONT;
-      g.fillText(txt,S/2,cy+size*0.04);
-      if(txt==='6'||txt==='9'){const w=size*0.4;g.fillRect(S/2-w/2,cy+size*0.43,w,Math.max(4,size*0.065));}
-    }
-    const tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;
-  }
-  function getProto(type){
-    if(protos[type])return protos[type];
-    const T=TYPES[type];let faces,radius;
-    switch(type){
-      case 'd4':radius=1.4;faces=facesFromGeometry(new THREE.TetrahedronGeometry(radius));break;
-      case 'd6':faces=facesFromGeometry(new THREE.BoxGeometry(1.45,1.45,1.45));radius=1.45*0.866;break;
-      case 'd8':radius=1.15;faces=facesFromGeometry(new THREE.OctahedronGeometry(radius));break;
-      case 'd10':case 'd10u':case 'd%':radius=1.1;faces=d10Faces(radius);break;
-      case 'd12':radius=1.15;faces=facesFromGeometry(new THREE.DodecahedronGeometry(radius));break;
-      default:radius=1.22;faces=facesFromGeometry(new THREE.IcosahedronGeometry(radius));
-    }
-    if(type==='d6'){faces.forEach(f=>{const v0=f.verts[0];let best=null,bd=Infinity;
-      f.verts.forEach(v=>{if(v===v0)return;const dd=v.distanceToSquared(v0);if(dd<bd){bd=dd;best=v;}});
-      f.upRef=v0.clone().add(best).multiplyScalar(0.5);});}
-    const verts=[];
-    faces.forEach(f=>f.verts.forEach(p=>{if(!verts.some(v=>v.distanceToSquared(p)<1e-8))verts.push(p);}));
-    if(type!=='d4'){let k=1;faces.forEach(f=>{if(f.value)return;f.value=k;
-      const o=faces.find(g=>!g.value&&g.normal.dot(f.normal)<-0.999);if(o)o.value=T.sides+1-k;k++;});}
-    const positions=[],normals=[],uvs=[];const geo=new THREE.BufferGeometry();
-    faces.forEach((f,fi)=>{
-      const n=f.normal;
-      const c=f.verts.reduce((s,p)=>s.add(p),new THREE.Vector3()).divideScalar(f.verts.length);
-      const up=(f.upRef||f.verts[0]).clone().sub(c);
-      up.sub(n.clone().multiplyScalar(up.dot(n))).normalize();
-      const right=new THREE.Vector3().crossVectors(up,n).normalize();
-      const R=Math.max.apply(null,f.verts.map(p=>p.distanceTo(c)));
-      const uvOf=p=>{const d=p.clone().sub(c);return new THREE.Vector2(0.5+d.dot(right)/(2*R),0.5+d.dot(up)/(2*R));};
-      f.upDir=up;
-      const start=positions.length/3;
-      f.tris.forEach(t=>t.forEach(p=>{positions.push(p.x,p.y,p.z);normals.push(n.x,n.y,n.z);const uv=uvOf(p);uvs.push(uv.x,uv.y);}));
-      geo.addGroup(start,f.tris.length*3,fi);
-      if(type==='d4')f.corners=f.verts.map(p=>({uv:uvOf(p),value:verts.findIndex(v=>v.distanceToSquared(p)<1e-8)+1}));
-    });
-    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-    geo.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
-    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
-    const mats=faces.map(f=>{const t=faceTexture(type,f);return new THREE.MeshStandardMaterial({map:t,roughness:0.35,metalness:0.02,emissive:0xffffff,emissiveMap:t,emissiveIntensity:0.24});});
-    const edges=new THREE.EdgesGeometry(geo,12);
-    const targets=type==='d4'?verts.map((v,i)=>({dir:v.clone().normalize(),value:i+1,up:null})):faces.map(f=>({dir:f.normal,value:f.value,up:f.upDir}));
-    return(protos[type]={geo,mats,edges,targets,verts,radius});
-  }
-
-  function makeDie(type){
-    const p=getProto(type);const obj=new THREE.Group();
-    const mesh=new THREE.Mesh(p.geo,p.mats);mesh.castShadow=true;mesh.receiveShadow=true;
-    obj.add(mesh);obj.add(new THREE.LineSegments(p.edges,edgeMat));scene.add(obj);
-    return{type,obj,p,value:null,anim:null,home:new THREE.Vector3(),jx:(Math.random()-.5)*.5,jz:(Math.random()-.5)*.5};
-  }
-  // Screen-aligned axes for a camera at angle th: right, and toward the camera (both on the ground plane).
-  const axRight = th => new THREE.Vector3(Math.cos(th), 0, -Math.sin(th));
-  const axToward = th => new THREE.Vector3(Math.sin(th), 0, Math.cos(th));
-
-  // Orientation that shows `value` face-up, upright for a viewer at camera angle yawBase.
-  function chooseOrientation(d,value,yawBase){
-    const pool=value==null?d.p.targets:d.p.targets.filter(t=>t.value===value);
-    const tg=pool[Math.floor(Math.random()*pool.length)]||d.p.targets[0];
-    const q=new THREE.Quaternion().setFromUnitVectors(tg.dir,UP);
-    let yaw;
-    if(tg.up){const u=tg.up.clone().applyQuaternion(q);yaw=Math.PI-Math.atan2(u.x,u.z)+(Math.random()-.5)*0.7;}
-    else yaw=Math.random()*Math.PI*2;
-    yaw+=yawBase;
-    const qf=new THREE.Quaternion().setFromAxisAngle(UP,yaw).multiply(q);
-    let minY=Infinity;d.p.verts.forEach(v=>{minY=Math.min(minY,v.clone().applyQuaternion(qf).y);});
-    return{qf,rest:-minY,value:tg.value};
-  }
-  function settle(d){const o=chooseOrientation(d,null,setTheta);d.qf=o.qf;d.rest=o.rest;d.obj.quaternion.copy(o.qf);d.obj.position.set(d.home.x,o.rest,d.home.z);}
-
-  // Rest spots on the dais, laid out in the camera's frame so a row of dice reads left to right.
-  function layoutHomes(corners){
-    const R=axRight(setTheta), C=axToward(setTheta), n=dice.length;
-    if(corners){
-      // Initiative: heroes' die front-left, foes' die back-right.
-      const a=(fAspect()>1.2)?2.5:1.8, b=1.7;
-      dice[0].home.copy(R.clone().multiplyScalar(-a).add(C.clone().multiplyScalar(b)));
-      dice[1].home.copy(R.clone().multiplyScalar(a).add(C.clone().multiplyScalar(-b)));
-      return;
-    }
-    // Up to three dice sit side by side; front-to-back rows would hide each other from this camera angle.
-    const cols=n<=3?n:Math.max(1,Math.min(n,Math.round(Math.sqrt(n*fAspect()*1.1))));
-    const rows=Math.ceil(n/cols);
-    dice.forEach((d,i)=>{const r=Math.floor(i/cols),c=i%cols;const inRow=r===rows-1?n-r*cols:cols;
-      const x=(c-(inRow-1)/2)*SP+d.jx, z=(r-(rows-1)/2)*SP*0.95+d.jz;
-      d.home.copy(R.clone().multiplyScalar(x).add(C.clone().multiplyScalar(z)));});
-  }
-  function freeRect(){ return free || {l:0,t:0,r:W,b:H}; }
-  function fAspect(){ const f=freeRect(); return Math.max(.3,(f.r-f.l)/Math.max(80,f.b-f.t)); }
-
-  // Distance that fits the dice into the part of the screen the HUD leaves open.
-  function fitDistance(){
-    const R=axRight(theta), C=axToward(theta);
-    let hw=3, hd=3;
-    if(dice.length){ hw=0; hd=0; dice.forEach(d=>{hw=Math.max(hw,Math.abs(d.home.dot(R)));hd=Math.max(hd,Math.abs(d.home.dot(C)));}); hw+=SP/2+0.6; hd+=SP/2+0.9; }
-    const f=freeRect(), fw=Math.max(80,f.r-f.l), fh=Math.max(80,f.b-f.t);
-    const tan=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
-    const diceFit=Math.max(hd/(tan*fh/H), hw/(tan*fw/H))*1.2+3;
-    // Keep the whole dais (and some of the ruins around it) in view, as PropaganDICE does.
-    const daisFit=Math.max(6.6/(tan*fh/H), 4.8/(tan*fw/H))*1.12;
-    return Math.max(diceFit, daisFit);
-  }
-  function placeCamera(dt){
-    const target=fitDistance()*zoom;
-    dist += (target-dist)*Math.min(1,dt*4);
-    const s=Math.sin(phi);
-    camera.position.set(dist*s*Math.sin(theta), dist*Math.cos(phi), dist*s*Math.cos(theta));
-    if(shake>0.001){ camera.position.x+=(Math.random()-.5)*shake; camera.position.y+=(Math.random()-.5)*shake*.6; camera.position.z+=(Math.random()-.5)*shake; shake*=Math.exp(-6*dt); }
-    camera.lookAt(0,0,0);
-    // Shift the picture so the dais sits in the centre of the open area, not the centre of the screen.
-    const f=freeRect();
-    camera.setViewOffset(W,H,W/2-(f.l+f.r)/2,H/2-(f.t+f.b)/2,W,H);
-    scene.fog.near=dist*1.1; scene.fog.far=dist*3.4;
-  }
-
-  function throwDie(d,now,delay,quickThrow,far){
-    const o=chooseOrientation(d,d.target,setTheta);d.value=o.value;d.obj.visible=true;
-    const R=axRight(setTheta), C=axToward(setTheta);
-    const to=new THREE.Vector3(d.home.x,0,d.home.z);
-    const side=4+Math.random()*3, back=5+Math.random()*2.5;
-    const from=far?to.clone().add(R.clone().multiplyScalar(side)).add(C.clone().multiplyScalar(-back))
-                  :to.clone().add(R.clone().multiplyScalar(-side)).add(C.clone().multiplyScalar(back));
-    const dir=to.clone().sub(from);dir.y=0;dir.normalize();
-    const axis=new THREE.Vector3().crossVectors(UP,dir).add(new THREE.Vector3((Math.random()-.5)*.8,(Math.random()-.5)*.8,(Math.random()-.5)*.8)).normalize();
-    const quick=reduceMotion;
-    d.anim={t0:now+delay,dur:(quick?260:(quickThrow?800:1250+Math.random()*450))*SPEED,from,to,qf:o.qf,rest:o.rest,axis,
-      spin:(quick?0.4:(quickThrow?1.6:2.5+Math.random()*2))*Math.PI*2,h:quick?0.3:(quickThrow?1.4:1.6+Math.random()*1.2),R:d.p.radius*1.05};
-  }
-  function applyAnim(d,now){
-    const a=d.anim;let t=(now-a.t0)/a.dur;t=Math.min(1,Math.max(0,t));
-    const e=1-Math.pow(1-t,3);
-    d.obj.position.lerpVectors(a.from,a.to,e);
-    const lift=Math.max(0,a.R-a.rest)*(1-e);
-    const bounce=a.h*Math.pow(1-t,2)*Math.abs(Math.cos(t*Math.PI*3));
-    d.obj.position.y=a.rest+lift+bounce;
-    if(a.spin)d.obj.quaternion.setFromAxisAngle(a.axis,a.spin*(1-e)).multiply(a.qf);else d.obj.quaternion.copy(a.qf);
-    if(t>=1){d.anim=null;d.qf=a.qf;d.rest=a.rest;if(!reduceMotion)shake=Math.max(shake,0.12);}
-  }
-  function resize(){
-    const w=host.clientWidth,h=host.clientHeight;
-    if(w<2||h<2)return;
-    W=w;H=h;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
-  }
-  function loop(now){
-    const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
-    if(!reduceMotion && !dragging) theta+=dt*0.015;
-    let any=false;
-    dice.forEach(d=>{if(d.anim){applyAnim(d,now);any=any||!!d.anim;}});
-    flames.forEach((f,i)=>{const k=0.82+0.18*Math.sin(now*0.011+i*1.7)*Math.sin(now*0.0047+i);f.light.intensity=f.base*k;f.mesh.scale.set(1,0.85+0.3*k,1);});
-    if(W>1){placeCamera(dt);renderer.render(scene,camera);}
-    if(api.onFrame) api.onFrame();
-    if(!any&&onDone){const f=onDone;onDone=null;f();}
-    requestAnimationFrame(loop);
-  }
-
-  // ----- camera controls (drag to orbit; a drag doesn't count as a tap) -----
-  let dragging=false, lx=0, ly=0, moved=0, pinch=null;
-  function bindControls(cv){
-    cv.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;ly=e.clientY;moved=0;});
-    window.addEventListener('pointermove',e=>{ if(!dragging)return; const dx=e.clientX-lx,dy=e.clientY-ly; lx=e.clientX;ly=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
-      if(moved>6){ theta-=dx*0.0062; phi=Math.max(PHI_MIN,Math.min(PHI_MAX,phi-dy*0.0062)); } });
-    window.addEventListener('pointerup',()=>{dragging=false;});
-    window.addEventListener('pointercancel',()=>{dragging=false;});
-    host.addEventListener('click',e=>{ if(moved>8){ e.stopImmediatePropagation(); e.preventDefault(); } moved=0; },true);
-    cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,zoom+e.deltaY*0.0012));},{passive:false});
-    cv.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);moved=99;}},{passive:true});
-    cv.addEventListener('touchmove',e=>{if(e.touches.length===2&&pinch){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-      zoom=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,zoom*(pinch/d)));pinch=d;}},{passive:true});
-    cv.addEventListener('touchend',()=>{pinch=null;});
-  }
-
-  // ----- the temple ruins, in PropaganDICE's low-poly, flat-shaded style -----
-  function buildTemple(){
-    const g=new THREE.Group(), GY=-0.9, blobs=[];
-    const phong=c=>new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:0});
-    const tmp=new THREE.Object3D();
-    const inst=(geo,mat,ms)=>{ if(!ms.length)return; const m=new THREE.InstancedMesh(geo,mat,ms.length); ms.forEach((x,i)=>m.setMatrixAt(i,x)); m.instanceMatrix.needsUpdate=true; g.add(m); };
-    const mat=(x,y,z,sx,sy,sz,ry=0,rx=0,rz=0)=>{tmp.position.set(x,y,z);tmp.rotation.set(rx,ry,rz);tmp.scale.set(sx,sy,sz);tmp.updateMatrix();return tmp.matrix.clone();};
-
-    // Ground: worn flagstones and moss, gently uneven.
-    const gg=new THREE.PlaneGeometry(220,220,48,48), pa=gg.attributes.position, cols=[];
-    const cA=new THREE.Color(0x4a4a4e), cB=new THREE.Color(0x343a32);
-    for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i);pa.setZ(i,Math.sin(x*.9)*.04+Math.cos(y*1.1)*.04);
-      const c=cA.clone().lerp(cB,Math.abs(Math.sin(x*.21)*Math.cos(y*.17)));cols.push(c.r,c.g,c.b);}
-    gg.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));gg.computeVertexNormals();
-    const ground=new THREE.Mesh(gg,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0}));
-    ground.rotation.x=-Math.PI/2;ground.position.y=GY;ground.receiveShadow=true;g.add(ground);
-
-    // The dais: two octagonal stone steps.
-    const top=new THREE.Mesh(new THREE.CylinderGeometry(5.4,5.7,0.9,8),phong(0x4a4950));
-    top.position.y=-0.45;top.receiveShadow=true;g.add(top);
-    const step=new THREE.Mesh(new THREE.CylinderGeometry(6.6,7.0,0.5,8),phong(0x3c3b42));
-    step.position.y=-0.65;step.receiveShadow=true;g.add(step);
-
-    // A ring of columns, some standing, some snapped off, with fallen drums.
-    const colMat=[phong(0x56555d),phong(0x48474f)], capMat=phong(0x3f3e46);
-    const colGeo=new THREE.CylinderGeometry(1,1.1,1,8), boxGeo=new THREE.BoxGeometry(1,1,1);
-    const colMs=[[],[]], capMs=[], drumMs=[];
-    for(let i=0;i<10;i++){
-      const a=i/10*Math.PI*2+0.2, r=11.5+Math.random()*1.5, x=Math.cos(a)*r, z=Math.sin(a)*r;
-      const broken=i%3===1, h=broken?1.4+Math.random()*2.2:7+Math.random()*2.5;
-      colMs[i%2].push(mat(x,GY+h/2,z,0.75,h,0.75,Math.random()));
-      capMs.push(mat(x,GY+0.25,z,2,0.5,2,a));
-      if(!broken) capMs.push(mat(x,GY+h+0.25,z,2.1,0.5,2.1,a));
-      else { const da=a+(Math.random()-.5)*.8, dr=r+2+Math.random()*2; drumMs.push(mat(Math.cos(da)*dr,GY+0.75,Math.sin(da)*dr,0.75,1.6,0.75,0,0,Math.PI/2)); blobs.push([Math.cos(da)*dr,Math.sin(da)*dr,2.6]); }
-      blobs.push([x,z,2.6]);
-    }
-    inst(colGeo,colMat[0],colMs[0]); inst(colGeo,colMat[1],colMs[1]); inst(boxGeo,capMat,capMs); inst(colGeo,colMat[1],drumMs);
-
-    // Rubble scattered through the nave.
-    const rubA=[], rubB=[];
-    for(let i=0;i<26;i++){
-      const a=Math.random()*Math.PI*2, r=8.5+Math.random()*24, s=0.5+Math.random()*1.1;
-      (Math.random()>.5?rubA:rubB).push(mat(Math.cos(a)*r,GY+s*0.35,Math.sin(a)*r,s*1.3,s*0.8,s,Math.random()*3,Math.random()*.3,Math.random()*.3));
-      blobs.push([Math.cos(a)*r,Math.sin(a)*r,s*2.2]);
-    }
-    inst(boxGeo,phong(0x5a5960),rubA); inst(boxGeo,phong(0x46454c),rubB);
-
-    // Broken walls on the horizon, and a few spires.
-    const wA=[], wB=[];
-    for(let i=0;i<18;i++){
-      const a=i/18*Math.PI*2+Math.random()*.2, r=34+Math.random()*10, w=4+Math.random()*6, h=6+Math.random()*14;
-      (Math.random()>.5?wA:wB).push(mat(Math.cos(a)*r,GY+h/2-0.5,Math.sin(a)*r,w,h,2+Math.random()*2,-a+Math.PI/2));
-    }
-    inst(boxGeo,phong(0x35373f),wA); inst(boxGeo,phong(0x40424a),wB);
-    const spireMat=phong(0x2e2f36);
-    [[0.9,40],[2.6,44],[4.1,38],[5.3,46]].forEach(([a,r])=>{
-      const x=Math.cos(a)*r, z=Math.sin(a)*r, h=14+Math.random()*8;
-      const t=new THREE.Mesh(new THREE.CylinderGeometry(2,2.5,h,8),spireMat); t.position.set(x,GY+h/2,z); g.add(t);
-      const c=new THREE.Mesh(new THREE.ConeGeometry(2.7,8+Math.random()*4,8),spireMat); c.position.set(x,GY+h+5,z); g.add(c);
-    });
-
-    // Braziers at the four corners of the dais: warm, flickering light like PropaganDICE's lamps.
-    const iron=phong(0x2a2c30), ironL=phong(0x3a3d42);
-    const flameMat=new THREE.MeshBasicMaterial({color:0xffb84d}), coreMat=new THREE.MeshBasicMaterial({color:0xfff0a0});
-    [1,3,5,7].forEach(k=>{
-      const a=k*Math.PI/4, r=8, x=Math.cos(a)*r, z=Math.sin(a)*r, b=new THREE.Group();
-      const foot=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.7,0.3,6),iron); foot.position.y=0.15; b.add(foot);
-      const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,2.4,6),iron); pole.position.y=1.5; b.add(pole);
-      const bowl=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.35,0.45,8),ironL); bowl.position.y=2.85; b.add(bowl);
-      const fl=new THREE.Group(); fl.position.y=3.05;
-      const outer=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.1,6),flameMat); outer.position.y=0.5; fl.add(outer);
-      const core=new THREE.Mesh(new THREE.ConeGeometry(0.22,0.6,6),coreMat); core.position.y=0.3; fl.add(core);
-      b.add(fl);
-      const light=new THREE.PointLight(0xff9a3c,1.5,18,2); light.position.y=3.6; b.add(light);
-      flames.push({light,mesh:fl,base:1.5});
-      b.position.set(x,GY,z); g.add(b); blobs.push([x,z,1.6]);
-    });
-
-    // Soft blob shadows under props, as in PropaganDICE.
-    const bc=document.createElement('canvas');bc.width=bc.height=64;const bx=bc.getContext('2d');
-    const gr=bx.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(5,5,5,0.55)');gr.addColorStop(1,'rgba(5,5,5,0)');bx.fillStyle=gr;bx.fillRect(0,0,64,64);
-    inst(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(bc),transparent:true,depthWrite:false}),
-      blobs.map(([x,z,s])=>mat(x,GY+0.03,z,s,s,1,0,-Math.PI/2)));
-    return g;
-  }
-
-  api.init = (el) => {
-    host = el;
-    if (typeof THREE === 'undefined') return false;
-    try {
-      renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-      if (!renderer.getContext()) return false;
-    } catch(e){ return false; }
-    UP = new THREE.Vector3(0,1,0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    host.prepend(renderer.domElement);
-    scene=new THREE.Scene();
-    scene.fog=new THREE.Fog(0x5e5a52,16,60);
-    camera=new THREE.PerspectiveCamera(38,1,0.1,300);
-    scene.add(new THREE.HemisphereLight(0x8a8f9a,0x1c1a18,0.8));
-    const moon=new THREE.DirectionalLight(0xdcdcd0,0.85);moon.position.set(6,15,7);moon.castShadow=true;moon.shadow.mapSize.set(1024,1024);
-    Object.assign(moon.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});moon.shadow.bias=-0.0008;moon.shadow.radius=4;scene.add(moon);
-    const fill=new THREE.DirectionalLight(0xffb84d,0.28);fill.position.set(-7,4,7);scene.add(fill);
-    scene.add(buildTemple());
-    edgeMat=new THREE.LineBasicMaterial({color:0x000000,transparent:true,opacity:0.35});
-    new ResizeObserver(resize).observe(host);
-    bindControls(renderer.domElement);
-    try { document.fonts && document.fonts.load('700 64px "Oswald"'); } catch(e){}
-    resize();
-    requestAnimationFrame(loop);
-    api.ok = true;
-    return true;
-  };
-  // list: [{type, value}] — places the dice at rest on the dais, ready to throw.
-  // opts.corners: initiative layout; opts.hidden: [bool,...] dice kept out of sight until thrown.
-  api.set = (list, opts={}) => {
-    if (onDone){ const f=onDone; onDone=null; f(); }
-    dice.forEach(d=>scene.remove(d.obj));
-    setTheta = theta;
-    dice = list.map((x,i) => { const d = makeDie(x.type); d.target = x.value; if (opts.hidden && opts.hidden[i]) d.obj.visible = false; return d; });
-    layoutHomes(!!opts.corners); dice.forEach(settle);
-  };
-  // Throws one die (by index); far = thrown in from the back of the table.
-  api.throwOne = (i, quick, far) => new Promise(res => {
-    throwDie(dice[i], performance.now(), 0, quick, far);
-    onDone = res;
-  });
-  // Throws all dice; resolves when every die has landed on its target value.
-  api.throwAll = (quick) => new Promise(res => {
-    const now = performance.now();
-    dice.forEach((d,k) => throwDie(d, now, k*55, quick));
-    onDone = res;
-  });
-  api.refresh = () => { if (host) resize(); };
-  api.setFree = (rect) => { free = rect; };
-  // Screen position (CSS px) of a point `lift` units above die i's resting spot.
-  api.project = (i, lift=0) => { camera.updateMatrixWorld(); const v = dice[i].home.clone().setY(lift).project(camera); return {x:(v.x+1)/2*W, y:(1-v.y)/2*H}; };
-  return api;
+/* ================= input: touch d-pad, A/B/START/SELECT, keyboard ================= */
+const held = {up:false, down:false, left:false, right:false};
+const pressQ = [];
+const press = b => { audio(); pressQ.push(b); };
+(() => {
+  const pad = $('dpad'); let pid = null;
+  const setDir = (e) => { const r = pad.getBoundingClientRect(), dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+    const prev = ['up','down','left','right'].find(k => held[k]); let nd = null;
+    if (Math.hypot(dx, dy) > 10) nd = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
+    if (nd !== prev){ for (const k in held) held[k] = false; if (nd){ held[nd] = true; press(nd); } pad.className = nd || ''; } };
+  pad.addEventListener('pointerdown', e => { e.preventDefault(); pid = e.pointerId; pad.setPointerCapture(pid); setDir(e); });
+  pad.addEventListener('pointermove', e => { if (e.pointerId === pid) setDir(e); });
+  const end = e => { if (e.pointerId !== pid) return; pid = null; for (const k in held) held[k] = false; pad.className = ''; };
+  pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+  [['bA','a'],['bB','b'],['bSt','start'],['bSel','select']].forEach(([id, b]) => { const el = $(id);
+    el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('on'); press(b); });
+    ['pointerup','pointerleave','pointercancel'].forEach(t => el.addEventListener(t, () => el.classList.remove('on')));
+    el.addEventListener('click', e => { if (e.detail === 0) press(b); }); });
+  const KEYS = {ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',
+    KeyZ:'a',KeyJ:'a',Space:'a',KeyX:'b',KeyK:'b',Escape:'b',Enter:'start',ShiftLeft:'select',ShiftRight:'select',Backspace:'select'};
+  addEventListener('keydown', e => { const b = KEYS[e.code]; if (!b) return; e.preventDefault(); if (e.repeat) return;
+    if (b in held) held[b] = true; press(b); });
+  addEventListener('keyup', e => { const b = KEYS[e.code]; if (b in held) held[b] = false; });
+  addEventListener('contextmenu', e => e.preventDefault());
+  addEventListener('blur', () => { for (const k in held) held[k] = false; });
 })();
 
-// Map a game roll to the dice shown in the tray. d100 = tens die (00–90) + units die (0–9).
-function trayDice(sides, vals){
-  if (sides === 100){
-    const v = vals[0], tens = Math.floor(v/10) % 10, units = v % 10;
-    return [{type:'d%', value: tens || 10}, {type:'d10u', value: units || 10}];
-  }
-  return vals.map(v => ({type:'d'+sides, value:v}));
+/* ================= screen scaling ================= */
+function fit(){
+  const land = matchMedia('(orientation:landscape) and (max-height:620px)').matches, vw = innerWidth, vh = innerHeight;
+  const aw = land ? vw - 2 * Math.max($('dpad').offsetWidth, $('ab').offsetWidth + 40) - 70 : vw - 46;
+  const ah = land ? vh - 40 : vh - $('dpad').offsetHeight - $('ss').offsetHeight - $('mq').offsetHeight - 96;
+  let s = Math.min(aw / W, ah / H); if (s >= 3) s = Math.floor(s); s = Math.max(1, s);
+  cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
 }
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 200));
 
-function setTop(prompt, sub){
-  $('stTop').innerHTML = `<div class="prompt">${prompt}</div>${sub?`<div class="sub">${sub}</div>`:''}`;
+/* ================= scripting primitives ================= */
+let mode = 'boot', busy = false, frame = 0;
+let DLG = null, MENU = null, DICE = null, PANEL = null, aWait = [];
+const timers = [];
+const FX = {flash:0, fade:0, wipe:0, toast:'', toastT:0, banner:'', bannerT:0};
+const wait = n => new Promise(res => timers.push({n, res}));
+const anim = (n, fn) => new Promise(res => timers.push({n, total:n, fn, res}));
+const waitA = () => new Promise(res => aWait.push(res));
+function run(fn){ busy = true; Promise.resolve().then(fn).catch(e => console.error(e)).finally(() => { busy = false; }); }
+
+function wrapText(t, w = 18){ const out = [];
+  t.split('\n').forEach(par => { let line = ''; par.split(' ').forEach(word => { if (!line) line = word; else if ((line + ' ' + word).length <= w) line += ' ' + word; else { out.push(line); line = word; } }); out.push(line); });
+  return out; }
+function say(text, opt = {}){ return new Promise(res => { const lines = wrapText(String(text).toUpperCase()), pages = [];
+  for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2));
+  DLG = {pages, p:0, n:0, t:0, res, auto:opt.auto || 0, hold:!!opt.hold}; }); }
+const show = text => { say(text, {hold:true}); };
+const bsay = text => say(text, {auto:70});      // battle lines advance on their own; A skips
+function dlgFull(){ const pg = DLG.pages[DLG.p]; return DLG.n >= pg.join('').length; }
+function dlgAdvance(){ if (!dlgFull()){ DLG.n = 999; return; }
+  if (DLG.p < DLG.pages.length - 1){ DLG.p++; DLG.n = 0; DLG.t = 0; SFX.move(); return; }
+  if (DLG.hold) return; const r = DLG.res; DLG = null; r(); }
+
+function menu(items, o){ return new Promise(res => { MENU = Object.assign({items, i:o.start || 0, cols:1, colW:0, rowH:12, ox:16, oy:8, cancel:true, res}, o);
+  if (MENU.onMove) MENU.onMove(MENU.items[MENU.i]); }); }
+function menuInput(b){ const M = MENU, n = M.items.length; let i = M.i;
+  if (b === 'up') i -= M.cols; else if (b === 'down') i += M.cols; else if (b === 'left' && M.cols > 1 && i % M.cols) i--; else if (b === 'right' && M.cols > 1 && i % M.cols < M.cols - 1) i++;
+  if (['up','down','left','right'].includes(b)){ if (i >= 0 && i < n && i !== M.i){ M.i = i; SFX.move(); if (M.onMove) M.onMove(M.items[i]); } return; }
+  if (b === 'a'){ const it = M.items[M.i]; if (it.disabled){ SFX.no(); return; } SFX.ok(); MENU = null; M.res(it.value); }
+  if (b === 'b' && M.cancel){ SFX.move(); MENU = null; M.res(null); } }
+const panel = fn => new Promise(res => { PANEL = {fn, res}; });
+
+/* ================= game state ================= */
+let S, F, P, FW;
+function newState(){
+  return {
+    floor:0, since:0, smoke:0,
+    heroes:[
+      {id:'cleric', name:'CLERIC', ac:16, dex:2, atk:1, hp:15, max:15, fray:6, wpn:8, wname:'SWORD', heal:2, myst:2, rage:2, poss:0, raged:0, guard:0, dhp:15},
+      {id:'fighter', name:'FIGHTER', ac:17, dex:1, atk:2, hp:20, max:20, fray:8, wpn:10, wname:'MACE', smoke:4, stars:2, poss:0, raged:0, guard:0, dhp:20}
+    ],
+    q:{relics:0, writings:0, pentacles:0, witnesses:0, athame:0, wand:0, priest:false}
+  };
 }
-// The scene is always on screen; this only shows or hides the roll readout in the stage panel.
-function showTray(on){
-  $('trayTags').hidden = true; Tray.onFrame = null;
-  $('rollbar').hidden = !on;
-}
-
-// Pause on a roll's result so it can be read. Tapping the dice moves on early.
-function hold(auto, busy, el){
-  const ms = auto ? 1400 : (busy ? 2800 : 2300);
-  return new Promise(res => {
-    let t;
-    const done = () => { clearTimeout(t); el.removeEventListener('click', done); res(); };
-    t = setTimeout(done, ms);
-    setTimeout(() => el.addEventListener('click', done), 250);
-  });
-}
-
-// Roll n dice of `sides`. Resolves with array of results once tapped (or auto).
-function roll(prompt, n, sides, opts={}){
-  return rollSet(prompt, Array(n).fill(sides), opts);
-}
-
-// Roll a set of dice together (sides may differ, e.g. [20, 8, 6]).
-// opts: mod, sub, foe, judge(vals,total) -> [text, cls], readout(vals,total) -> {lbl, val}
-function rollSet(prompt, sidesList, opts={}){
-  const gen = S.gen;
-  const {mod=0, sub='', foe=false, judge=null, readout=null} = opts;
-  return new Promise(resolve => {
-    const vals = sidesList.map(sd => r(sd));
-    const n = vals.length, same = sidesList.every(x => x === sidesList[0]);
-    const label = (same ? `${n>1?n:''}d${sidesList[0]}` : sidesList.map(x=>'d'+x).join(' + '))
-      + (mod ? (mod>0?' + '+mod:' − '+(-mod)) : '');
-    const total = sum(vals) + mod;
-    const ro = readout ? readout(vals, total) : {lbl: (n>1||mod) ? 'Total' : 'Rolled', val: total};
-    setTop(prompt, sub);
-    let done = false;
-
-    if (Tray.ok){
-      showTray(true);
-      $('stBot').innerHTML = '';
-      const tray = $('tray'), hint = $('trayHint'), out = $('trayOutcome');
-      hint.textContent = 'Tap to roll ' + label; hint.hidden = false;
-      out.textContent = ''; out.className = 'tray-outcome';
-      Tray.set(sidesList.flatMap((sd,i) => trayDice(sd, [vals[i]])));
-      const go = async () => {
-        if (done || gen !== S.gen) return; done = true;
-        hint.hidden = true;
-        await Tray.throwAll(isAuto(foe));
-        if (gen !== S.gen) return;
-        if (judge){ const j = judge(vals, total); if (j){ out.innerHTML = j[0]; out.className = 'tray-outcome ' + (j[1]||''); } }
-        await hold(isAuto(foe), n > 1 && !same, tray);
-        if (gen !== S.gen) return;
-        resolve(vals);
-      };
-      tray.onclick = go;
-      tray.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
-      if (isAuto(foe)) setTimeout(go, 250);
-      return;
-    }
-
-    // Fallback when 3D isn't available: flat dice.
-    showTray(false);
-    const size = n > 2 ? 'sm' : '';
-    $('stBot').innerHTML = `
-      <button class="diebtn" id="dieBtn" aria-label="Roll ${label}">
-        <div class="dice">${sidesList.map(sd=>`<div class="die d${sd} ${size}">${sd===100?'%':sd}</div>`).join('')}</div>
-        <div class="tap">TAP TO ROLL ${label.toUpperCase()}</div>
-      </button>
-      <div class="outcome" id="outcome"></div>`;
-    const btn = $('dieBtn');
-    const go = async () => {
-      if (done || gen !== S.gen) return; done = true;
-      btn.disabled = true; btn.classList.add('rolling');
-      btn.querySelector('.tap').textContent = 'ROLLING…';
-      const dice = [...btn.querySelectorAll('.die')];
-      const t0 = Date.now(), dur = isAuto(foe) ? 220 : 520;
-      while (Date.now() - t0 < dur){ dice.forEach((d,i) => d.textContent = r(sidesList[i])); await wait(55); }
-      if (gen !== S.gen) return;
-      btn.classList.remove('rolling');
-      dice.forEach((d,i) => d.textContent = vals[i]);
-      btn.querySelector('.tap').outerHTML = `<div class="total">${readout ? `${ro.lbl} ${ro.val}` : (n>1||mod? `Total ${total}` : '')}</div>`;
-      if (judge){ const j = judge(vals, total); if (j){ const o=$('outcome'); o.innerHTML=j[0]; o.className='outcome '+(j[1]||''); } }
-      await hold(isAuto(foe), n > 1 && !same, btn);
-      if (gen !== S.gen) return;
-      resolve(vals);
-    };
-    btn.addEventListener('click', go);
-    if (isAuto(foe)) setTimeout(go, 220);
-  });
-}
-
-// Initiative: heroes' d6 lands near (front-left), then the foes' d6 is thrown in from the back (far-right).
-function rollInitiative(){
-  const gen = S.gen;
-  const hv = r(6), fv = r(6);
-  const verdict = () => `${hv} vs ${fv} · ${fv > hv ? 'Foes first!' : 'Heroes first'}`;
-  setTop(`Round ${S.round} — Initiative`, 'Best d6 goes first · ties go to the heroes');
-  if (!Tray.ok){
-    return (async () => {
-      const [a] = await roll('Initiative — heroes', 1, 6, {sub:'Best d6 goes first'});
-      const [b] = await roll('Initiative — foes', 1, 6, {foe:true, judge:x=>x[0]>a?['Foes strike first!','bad']:['Heroes act first','good']});
-      return [a, b];
-    })();
-  }
-  return new Promise(resolve => {
-    showTray(true);
-    $('stBot').innerHTML = '';
-    const tray = $('tray'), hint = $('trayHint'), out = $('trayOutcome'), tags = $('trayTags');
-    out.textContent = ''; out.className = 'tray-outcome';
-    tags.hidden = false;
-    Tray.set([{type:'d6', value:hv}, {type:'d6', value:fv}], {corners:true, hidden:[false, true]});
-    const placeTags = () => {
-      [['.tag-heroes',0],['.tag-foes',1]].forEach(([sel,i]) => {
-        const p = Tray.project(i, 2.4), el = tags.querySelector(sel);
-        el.style.left = p.x + 'px'; el.style.top = p.y + 'px';
-      });
-    };
-    Tray.onFrame = placeTags;
-    let step = 0;
-    const finish = async () => {
-      out.textContent = verdict(); out.className = 'tray-outcome ' + (fv > hv ? 'bad' : 'good');
-      await hold(isAuto(true), true, tray);
-      tags.hidden = true; Tray.onFrame = null;
-      if (gen !== S.gen) return;
-      resolve([hv, fv]);
-    };
-    const go = async () => {
-      if (gen !== S.gen) return;
-      if (step === 0){
-        step = 1; hint.hidden = true;
-        await Tray.throwOne(0, isAuto(false), false);
-        if (gen !== S.gen) return;
-        out.textContent = `Heroes rolled ${hv}`; out.className = 'tray-outcome';
-        step = 2;
-        if (isAuto(true)) setTimeout(go, 450);
-        else { await wait(500); if (gen !== S.gen || step !== 2) return; out.textContent = ''; hint.textContent = "Tap to roll the foes' d6"; hint.hidden = false; }
-      } else if (step === 2){
-        step = 3; hint.hidden = true;
-        await Tray.throwOne(1, isAuto(true), true);
-        if (gen !== S.gen) return;
-        finish();
-      }
-    };
-    hint.textContent = "Tap to roll the heroes' d6"; hint.hidden = false;
-    tray.onclick = go;
-    tray.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
-    if (isAuto(false)) setTimeout(go, 250);
-  });
-}
-
-// Show choices; resolves with chosen value.
-function choose(prompt, options, sub=''){
-  const gen = S.gen;
-  return new Promise(resolve => {
-    setTop(prompt, sub);
-    showTray(false);
-    $('stBot').innerHTML = `<div class="choices">${options.map((o,i)=>`<button class="choice ${o.cls||''}" data-i="${i}" ${o.disabled?'disabled':''}>${o.label}${o.small?`<small>${o.small}</small>`:''}</button>`).join('')}</div>`;
-    $('stBot').querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
-      if (gen !== S.gen) return;
-      resolve(options[+b.dataset.i].value);
-    }));
-  });
-}
-
-/* ---------- helpers ---------- */
 const liveHeroes = () => S.heroes.filter(h => h.hp > 0);
-const liveFoes = () => S.foes.filter(f => f.hp > 0);
 const partyDown = () => liveHeroes().length === 0;
+const isDeep = () => S.floor >= DEEP_FROM;
+const evidence = () => S.q.writings + S.q.pentacles + S.q.witnesses + S.q.athame + S.q.wand;
 
-function hurtHero(h, d){
-  h.hp = Math.max(0, h.hp - d);
-  if (h.hp === 0){ h.poss = 0; log(`<b>${h.name}</b> falls!`, 'bad'); }
-}
-function hurtFoe(f, d){
-  if (d <= 0 || f.hp <= 0) return;
-  f.hp -= d;
-  if (f.hp <= 0){
-    f.hp = 0;
-    log(`<b>${f.label}</b> is slain.`, 'good');
-    if (f.boss){ S.q.priest = true; log('The Satanic Priest is defeated!', 'good'); }
-  }
-}
-
-/* ---------- game ---------- */
-async function game(){
-  S = newState();
-  render();
-  log('An elf cleric of the Church and a hired human fighter reach the Dark Temple on the edge of the moors.', 'dim');
-  await choose('The Dark Temple', [{label:'Enter the temple', value:1, cls:'primary'}],
-    '<span class="intro">You are an elf cleric sworn to the Church, sent with a hired human fighter to investigate an old temple on the edge of the moors. The locals call it the Dark Temple. Its bells have not rung in a hundred years, yet each night the villagers hear chanting, the grind of stone on stone, and hoofbeats where no horse should be.<br><span style="display:block;height:6px"></span>Rumor says the ruins have become a site for black magic. The Church wants the truth. Descend into the temple, search its halls, and gather proof of whether dark rites are truly afoot. Destroy any practitioners you come across.<i style="display:block;margin-top:8px">Some say a priest still keeps the altar below. Pray he is only a rumor.</i><span style="display:block;margin-top:8px;font-size:14px">Tap each die to roll it.</span></span>');
-
-  while (!S.over){
-    S.room++; S.notes = [];
-    render();
-    log(`Room ${S.room} — ${isDeep()?'Deep':'Shallow'}`, 'room');
-    if (S.room === DEEP_FROM) log('You descend deeper into the temple. Foes grow stronger and travel in company.', 'bad');
-    if (S.room === 12 && !S.facedPriest){
-      await choose('Room 12 — The Altar', [{label:'Face the Priest', value:1, cls:'danger'}],
-        '<i>Candles gutter around a blackened altar. The rumor was true: the Satanic Priest turns from his rite to face you.</i>');
-      log('The Satanic Priest awaits at the altar.', 'bad');
-      await encounter('p');
-      S.foes = []; S.combat = false; S.active = null; S.smoke = 0;
-      render();
-      if (partyDown()){ return defeat(); }
-      if (won()){ return victory(); }
-      await choose(`Room ${S.room} searched`, [{label:'Search on', small:'You still need a victory condition', value:1, cls:'primary'}], (S.notes||[]).join('<br>'));
-      continue;
+/* ================= random dungeon ================= */
+const key = (x, y) => x + ',' + y;
+function genFloor(n){
+  const MW = 44, MH = 34, final = n === LAST_FLOOR;
+  for (let attempt = 0; attempt < 200; attempt++){
+    const map = Array.from({length:MH}, () => new Uint8Array(MW)), rooms = [];
+    for (let i = 0; i < 90 && rooms.length < 8; i++){
+      const w = 4 + rnd(6), h = 4 + rnd(4), x = 2 + rnd(MW - w - 4), y = 2 + rnd(MH - h - 4);
+      if (rooms.some(r => x < r.x + r.w + 2 && x + w + 2 > r.x && y < r.y + r.h + 2 && y + h + 2 > r.y)) continue;
+      rooms.push({x, y, w, h, cx:x + (w >> 1), cy:y + (h >> 1)});
     }
-    const [rv] = await roll(`Room ${S.room}`, 1, 20, {
-      sub:'What lies within?',
-      judge:(v)=>[v[0]<=7?'Foes!':v[0]<=11?'An empty room — rest':v[0]<=14?'A trap!':v[0]<=17?'Treasure':v[0]<=19?'A stranger':'Foes guarding treasure!', v[0]<=7||(v[0]>=12&&v[0]<=14)||v[0]===20?'bad':'good']
-    });
-    if (rv <= 7){ log('Foes lurk here.', 'bad'); await encounter(); }
-    else if (rv <= 11){ emptyRoom(); }
-    else if (rv <= 14){ await trap(); }
-    else if (rv <= 17){ await treasure(); }
-    else if (rv <= 19){ await stranger(); }
-    else { log('Foes guard a hoard!', 'bad'); await encounter(); if (!partyDown()) await treasure(); }
+    if (rooms.length < 5) continue;
+    rooms.forEach(r => { for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) map[y][x] = 1; });
+    const carve = (a, b) => { let x = a.cx, y = a.cy; const hf = Math.random() < .5;
+      const hx = () => { while (x !== b.cx){ map[y][x] = 1; x += Math.sign(b.cx - x); } }, vy = () => { while (y !== b.cy){ map[y][x] = 1; y += Math.sign(b.cy - y); } };
+      if (hf){ hx(); vy(); } else { vy(); hx(); } map[y][x] = 1; };
+    rooms.sort((a, b) => a.cx - b.cx || a.cy - b.cy);
+    for (let i = 1; i < rooms.length; i++) carve(rooms[i - 1], rooms[i]);
+    carve(rooms[rnd(rooms.length) - 1], rooms[rnd(rooms.length) - 1]);
+    const start = rooms[0];
+    // distance from the start, to put the stairs (or the altar) in the farthest room
+    const dist = bfs(map, MW, MH, start.cx, start.cy, new Set());
+    let far = rooms[1]; rooms.forEach(r => { if ((dist[key(r.cx, r.cy)] || 0) > (dist[key(far.cx, far.cy)] || 0)) far = r; });
+    if (final && far.h < 5) continue;
+    const feats = new Map(), used = new Set([key(start.cx, start.cy)]);
+    const spot = (r) => { for (let t = 0; t < 30; t++){ const x = r.x + 1 + Math.floor(Math.random() * (r.w - 2)), y = r.y + 1 + Math.floor(Math.random() * (r.h - 2));
+      if (x === r.cx || y === r.cy || used.has(key(x, y))) continue; let ok = true;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (!map[y + dy][x + dx]) ok = false;
+      if (ok){ used.add(key(x, y)); return {x, y}; } } return null; };
+    const put = (r, type) => { const s = spot(r); if (s) feats.set(key(s.x, s.y), {type, x:s.x, y:s.y, used:false}); return s; };
+    const others = rooms.filter(r => r !== start && r !== far);
+    let stairs = null;
+    if (final){
+      feats.set(key(far.cx, far.y), {type:'altar', x:far.cx, y:far.y, used:false});
+      feats.set(key(far.cx, far.y + 1), {type:'priest', x:far.cx, y:far.y + 1, used:false});
+      used.add(key(far.cx, far.y)); used.add(key(far.cx, far.y + 1));
+    } else { stairs = {x:far.cx, y:far.cy}; used.add(key(far.cx, far.cy)); }
+    const chests = 2 + (n >= DEEP_FROM ? 1 : 0);
+    for (let i = 0; i < chests; i++) put(pickOne(others.length ? others : rooms), 'chest');
+    put(others.length ? others[Math.floor(others.length / 2)] : start, 'fountain');
+    if (Math.random() < .65) put(pickOne(others.length ? others : rooms), 'npc');
+    // hidden traps on open floor, away from the start room
+    const traps = new Set(), floorTiles = [];
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (map[y][x] && !used.has(key(x, y)) && !(x >= start.x && x < start.x + start.w && y >= start.y && y < start.y + start.h)) floorTiles.push([x, y]);
+    for (let i = 0; i < 3 + n && floorTiles.length; i++){ const [x, y] = floorTiles.splice(Math.floor(Math.random() * floorTiles.length), 1)[0]; traps.add(key(x, y)); }
+    // every walkable tile must stay reachable once the solid things are placed
+    const solid = new Set([...feats.values()].map(f => key(f.x, f.y)));
+    const reach = bfs(map, MW, MH, start.cx, start.cy, solid);
+    let walk = 0; for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (map[y][x] && !solid.has(key(x, y))) walk++;
+    if (Object.keys(reach).length !== walk) continue;
+    const torches = new Set();
+    for (let y = 0; y < MH - 1; y++) for (let x = 0; x < MW; x++) if (!map[y][x] && map[y + 1][x] && (x * 7 + y * 13) % 9 === 0) torches.add(key(x, y));
+    return {map, MW, MH, rooms, start, feats, traps, revealed:new Set(), stairs, torches, final};
+  }
+  throw new Error('dungeon generation failed');
+}
+function bfs(map, MW, MH, sx, sy, solid){
+  const d = {[key(sx, sy)]:0}, q = [[sx, sy]];
+  while (q.length){ const [x, y] = q.shift(); for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx = x + dx, ny = y + dy, k = key(nx, ny);
+    if (nx < 0 || ny < 0 || nx >= MW || ny >= MH || !map[ny][nx] || solid.has(k) || k in d) continue; d[k] = d[key(x, y)] + 1; q.push([nx, ny]); } }
+  return d;
+}
+const tileAt = (x, y) => (x < 0 || y < 0 || x >= F.MW || y >= F.MH) ? 0 : F.map[y][x];
 
-    S.foes = []; S.combat = false; S.active = null; S.smoke = 0;
-    render();
+/* ================= overworld ================= */
+const DIRS = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
+const leader = () => liveHeroes()[0] || S.heroes[0];
+const follower = () => liveHeroes()[1] || null;
+let bumpLock = false, stepN = 0;
 
-    if (partyDown()){ return defeat(); }
-    if (won()){ return victory(); }
-    const label = S.room >= 12 ? 'Search on' : 'Next room';
-    const small = S.room === DEEP_FROM - 1 ? 'You descend into the deep' : (S.room >= 12 ? 'You still need a victory condition' : `${12 - S.room} rooms to go`);
-    await choose(`Room ${S.room} searched`, [{label, small, value:1, cls:'primary'}], (S.notes||[]).join('<br>'));
+function worldUpdate(){
+  if (busy || MENU || DLG || PANEL) return;
+  if (P.mv > 0){ P.mv -= 2; if (P.mv <= 0){ P.mv = 0; onStep(); } return; }
+  const d = ['up','down','left','right'].find(k => held[k]);
+  if (!d){ bumpLock = false; return; }
+  P.dir = d; const [dx, dy] = DIRS[d], nx = P.x + dx, ny = P.y + dy, f = F.feats.get(key(nx, ny));
+  if (f){ if (!bumpLock){ bumpLock = true; run(() => interact(f)); } return; }
+  if (!tileAt(nx, ny)){ if (!bumpLock){ bumpLock = true; SFX.bump(); } return; }
+  bumpLock = false;
+  FW.fx = FW.x; FW.fy = FW.y; if (FW.x !== P.x || FW.y !== P.y){ FW.dir = dirTo(FW.x, FW.y, P.x, P.y); FW.x = P.x; FW.y = P.y; }
+  P.fx = P.x; P.fy = P.y; P.x = nx; P.y = ny; P.mv = 16; stepN++;
+}
+const dirTo = (x, y, tx, ty) => tx > x ? 'right' : tx < x ? 'left' : ty > y ? 'down' : 'up';
+
+function onStep(){
+  FW.fx = FW.x; FW.fy = FW.y;
+  const k = key(P.x, P.y);
+  if (F.traps.has(k) && !F.revealed.has(k)) return run(() => trapEvent(k));
+  if (F.stairs && P.x === F.stairs.x && P.y === F.stairs.y) return run(stairsEvent);
+  S.since++;
+  // Random encounters are rolled behind the scenes.
+  if (S.since > 10 && rnd(100) <= 4 + S.floor) run(randomBattle);
+}
+
+async function interact(f){
+  if (f.type === 'chest'){
+    if (f.used){ await say('THE CHEST IS EMPTY.'); return; }
+    f.used = true; SFX.chest(); await treasure('YOU OPEN THE CHEST...');
+  } else if (f.type === 'fountain'){
+    if (f.used){ await say('THE HOLY WATER IS SPENT. ONLY DUST REMAINS.'); return; }
+    f.used = true; const lines = [];
+    S.heroes.forEach(h => { const g = rnd(6) + 2, was = h.hp; h.hp = Math.min(h.max, h.hp + g); h.dhp = h.hp; if (h.hp > was) lines.push(was <= 0 ? `${h.name} RISES AGAIN! (${h.hp} HP)` : `${h.name} +${h.hp - was} HP.`); });
+    SFX.heal(); await say('A FONT OF HOLY WATER. YOU DRINK DEEP.\n' + (lines.join('\n') || 'YOU FEEL NO DIFFERENT.'));
+  } else if (f.type === 'npc'){
+    if (f.used){ await say('THE STRANGER HAS GONE QUIET.'); return; }
+    f.used = true; await stranger(f);
+  } else if (f.type === 'altar'){
+    await say('A BLACKENED ALTAR, SLICK WITH OLD WAX.');
+  } else if (f.type === 'priest'){
+    await say('THE SATANIC PRIEST TURNS FROM HIS RITE.\n"YOU ARE TOO LATE, CHILD OF THE CHURCH."');
+    const res = await battle(bossGroups(), true);
+    if (res === 'win'){ F.feats.delete(key(f.x, f.y)); return victory(); }
   }
 }
 
-function won(){
-  const q = S.q;
-  return S.room >= 12 && ((q.writings + q.pentacles + q.witnesses) >= 2 || q.priest || q.wand || q.athame);
+async function treasure(intro){
+  // d100 rolled under the table.
+  const v = rnd(100);
+  const t = v <= 30 ? 'relics' : v <= 50 ? 'stars' : v <= 75 ? 'writings' : v <= 90 ? 'pentacles' : v <= 95 ? 'athame' : 'wand';
+  if (t === 'stars'){ const n = 2, f = S.heroes[1]; f.stars += n; SFX.chest();
+    await say((intro ? intro + '\n' : '') + `FOUND ${n} THROWING STAR${n > 1 ? 'S' : ''}! THE FIGHTER TUCKS THEM AWAY. (${f.stars})`); return; }
+  S.q[t]++;
+  const msg = {relics:'CHURCH RELICS!', writings:'ESOTERIC WRITINGS! PROOF OF DARK RITES.', pentacles:'PENTACLES SCRAWLED IN BLOOD! PROOF.',
+    athame:'A RITUAL ATHAME! THE FIGHTER TAKES IT. ATK +1.', wand:'A BLACK WAND! ITS POWER DAZES. +2 DAZE.'}[t];
+  if (t === 'athame') S.heroes[1].atk++;
+  if (t === 'wand') S.heroes[0].myst += 2;
+  await say((intro ? intro + '\n' : '') + 'FOUND ' + msg);
+  if (t === 'relics') await relicPrayer('THE CLERIC PRAYS OVER THE RELICS...');
+}
+async function relicPrayer(intro){
+  const c = S.heroes[0]; if (c.hp <= 0) return;
+  const v = rnd(6), [k, n] = [['heal','HEAL'],['myst','DAZE'],['rage','HOLY RAGE']][Math.floor((v - 1) / 2)];
+  c[k]++; SFX.heal(); await say(`${intro}\nTHE PRAYER GRANTS ONE MORE ${n}. (${c[k]})`);
+}
+async function stranger(f){
+  const v = rnd(6);
+  if (v <= 2){ await say('A STARTLED VILLAGER BOLTS INTO THE DARK, DROPPING SOMETHING!'); F.feats.delete(key(f.x, f.y)); await treasure(''); return; }
+  if (v <= 4){ S.heroes[0].heal++; SFX.heal(); await say('A LOST ASCETIC. YOU GUIDE HIM TO SAFETY.\nHE BLESSES THE CLERIC: +1 HEAL.'); F.feats.delete(key(f.x, f.y)); return; }
+  S.q.witnesses++; await say('A FELLOW CLERIC! "I HAVE SEEN THE RITES. I WILL BEAR WITNESS."');
+  await relicPrayer('YOU PRAY TOGETHER...');
+}
+async function trapEvent(k){
+  F.revealed.add(k); SFX.trap(); FX.flash = 6;
+  // The trap's score stays under the table (d4+8 shallow, d8+8 deep); each hero rolls a visible d20 + DEX to beat it.
+  const dc = rnd(isDeep() ? 8 : 4) + 8;
+  await say(`CLICK! SPIKES BURST FROM THE FLOOR! BEAT ${dc} TO DODGE.`);
+  for (const h of liveHeroes()){
+    show(`${h.name}: D20${sgn(h.dex)}\nBEAT ${dc}! PRESS A`);
+    const [v] = await rollDice([20], {labels:['DEX']});
+    const tot = v + h.dex;
+    if (tot > dc){ SFX.ok(); await say(`${tot}! ${h.name} LEAPS CLEAR!`); }
+    else { const d = rnd(4); h.hp = Math.max(0, h.hp - d); h.dhp = h.hp; SFX.hit(); FX.flash = 4;
+      await say(`${tot}... ${h.name} IS CAUGHT AND TAKES ${d}!` + (h.hp <= 0 ? ` ${h.name} FALLS!` : '')); }
+    DICE = null;
+  }
+  if (partyDown()) return gameOver();
+}
+async function stairsEvent(){
+  show(S.floor + 1 === LAST_FLOOR ? 'CHANTING BELOW...\nDESCEND?' : `STAIRS GO DOWN.\nDESCEND TO B${S.floor + 1}F?`);
+  const r = await menu([{label:'YES', value:1}, {label:'NO', value:0}], {x:104, y:52, w:56, h:42, rowH:14, cancel:true, box:'world'});
+  DLG = null;
+  if (r){ SFX.stairs(); await fadeTo(1); await enterFloor(S.floor + 1); }
+}
+async function fadeTo(v){ const a = FX.fade; await anim(16, t => { FX.fade = a + (v - a) * t; }); }
+async function enterFloor(n){
+  S.floor = n; S.since = 0; F = genFloor(n);
+  P = {x:F.start.cx, y:F.start.cy, fx:F.start.cx, fy:F.start.cy, dir:'down', mv:0};
+  FW = {x:P.x, y:P.y, fx:P.x, fy:P.y, dir:'down'};
+  mode = 'world'; await fadeTo(0);
+  FX.banner = `B${n}F`; FX.bannerT = 120;
+  if (n === DEEP_FROM) await say('THE AIR GROWS COLD. FOES DOWN HERE TRAVEL IN COMPANY.');
+  if (n === LAST_FLOOR) await say('THE ALTAR LEVEL. SOMEWHERE AHEAD, THE PRIEST KEEPS HIS RITE.');
+}
+async function pauseMenu(){
+  const c = S.heroes[0];
+  const r = await menu([{label:'PARTY', value:'party'}, {label:'HEAL', value:'heal', disabled:c.hp <= 0 || !c.heal || !S.heroes.some(h => h.hp < h.max)},
+    {label:soundOn ? 'SOUND ON' : 'SOUND OFF', value:'sound'}, {label:'CLOSE', value:null}], {x:72, y:0, w:88, h:60, rowH:12, box:'world'});
+  if (r === 'party') await panel(drawParty);
+  else if (r === 'sound') toggleSound();
+  else if (r === 'heal'){
+    const c2 = S.heroes.filter(h => h.hp < h.max);
+    const t = c2.length === 1 ? c2[0] : await menu(c2.map(h => ({label:h.name, value:h})), {x:72, y:60, w:88, h:36, rowH:12, box:'world'});
+    if (!t) return;
+    // Out of combat, the healing roll happens under the table.
+    const g = rnd(8) + 2, was = t.hp; t.hp = Math.min(t.max, t.hp + g); t.dhp = t.hp; c.heal--; SFX.heal();
+    await say(`THE CLERIC PRAYS. ${t.name} ${was <= 0 ? 'RISES' : 'RECOVERS'} +${t.hp - was} HP.`);
+  }
+}
+function toggleSound(){ soundOn = !soundOn; try { localStorage.setItem('dt8-sound', soundOn ? '1' : '0'); } catch(e){} FX.toast = soundOn ? 'SOUND ON' : 'SOUND OFF'; FX.toastT = 70; if (soundOn) SFX.ok(); }
+
+/* ================= encounters ================= */
+function rollGroups(){
+  // Who stirs in the dark — all rolled under the table, before the battle starts.
+  const deep = isDeep(), v = rnd(12), g = [];
+  if (v <= (deep ? 5 : 7)) g.push(['g', deep ? rnd(4) : half(rnd(6))]);
+  else { g.push(['c', deep ? half(rnd(4)) : 1]); if (deep && rnd(6) >= 4) g.push(['g', half(rnd(4))]); }
+  return g;
+}
+function bossGroups(){ const g = [['p', 1]]; if (rnd(6) >= 4) g.push(['c', 1]); if (rnd(6) >= 4) g.push(['g', rnd(3)]); return g; }
+async function randomBattle(){
+  S.since = 0; SFX.encounter();
+  const res = await battle(rollGroups(), false);
+  return res;
 }
 
-async function encounter(forced){
-  const deep = isDeep();
-  let type = forced;
-  if (!type){
-    const [v] = await roll(`Who stirs in the dark?`, 1, 12, {
-      sub:`Foes Encountered — ${deep?'Deep':'Shallow'} column`, foe:true,
-      judge:(x)=>{ const t = pickFoeType(x[0], deep); return [FOES[t].name + (t==='p'?'!':''), 'bad']; }
-    });
-    type = pickFoeType(v, deep);
-  }
-  if (type === 'p') S.facedPriest = true;
-  const groups = [];
-  if (type === 'g'){
-    const [n] = await roll('How many gargoyles?', 1, 6, {foe:true, judge:x=>[`${x[0]} gargoyle${x[0]>1?'s':''}`,'bad']});
-    groups.push(['g', n]);
-  } else if (type === 'c'){
-    const [n] = await roll('How many centaurs?', 1, 6, {sub:'1d6 ÷ 2, rounded up', foe:true, judge:x=>[`${half(x[0])} centaur${half(x[0])>1?'s':''}`,'bad']});
-    groups.push(['c', half(n)]);
-    if (deep){ const [ch] = await roll('Gargoyles with them?', 1, 6, {sub:'Join on 4–6', foe:true, judge:x=>x[0]>=4?['Gargoyles swoop in!','bad']:['They come alone','good']});
-    if (ch >= 4){ const [m] = await roll('How many gargoyles?', 1, 6, {sub:'1d3 (d6 ÷ 2, rounded up)', foe:true, judge:x=>[`${half(x[0])} gargoyle${half(x[0])>1?'s':''}`,'bad']}); groups.push(['g', half(m)]); } }
-  } else {
-    groups.push(['p', 1]);
-    if (deep){
-    // Deep: a chance (4–6) of centaurs and of gargoyles at the Priest's side, in their usual numbers.
-    const [c1] = await roll('Centaurs at the Priest\'s side?', 1, 6, {sub:'Join on 4–6', foe:true, judge:x=>x[0]>=4?['Centaurs stamp forward!','bad']:['No centaurs','good']});
-    if (c1 >= 4){ const [m1] = await roll('How many centaurs?', 1, 6, {sub:'1d6 ÷ 2, rounded up', foe:true, judge:x=>[`${half(x[0])} centaur${half(x[0])>1?'s':''}`,'bad']}); groups.push(['c', half(m1)]); }
-    const [c2] = await roll('Gargoyles in the rafters?', 1, 6, {sub:'Join on 4–6', foe:true, judge:x=>x[0]>=4?['Gargoyles descend!','bad']:['No gargoyles','good']});
-    if (c2 >= 4){ const [m2] = await roll('How many gargoyles?', 1, 6, {sub:'1d6', foe:true, judge:x=>[`${x[0]} gargoyle${x[0]>1?'s':''}`,'bad']}); groups.push(['g', m2]); }
-    }
-  }
+/* ================= battle (Game Boy style) ================= */
+const FOES = {
+  g:{name:'SKULLY', ac:11, hpN:1, hpS:4, atk:1, dmg:6},
+  c:{name:'DEMON', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
+  p:{name:'PRIEST', ac:15, hpN:1, hpS:8, hpMod:6, atk:3, dmg:8, boss:true}
+};
+let B = null;
+const liveFoes = () => B.foes.filter(f => f.hp > 0);
+const frayDmg = v => v === 1 ? 0 : v <= 5 ? 1 : 2;
+const smokePen = who => (S.smoke > 0 && who !== 'fighter') ? 2 : 0;
+const heroAtk = h => h.atk + (h.raged > 0 ? 2 : 0) - smokePen(h.id);
+const plural = n => n === 'SKULLY' ? 'SKULLIES' : n + 'S';
+const sgn = n => n >= 0 ? '+' + n : String(n);
 
-  // build foes and roll their HP
-  S.foes = [];
-  for (const [t, n] of groups){
-    const def = FOES[t];
-    for (let i = 0; i < n; i++){
-      // HP rolled behind the scenes with the foe's dice (gargoyle 1d6, centaur 2d6, priest 1d8+6).
-      const hp = sum(Array.from({length:def.hpN}, () => r(def.hpS))) + (def.hpMod || 0);
-      const label = n > 1 ? `${def.name} ${String.fromCharCode(65+i)}` : def.name;
-      S.foes.push({...def, label, hp, max:hp, daze:0});
-    }
+async function battle(groups, boss){
+  const foes = [];
+  for (const [t, n] of groups) for (let i = 0; i < n && foes.length < 5; i++){
+    const d = FOES[t], hp = Array.from({length:d.hpN}, () => rnd(d.hpS)).reduce((a, b) => a + b, 0) + (d.hpMod || 0);
+    foes.push({...d, type:t, label:n > 1 ? `${d.name} ${'ABCDE'[i]}` : d.name, hp, max:hp, dhp:hp, daze:0, gone:false});
   }
-  log('You face: ' + S.foes.map(f => `${f.label} (${f.hp} HP)`).join(', ') + '.', 'bad');
-  render();
-  await combat();
-}
+  // Pokemon-style flash, then a wipe to black.
+  for (let i = 0; i < 3; i++){ FX.flash = 4; await wait(8); }
+  await anim(22, t => { FX.wipe = t; });
+  B = {foes, show:0, hero:leader(), foeX:-110, heroX:110, foeY:0, blinkF:0, blinkH:0, shake:0, round:0, fled:false, boss, faint:0};
+  mode = 'battle'; FX.wipe = 0;
+  await anim(40, t => { B.foeX = -110 * (1 - t); B.heroX = 110 * (1 - t); });
+  const names = [...new Set(foes.map(f => f.name))];
+  await say(boss ? 'THE SATANIC PRIEST' + (foes.length > 1 ? ' AND HIS SERVANTS' : '') + ' ATTACK!'
+    : foes.length === 1 ? (foes[0].type === 'g' ? 'A SKULLY ROLLS IN!' : `A ${foes[0].name} BLOCKS THE WAY!`)
+    : foes.every(f => f.type === 'g') ? `${foes.length} SKULLIES COME ROLLING IN!` : `${foes.length} FOES: ${names.length === 1 ? plural(names[0]) : names.join(' & ')}!`);
 
-function pickFoeType(v, deep){
-  if (deep) return v <= 4 ? 'g' : v <= 9 ? 'c' : 'p';
-  return v <= 6 ? 'g' : v <= 11 ? 'c' : 'p';
-}
-
-async function combat(){
-  S.combat = true; S.round = 0; S.smoke = 0;
-  while (liveFoes().length && !partyDown()){
-    S.round++; S.active = null; render();
-    // Initiative is rolled fresh at the start of every round.
-    const [hv, fv] = await rollInitiative();
-    const heroesFirst = hv >= fv;
-    log(`Round ${S.round} initiative: heroes ${hv}, foes ${fv}. ${heroesFirst?'Heroes':'Foes'} go first.`);
-    if (heroesFirst){ await heroPhase(); if (liveFoes().length) await foePhase(); }
+  while (liveFoes().length && !partyDown() && !B.fled){
+    B.round++;
+    await showFoe(liveFoes()[0]);
+    show(`ROUND ${B.round}: D6 EACH\nPRESS A TO ROLL!`);
+    const [hv, fv] = await rollDice([6, 6], {labels:['YOU','FOE']});
+    await bsay(`${hv} VS ${fv}! ${fv > hv ? 'FOES STRIKE FIRST!' : 'HEROES ACT FIRST!'}`);
+    DICE = null;
+    if (hv >= fv){ await heroPhase(); if (liveFoes().length && !B.fled) await foePhase(); }
     else { await foePhase(); if (!partyDown()) await heroPhase(); }
   }
-  S.active = null; S.combat = false;
-  S.heroes.forEach(h => h.raged = 0);
-  if (!partyDown()) log('The room falls quiet. Victory in battle.', 'good');
-  render();
+  DICE = null;
+  let res;
+  if (partyDown()){ res = 'lost'; await bsay('BOTH HEROES HAVE FALLEN...'); }
+  else if (B.fled){ res = 'fled'; await say('GOT AWAY SAFELY!'); }
+  else { res = 'win'; SFX.win(); await say(boss ? 'THE PRIEST IS DESTROYED!' : 'THE FOES ARE VANQUISHED!'); }
+  S.heroes.forEach(h => { h.raged = 0; h.poss = 0; h.guard = 0; h.dhp = h.hp; }); S.smoke = 0;
+  if (res === 'lost'){ await gameOver(); return res; }
+  if (!boss){ await fadeTo(1); mode = 'world'; B = null; await fadeTo(0); }
+  return res;
+}
+
+async function showFoe(f){
+  const i = B.foes.indexOf(f); if (i === B.show) return;
+  await anim(8, t => { B.foeX = 70 * t; }); B.show = i; await anim(8, t => { B.foeX = 70 * (1 - t); });
+}
+async function showHero(h){
+  if (B.hero === h) return;
+  await anim(8, t => { B.heroX = -70 * t; }); B.hero = h; await anim(8, t => { B.heroX = -70 * (1 - t); });
+}
+const hpSettled = () => new Promise(res => { const chk = () => (S.heroes.every(h => Math.abs(h.dhp - h.hp) < .01) && B.foes.every(f => Math.abs(f.dhp - f.hp) < .01)) ? res() : wait(1).then(chk); chk(); });
+
+async function hitFoe(f, d){
+  if (d <= 0 || f.hp <= 0) return;
+  await showFoe(f);
+  f.hp = Math.max(0, f.hp - d); B.blinkF = 18; B.shake = 8; SFX.hit();
+  await hpSettled();
+}
+async function hurtHero(h, d){
+  await showHero(h);
+  h.hp = Math.max(0, h.hp - d); B.blinkH = 18; B.shake = 10; SFX.hit();
+  await hpSettled();
+  if (h.hp <= 0){ h.poss = 0; h.raged = 0; SFX.faint(); await bsay(`${h.name} IS DOWN!`); const n = liveHeroes()[0]; if (n) await showHero(n); }
+}
+async function checkFaints(){
+  for (const f of B.foes){
+    if (f.hp > 0 || f.gone) continue;
+    await showFoe(f); SFX.faint();
+    await anim(20, t => { B.faint = t; }); f.gone = true; B.faint = 0;
+    if (f.boss) S.q.priest = true;
+    await bsay(`${f.label} FELL!`);
+  }
+  const nf = liveFoes()[0]; if (nf) await showFoe(nf);
 }
 
 async function heroPhase(){
   for (const h of S.heroes){
-    if (!liveFoes().length || partyDown()) return;
-    if (h.id === 'fighter' && S.smoke > 0){
-      S.smoke--; render();
-    }
+    if (!liveFoes().length || partyDown() || B.fled) return;
+    if (h.id === 'fighter' && S.smoke > 0) S.smoke--;
     if (h.hp <= 0) continue;
-    S.active = h.id; render();
-    const raging = h.raged > 0;   // holy rage counts down over the raged hero's own turns
-    if (h.poss > 0){
-      await possessedTurn(h);
-      h.poss--;
-    } else {
-      await heroTurn(h);
-    }
+    h.guard = 0;
+    await showHero(h);
+    const raging = h.raged > 0;
+    if (h.poss > 0){ await possessedTurn(h); h.poss--; }
+    else await heroTurn(h, false);
     if (raging && h.raged > 0) h.raged--;
-    render();
   }
-  S.active = null;
 }
 
-// A possessed hero turns their weapon on their ally (no fray). If the ally is down, they only writhe.
+async function heroTurn(h, starUsed){
+  for (;;){
+    DLG = null;
+    const a = await menu([{label:'FIGHT', value:'fight'}, {label:'SKILL', value:'skill'}, {label:'GUARD', value:'guard'}, {label:'RUN', value:'run'}],
+      {x:0, y:96, cols:2, colW:72, rowH:16, ox:16, oy:8, cancel:false, box:'none'});
+    if (a === 'fight'){ const t = await pickFoe(); if (!t) continue; await attack(h, t); return; }
+    if (a === 'guard'){ h.guard = 1; SFX.ok(); await bsay(`${h.name} RAISES A GUARD! AC +4 TILL NEXT TURN.`); return; }
+    if (a === 'run'){
+      if (B.boss){ SFX.no(); await bsay('THE PRIEST BARS THE WAY! NO ESCAPE!'); continue; }
+      show('D20: 10+ TO FLEE\nPRESS A TO ROLL!');
+      const [v] = await rollDice([20], {labels:['RUN']});
+      if (v >= 10){ B.fled = true; DICE = null; return; }
+      await bsay(`${v}... CAN'T ESCAPE!`); DICE = null; return;
+    }
+    if (a === 'skill'){
+      const sk = h.id === 'cleric'
+        ? [{label:`HEAL ${h.heal}`, value:'heal', disabled:!h.heal || !S.heroes.some(x => x.hp < x.max)}, {label:`DAZE ${h.myst}`, value:'daze', disabled:!h.myst}, {label:`RAGE ${h.rage}`, value:'rage', disabled:!h.rage}]
+        : [{label:`SMOKE ${h.smoke}`, value:'smoke', disabled:!h.smoke || S.smoke > 0}, {label:`STAR ${h.stars}`, value:'star', disabled:!h.stars || starUsed}];
+      const s = await menu(sk, {x:0, y:96, cols:2, colW:72, rowH:16, ox:16, oy:8, cancel:true, box:'none'});
+      if (!s) continue;
+      if (await skill(h, s) === 'again') return heroTurn(h, true);
+      return;
+    }
+  }
+}
+async function pickFoe(){
+  const fs = liveFoes(); if (fs.length === 1) return fs[0];
+  const r = await menu(fs.map(f => ({label:f.label, value:f})), {x:48, y:96 - (fs.length * 10 + 14), w:112, h:fs.length * 10 + 14, rowH:10, ox:16, oy:6, box:'gb',
+    start:Math.max(0, fs.indexOf(B.foes[B.show])), onMove:it => { B.show = B.foes.indexOf(it.value); }});
+  return r;
+}
+async function pickHero(list){
+  if (list.length === 1) return list[0];
+  return menu(list.map(h => ({label:h.name + (h.hp <= 0 ? ' X' : ''), value:h})), {x:64, y:62, w:96, h:34, rowH:12, ox:16, oy:7, box:'gb'});
+}
+
+async function attack(h, t){
+  const atk = heroAtk(h), others = liveFoes().filter(f => f !== t);
+  const ft = others.length ? others.sort((a, b) => a.hp - b.hp)[0] : t;
+  show(`D20${sgn(atk)} VS AC${t.ac}\nPRESS A TO ROLL!`);
+  const [d, dm, fr] = await rollDice([20, h.wpn, h.fray], {labels:['HIT','DMG','FRY']});
+  const hit = d + atk >= t.ac, fd = frayDmg(fr);
+  if (hit){ await bsay(`${d + atk}! ${h.name} HITS ${t.label} FOR ${dm}!`); await hitFoe(t, dm); }
+  else { SFX.miss(); await bsay(`${d + atk}... ${h.name} MISSES!`); }
+  if (fd && ft.hp > 0){ await bsay(`FRAY ${fr}: ${fd} DAMAGE TO ${ft.label}.`); await hitFoe(ft, fd); }
+  else if (!fd) await bsay(`FRAY ${fr}: NOTHING.`);
+  DICE = null;
+  await checkFaints();
+}
+async function skill(h, s){
+  if (s === 'heal'){
+    const t = await pickHero(S.heroes.filter(x => x.hp < x.max)); if (!t) return;
+    show(`HEAL: D8+2 HP\nPRESS A TO ROLL!`);
+    const [v] = await rollDice([8], {labels:['HEL']});
+    const was = t.hp; t.hp = Math.min(t.max, t.hp + v + 2); h.heal--; SFX.heal(); B.blinkH = 0;
+    if (was <= 0) await showHero(t);
+    await bsay(`${t.name} ${was <= 0 ? 'RISES AGAIN' : 'RECOVERS'} +${t.hp - was} HP!`); DICE = null; await hpSettled();
+  } else if (s === 'daze'){
+    const t = await pickFoe(); if (!t) return;
+    show(`DAZE: D4 TURNS\nPRESS A TO ROLL!`);
+    const [v] = await rollDice([4], {labels:['DZE']});
+    t.daze = v; h.myst--; SFX.ok(); await bsay(`${t.label} IS DAZED FOR ${v} TURN${v > 1 ? 'S' : ''}!`); DICE = null;
+  } else if (s === 'rage'){
+    const t = await pickHero(liveHeroes()); if (!t) return;
+    show(`RAGE +2: D4 TURNS\nPRESS A TO ROLL!`);
+    const [v] = await rollDice([4], {labels:['RGE']});
+    t.raged = v; h.rage--; SFX.heal(); await bsay(`HOLY RAGE FILLS ${t.name}! +2 ATK, ${v} TURN${v > 1 ? 'S' : ''}.`); DICE = null;
+  } else if (s === 'smoke'){
+    show('SMOKE: D4 TURNS\nPRESS A TO ROLL!');
+    const [v] = await rollDice([4], {labels:['SMK']});
+    S.smoke = v; h.smoke--; SFX.ok(); await bsay(`SMOKE FILLS THE ROOM FOR ${v} TURN${v > 1 ? 'S' : ''}!`); DICE = null;
+  } else if (s === 'star'){
+    const t = await pickFoe(); if (!t) return;
+    h.stars--; await bsay(`THROWING STAR! 3 DAMAGE TO ${t.label}!`); await hitFoe(t, 3); await checkFaints();
+    if (liveFoes().length) return 'again';
+  }
+}
 async function possessedTurn(h){
   const ally = S.heroes.find(x => x !== h);
-  const left = `${h.poss} turn${h.poss>1?'s':''} of possession left`;
-  if (!ally || ally.hp <= 0){
-    await choose(`${h.name} is possessed!`, [{label:'Struggle…', value:1}], `With no one beside them, they writhe and cannot act. (${left})`);
-    log(`${h.name} writhes under possession.`, 'bad');
-    return;
-  }
+  if (!ally || ally.hp <= 0){ await bsay(`${h.name} IS POSSESSED AND WRITHES IN SILENCE.`); return; }
   const atk = heroAtk(h);
-  const [d, dm] = await rollSet(`${h.name} is possessed and attacks ${ally.name}!`, [20, h.wpn], {
-    foe:true,
-    sub:`d20 ${atkText(h)} vs AC ${ally.ac} · d${h.wpn} ${h.wname} · ${left}`,
-    readout: v => ({lbl:'To hit', val: v[0] + atk}),
-    judge: v => v[0] + atk >= ally.ac ? [`Hit! ${v[1]} dmg to ${ally.short}`, 'bad'] : ['Miss!', 'good']
-  });
-  if (d + atk >= ally.ac){
-    log(`Possessed, ${h.name} strikes ${ally.name} for <b>${dm}</b>.`, 'bad');
-    hurtHero(ally, dm);
-  } else log(`Possessed, ${h.name} swings at ${ally.name} and misses.`, 'dim');
-  render();
-}
-
-async function heroTurn(h, starThrown = false){
-  const opts = [{label:`Attack`, small:`1d${h.wpn} ${h.wname}`, value:'atk', cls:'primary'}];
-  if (h.id === 'cleric'){
-    const needs = S.heroes.some(x => x.hp < x.max);
-    opts.push({label:'Heal', small:`1d8+2 · ${h.heal} left`, value:'heal', disabled: !h.heal || !needs});
-    opts.push({label:'Daze', small:`stun a foe · ${h.myst} left`, value:'myst', disabled: !h.myst});
-    opts.push({label:'Holy rage', small:`+2 ATK · ${h.rage} left`, value:'rage', disabled: !h.rage});
-  } else {
-    opts.push({label:'Smoke bomb', small:`−2 ATK to others · ${h.smoke} left`, value:'smoke', disabled: !h.smoke || S.smoke > 0});
-    if (!starThrown) opts.push({label:'Throwing star', small:`auto-hit · 3 dmg · ${h.stars} left`, value:'star', disabled: !h.stars});
-  }
-  const a = await choose(`${h.name}'s turn`, opts, starThrown || '');
-
-  if (a === 'star'){
-    // A bonus attack that always hits for a flat 3 damage; then the Fighter still takes their turn.
-    const t = await pickFoe('Throw a star at…');
-    h.stars--;
-    log(`${h.name}'s star strikes ${t.label} for <b>3</b>.`);
-    hurtFoe(t, 3);
-    render();
-    if (!liveFoes().length) return;
-    return heroTurn(h, `Star hits ${t.label} for 3${t.hp <= 0 ? ' — slain!' : ` (${t.hp} HP left)`}. Now take your turn.`);
-  }
-
-  if (a === 'atk'){
-    const t = await pickFoe(`${h.name} attacks…`);
-    const others = liveFoes().filter(f => f !== t);
-    const ft = others.length ? others.sort((a,b)=>a.hp-b.hp)[0] : t;
-    const atk = heroAtk(h);
-    const [d, dm, fr] = await rollSet(`${h.name} attacks ${t.label}`, [20, h.wpn, h.fray], {
-      sub: `d20 ${atkText(h)} vs AC ${t.ac} · d${h.wpn} ${h.wname} · d${h.fray} fray${ft !== t ? ' → ' + ft.label : ''}`,
-      readout: v => ({lbl:'To hit', val: v[0] + atk}),
-      judge: v => {
-        const hit = v[0] + atk >= t.ac, fd = frayDmg(v[2]);
-        return [`${hit ? `Hit! ${v[1]} dmg` : 'Miss'} · Fray ${fd}`, hit ? 'good' : 'bad'];
-      }
-    });
-    if (d + atk >= t.ac){
-      log(`${h.name} hits ${t.label} for <b>${dm}</b>.`);
-      hurtFoe(t, dm);
-    } else log(`${h.name} misses ${t.label}.`, 'dim');
-    const fd = frayDmg(fr);
-    if (fd && ft.hp > 0){ log(`Fray: ${fd} to ${ft.label}.`); hurtFoe(ft, fd); }
-    render();
-  } else if (a === 'heal'){
-    const cands = S.heroes.filter(x => x.hp < x.max);
-    const target = cands.length === 1 ? cands[0] : await choose('Heal whom?', cands.map(x => ({label:x.name, small:`${x.hp}/${x.max} HP${x.hp<=0?' · down':''}`, value:x})));
-    const [v] = await roll(`Healing ${target.name}`, 1, 8, {mod:2, judge:(x,tot)=>[`+${tot} HP`,'good']});
-    const was = target.hp; target.hp = Math.min(target.max, target.hp + v + 2); h.heal--;
-    log(`${h.name} heals ${target.name} for ${target.hp - was}${was<=0?' — back on their feet!':''}.`, 'good');
-  } else if (a === 'myst'){
-    const t = await pickFoe('Daze which foe?');
-    const [v] = await roll(`Daze ${t.label}`, 1, 4, {sub:'Dazed for 1d4 turns', judge:x=>[`Dazed ${x[0]} turn${x[0]>1?'s':''}`,'good']});
-    t.daze = v; h.myst--;
-    log(`${t.label} is dazed for ${v} turn${v>1?'s':''}.`, 'good');
-  } else if (a === 'rage'){
-    const cands = liveHeroes();
-    const target = cands.length === 1 ? cands[0] : await choose('Holy rage on whom?', cands.map(x => ({label:x.name, small:`ATK +${x.atk} → +${x.atk+2}${x.raged>0?` · raging ${x.raged}`:''}`, value:x})));
-    const [v] = await roll(`Holy rage on ${target.name}`, 1, 4, {sub:'+2 ATK for their next 1d4 turns', judge:x=>[`+2 ATK for ${x[0]} turn${x[0]>1?'s':''}`,'good']});
-    target.raged = v; h.rage--;
-    log(`Holy rage fills ${target.name}: +2 ATK for ${v} turn${v>1?'s':''}.`, 'good');
-  } else if (a === 'smoke'){
-    const [v] = await roll('Smoke bomb!', 1, 4, {sub:'Everyone but the Fighter attacks at −2 for 1d4 turns', judge:x=>[`−2 ATK for ${x[0]} turn${x[0]>1?'s':''}`,'good']});
-    S.smoke = v; h.smoke--;
-    log(`Smoke fills the room — everyone but the Fighter attacks at −2 for ${v} turn${v>1?'s':''}.`, 'good');
-  }
-  render();
-}
-
-// A hero's attack bonus right now: base ATK, +2 holy rage, −2 smoke (Cleric only).
-const heroAtk = h => h.atk + (h.raged > 0 ? 2 : 0) - smokePenalty(h.id);
-const atkText = h => `+ ${h.atk}${h.raged > 0 ? ' + 2 rage' : ''}${smokePenalty(h.id) ? ' − 2 smoke' : ''}`;
-// Smoke bomb: −2 ATK for everyone except the Fighter who threw it.
-const smokePenalty = who => (S.smoke > 0 && who !== 'fighter') ? 2 : 0;
-const frayDmg = v => v === 1 ? 0 : v <= 5 ? 1 : 2;
-
-async function pickFoe(prompt){
-  const fs = liveFoes();
-  if (fs.length === 1) return fs[0];
-  return choose(prompt, fs.map(f => ({label:f.label, small:`${f.hp} HP · AC ${f.ac}`, value:f, cls:f.boss?'danger':''})));
+  show(`POSSESSED ${h.name}\nSTRIKES ${ally.name}!`);
+  const [d, dm] = await rollDice([20, h.wpn], {auto:true, labels:['HIT','DMG']});
+  if (d + atk >= ally.ac + (ally.guard ? 4 : 0)){ await bsay(`${d + atk}! ${ally.name} TAKES ${dm}!`); DICE = null; await hurtHero(ally, dm); await showHero(h); }
+  else { SFX.miss(); await bsay(`${d + atk}... THE BLOW GOES WIDE.`); DICE = null; }
 }
 
 async function foePhase(){
-  S.active = null; render();
-  for (const f of S.foes){
+  for (const f of B.foes){
     if (f.hp <= 0 || partyDown()) continue;
-    if (f.daze > 0){ log(`${f.label} is dazed and does nothing.`, 'dim'); f.daze--; render(); continue; }
-    const tv = r(6); // target chosen behind the scenes: odd = Cleric, even = Fighter
-    // Foes leave a possessed hero alone; they go after whoever else is standing.
+    if (f.daze > 0){ await showFoe(f); f.daze--; await bsay(`${f.label} IS DAZED AND STANDS STILL.`); continue; }
     const valid = liveHeroes().filter(h => h.poss <= 0);
-    if (!valid.length){ log(`${f.label} circles the possessed hero but holds back.`, 'dim'); continue; }
-    let target = S.heroes[tv % 2 ? 0 : 1];
-    if (!valid.includes(target)) target = valid[0];
-    const fatk = f.atk - smokePenalty('foe');
-    const [a, dm] = await rollSet(`${f.label} attacks ${target.name}`, [20, f.dmg], {
-      foe:true,
-      sub:`d20 + ${f.atk}${fatk !== f.atk ? ' − 2 smoke' : ''} vs AC ${target.ac} · d${f.dmg} damage${f.boss ? ' · above 6 possesses' : ''}`,
-      readout: v => ({lbl:'To hit', val: v[0] + fatk}),
-      judge: v => v[0] + fatk >= target.ac
-        ? [`Hit! ${v[1]} dmg${f.boss && v[1] > 6 ? ' — possession!' : ''}`, 'bad']
-        : ['Miss!', 'good']
-    });
-    if (a + fatk >= target.ac){
-      log(`${f.label} hits ${target.name} for <b>${dm}</b>.`, 'bad');
-      hurtHero(target, dm);
+    if (!valid.length){ await showFoe(f); await bsay(`${f.label} CIRCLES THE POSSESSED HERO.`); continue; }
+    // The foe's choice of target is a hidden d6: odd Cleric, even Fighter.
+    let target = S.heroes[rnd(6) % 2 ? 0 : 1]; if (!valid.includes(target)) target = valid[0];
+    await showFoe(f); await showHero(target);
+    const fatk = f.atk - smokePen('foe'), ac = target.ac + (target.guard ? 4 : 0);
+    show(`${f.label}\nATTACKS ${target.name}!`);
+    const [a, dm] = await rollDice([20, f.dmg], {auto:true, labels:['HIT','DMG']});
+    if (a + fatk >= ac){
+      await bsay(`${a + fatk}! HIT FOR ${dm}!` + (f.boss && dm > 6 ? ' A DARK SPIRIT LUNGES!' : ''));
+      DICE = null; await hurtHero(target, dm);
       if (f.boss && dm > 6 && target.hp > 0){
-        const [p] = await roll(`${target.name} is possessed!`, 1, 4, {foe:true, sub:'For 1d4 turns', judge:x=>[`${x[0]} turn${x[0]>1?'s':''}`,'bad']});
-        target.poss = p;
-        log(`${target.name} is possessed for ${p} turn${p>1?'s':''}!`, 'bad');
+        show('POSSESSION!\nFOR D4 TURNS...');
+        const [p] = await rollDice([4], {auto:true, labels:['POS']});
+        target.poss = p; await bsay(`POSSESSED FOR ${p} TURN${p > 1 ? 'S' : ''}! THEY WILL STRIKE THEIR ALLY.`); DICE = null;
       }
-    } else log(`${f.label} misses ${target.name}.`, 'dim');
-    render();
+    } else { SFX.miss(); await bsay(`${a + fatk}... MISSED!`); DICE = null; }
   }
 }
 
-async function trap(){
-  log('A trap!', 'bad');
-  const tdie = isDeep() ? 8 : 4;   // shallow 1d4+8, deep 1d8+8
-  const [v] = await roll('A trap springs!', 1, tdie, {mod:8, sub:`Score to beat: 1d${tdie} + 8 (${isDeep()?'deep':'shallow'})`, foe:true, judge:(x,t)=>[`Beat ${t}`,'bad']});
-  const dc = v + 8;
-  for (const h of liveHeroes()){
-    S.active = h.id; render();
-    const [s] = await roll(`${h.name} dodges`, 1, 20, {mod:h.dex, sub:`d20 + DEX, beat ${dc}`, judge:(x,t)=>t>dc?['Safe!','good']:['Caught!','bad']});
-    if (s + h.dex > dc) log(`${h.name} avoids the trap (${s+h.dex} vs ${dc}).`, 'good');
-    else {
-      const [d] = await roll(`${h.name} takes damage`, 1, 4, {foe:true, judge:x=>[`${x[0]} damage`,'bad']});
-      log(`${h.name} is caught by the trap for <b>${d}</b> damage.`, 'bad');
-      hurtHero(h, d);
-    }
-    render();
-  }
-  S.active = null;
-}
-
-// An empty room lets the party catch its breath: each standing hero recovers up to 2 HP (never above max).
-function emptyRoom(){
-  const gains = liveHeroes().map(h => { const was = h.hp; h.hp = Math.min(h.max, h.hp + 2); return [h, h.hp - was]; });
-  log('The room is empty. You catch your breath in the dust and silence.', 'dim');
-  const healed = gains.filter(g => g[1] > 0);
-  if (healed.length) log(healed.map(([h,d]) => `${h.short} +${d} HP`).join(' · '), 'good');
-  render();
-}
-
-async function treasure(){
-  const [v] = await roll('Treasure!', 1, 100, {sub:'What do you find?', judge:x=>[TREASURE.find(t=>x[0]<=t[0])[1],'good']});
-  const t = TREASURE.find(t => v <= t[0]);
-  S.q[t[2]]++;
-  log(`Found: <b>${t[1]}</b>.`, 'good');
-  render();
-  if (t[2] === 'relics') await relicPrayer();
-}
-
-// Church relics: the Cleric prays and rolls d6 to learn another spell (1–2 heal, 3–4 daze, 5–6 holy rage). No cap.
-async function relicPrayer(title = 'The Cleric prays over the relics'){
-  const c = S.heroes[0];
-  if (c.hp <= 0) return;
-  const spells = [['heal','Heal'],['myst','Daze'],['rage','Holy rage']];
-  const [v] = await roll(title, 1, 6, {
-    sub:'1–2 heal · 3–4 daze · 5–6 holy rage',
-    judge: x => [`+1 ${spells[Math.floor((x[0]-1)/2)][1]}`, 'good']
+/* ---------- dice in the battle field ---------- */
+function rollDice(sides, opt = {}){
+  return new Promise(res => {
+    DICE = {d:sides.map((s, i) => ({s, v:rnd(s), cur:null, y:0, vy:0, land:false, delay:i * 5, bounces:0, jx:0, label:(opt.labels || [])[i] || 'D' + s})),
+      phase:'idle', res, t:0, auto:!!opt.auto, wait:opt.auto ? 16 : 0};
+    if (!opt.auto) aWait.push(() => { if (DICE && DICE.phase === 'idle') startRoll(); });
   });
-  const [k, n] = spells[Math.floor((v-1)/2)];
-  c[k]++;
-  log(`The prayer grants the Cleric another ${n.toLowerCase()} (now ${c[k]}).`, 'good');
-  render();
+}
+function startRoll(){ DICE.phase = 'roll'; DICE.d.forEach(d => { d.y = -30 - Math.random() * 8; d.vy = 0; d.cur = rnd(d.s); }); }
+function diceUpdate(){
+  if (!DICE) return;
+  if (DICE.phase === 'idle'){ if (DICE.auto && --DICE.wait <= 0) startRoll(); return; }
+  if (DICE.phase !== 'roll') return;
+  let all = true;
+  DICE.d.forEach(d => {
+    if (d.land) return; all = false;
+    if (d.delay > 0){ d.delay--; return; }
+    d.vy += .55; d.y += d.vy; if (frame % 3 === 0) d.cur = rnd(d.s); d.jx = Math.round(Math.sin(frame * .9 + d.s) * 1.5);
+    if (d.y >= 0){ d.y = 0; d.bounces++; SFX.dice(); if (d.bounces >= 3 || Math.abs(d.vy) < 2){ d.land = true; d.cur = d.v; d.jx = 0; } else d.vy *= -.45; }
+  });
+  if (all){ if (++DICE.t >= 16){ DICE.phase = 'done'; DICE.res(DICE.d.map(d => d.v)); } }
+}
+function drawDice(){
+  if (!DICE) return;
+  const n = DICE.d.length, w = n * 24 + (n - 1) * 8 + 16, x0 = Math.round(80 - w / 2), y0 = mode === 'world' ? 10 : 30;
+  box(x0, y0, w, 48, false);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 + 4, y0 + 4, w - 8, 40); ctx.clip();
+  DICE.d.forEach((d, i) => {
+    const x = x0 + 8 + i * 32 + d.jx, y = y0 + 8 + Math.round(d.y);
+    ctx.drawImage(DIE_IMG[d.s] || DIE_IMG[20], x, y);
+    const label = d.cur == null ? '?' : String(d.cur), ty = y + (d.s === 4 ? 11 : 8);
+    const done = d.land && DICE.phase !== 'idle';
+    const ink = (DIE_COL[d.s] || DIE_COL[20])[2]; txt(label, x + 12 - label.length * 4, ty, done && (frame >> 3) % 2 && DICE.phase === 'roll' ? '#f83800' : ink);
+  });
+  ctx.restore();
+  DICE.d.forEach((d, i) => txt(d.label, x0 + 8 + i * 32 + 12 - d.label.length * 4, y0 + 35, '#f8d878'));
+  if (DICE.phase === 'idle' && !DICE.auto && (frame >> 4) % 2) txt('A', x0 + w - 10, y0 - 2, '#f83800');
 }
 
-async function stranger(){
-  const [v] = await roll('A stranger in the shadows', 1, 6, {judge:x=>[x[0]<=2?'Startled villager — drops something':x[0]<=4?'Lost ascetic — +1 heal':'A cleric — a witness!','good']});
-  if (v <= 2){ log('A startled villager bolts into the dark, dropping something as they run.', 'dim'); render(); await treasure(); return; }
-  if (v <= 4){ S.heroes[0].heal++; log('You aid a lost ascetic, who blesses the Cleric: +1 heal.', 'good'); render(); return; }
-  S.q.witnesses++; log('A fellow cleric has seen the rites with their own eyes. They will bear witness.', 'good');
-  render();
-  await relicPrayer('The Cleric prays with the witness');
-}
-
-async function defeat(){
-  S.over = true; render();
-  log('Both heroes have fallen. The Dark Temple keeps its secrets.', 'bad');
-  const go = await choose('The temple claims you', [{label:'Try again', value:1, cls:'primary'}], `You fell in room ${S.room}.`);
-  if (go) game();
+/* ================= end states ================= */
+async function gameOver(){
+  SFX.lose(); await fadeTo(1); mode = 'over'; B = null; DICE = null; await fadeTo(0);
 }
 async function victory(){
-  S.over = true; render();
-  const q = S.q, why = [];
-  if (q.priest) why.push('the Satanic Priest is defeated');
-  if (q.wand || q.athame) why.push(`you hold the ${[q.wand&&'wand', q.athame&&'athame'].filter(Boolean).join(' and ')}`);
-  if (q.writings + q.pentacles + q.witnesses >= 2) why.push('you carry proof of dark rites');
-  log('VICTORY — ' + why.join('; ') + '.', 'good');
-  const go = await choose('Victory!', [{label:'Play again', value:1, cls:'primary'}], `After ${S.room} rooms, ${why.join(', ')}.`);
-  if (go) game();
+  await fadeTo(1); mode = 'won'; B = null; DICE = null; await fadeTo(0);
+}
+async function newGame(){
+  S = newState(); await fadeTo(1);
+  mode = 'story'; await fadeTo(0);
+  await say('YOU ARE AN ELF CLERIC OF THE CHURCH, SENT WITH A HIRED FIGHTER TO THE DARK TEMPLE ON THE MOORS.');
+  await say('ITS BELLS HAVE NOT RUNG IN A HUNDRED YEARS. YET EACH NIGHT THE VILLAGERS HEAR CHANTING... AND HOOFBEATS.');
+  await say('GATHER PROOF OF BLACK MAGIC. SOME SAY A PRIEST STILL KEEPS THE ALTAR ON THE LOWEST FLOOR.');
+  await say('D-PAD TO MOVE. A TO TALK, OPEN AND CONFIRM. B TO GO BACK. START FOR THE MENU.');
+  await fadeTo(1); await enterFloor(1);
 }
 
-/* ---------- controls ---------- */
-try {
-  $('autoFoe').checked = localStorage.getItem('bc-autoFoe') === '1';
-  $('autoAll').checked = localStorage.getItem('bc-autoAll') === '1';
-} catch(e){}
-['autoFoe','autoAll'].forEach(id => $(id).addEventListener('change', e => {
-  try { localStorage.setItem('bc-'+id, e.target.checked ? '1' : '0'); } catch(_){}
-  // if a die is waiting and auto now applies, roll it
-  if (e.target.checked){ const b = $('dieBtn'); if (b && !b.disabled && id === 'autoAll') b.click(); }
-}));
-$('rulesBtn').onclick = () => $('rules').classList.add('on');
-$('questBtn').onclick = () => $('questOverlay').classList.add('on');
-$('closeQuest').onclick = () => $('questOverlay').classList.remove('on');
-$('questOverlay').addEventListener('click', e => { if (e.target.id === 'questOverlay') $('questOverlay').classList.remove('on'); });
-$('trayHint').addEventListener('click', () => $('tray').click());
-$('titleRulesBtn').onclick = () => $('rules').classList.add('on');
-// Drifting embers on the title screen
-(() => { const box = document.querySelector('.embers'); if (!box) return;
-  for (let i = 0; i < 18; i++){ const e = document.createElement('i');
-    e.style.left = (Math.random()*100) + '%'; e.style.setProperty('--dx', ((Math.random()-.5)*120) + 'px');
-    e.style.animationDuration = (6 + Math.random()*7) + 's'; e.style.animationDelay = (-Math.random()*12) + 's';
-    const s = 2 + Math.random()*2.5; e.style.width = e.style.height = s + 'px'; box.appendChild(e); } })();
-$('beginBtn').onclick = () => { $('title-ui').classList.add('gone'); if (Tray.ok) Tray.refresh(); };
-$('closeRules').onclick = () => $('rules').classList.remove('on');
-$('rules').addEventListener('click', e => { if (e.target.id === 'rules') $('rules').classList.remove('on'); });
-let confirmNew = false;
-$('newBtn').onclick = () => {
-  if (S && !S.over && S.room > 0 && !confirmNew){ confirmNew = true; $('newBtn').textContent = 'Tap again to restart'; setTimeout(()=>{confirmNew=false;$('newBtn').textContent='New game';}, 2500); return; }
-  confirmNew = false; $('newBtn').textContent = 'New game'; game();
-};
-
-Tray.init($('tray'));
-// Tell the scene which part of the screen the HUD leaves open, so the dice land there.
-function measureFree(){
-  if (!Tray.ok) return;
-  const W = innerWidth, H = innerHeight, narrow = W < 1000;
-  const box = id => { const el = document.querySelector(id); if (!el || el.hidden) return null; const r = el.getBoundingClientRect(); return (r.width && r.height) ? r : null; };
-  let l = 0, r = W, t = 0, b = H;
-  (narrow ? ['.hud-head','#heroesPanel','#foesWrap'] : ['.hud-head','.bar']).forEach(s => { const q = box(s); if (q) t = Math.max(t, q.bottom); });
-  // The prompt panel changes height as text comes and goes; use a fixed allowance for it so the camera doesn't zoom with it.
-  const bar = narrow ? box('.bar') : null;
-  b = (bar ? bar.top : H) - (narrow ? 180 : 150);
-  if (!narrow){ const a = box('#heroesPanel'); if (a) l = a.right; const f = box('#foesWrap'); if (f) r = f.left; else r = W - l; }
-  if (b - t < 120){ const m = (t + b) / 2; t = m - 60; b = m + 60; }
-  Tray.setFree({l, t, r, b});
+/* ================= input dispatch ================= */
+function dispatch(b){
+  if (b === 'select' && mode !== 'boot'){ toggleSound(); return; }
+  if (PANEL){ if (b === 'a' || b === 'b' || b === 'start'){ const r = PANEL.res; PANEL = null; SFX.move(); r(); } return; }
+  if (MENU) return menuInput(b);
+  if (DLG && !DLG.hold){ if (b === 'a' || b === 'b') dlgAdvance(); return; }
+  if (DLG && DLG.hold && !dlgFull() && b === 'a'){ DLG.n = 999; return; }
+  if (b === 'a' && aWait.length){ const fs = aWait; aWait = []; fs.forEach(f => f()); return; }
+  if (busy) return;
+  if (mode === 'title' && (b === 'a' || b === 'start')){ SFX.ok(); run(newGame); return; }
+  if ((mode === 'over' || mode === 'won') && (b === 'a' || b === 'start')){ SFX.ok(); run(async () => { await fadeTo(1); mode = 'title'; await fadeTo(0); }); return; }
+  if (mode === 'world' && P.mv === 0){
+    if (b === 'a'){ const [dx, dy] = DIRS[P.dir], f = F.feats.get(key(P.x + dx, P.y + dy)); if (f) run(() => interact(f)); }
+    if (b === 'start'){ SFX.ok(); run(pauseMenu); }
+  }
 }
-measureFree(); setInterval(measureFree, 200); addEventListener('resize', measureFree);
-game();
-})();
+
+/* ================= drawing ================= */
+function drawChar(set, dir, x, y, moving){ const fr = moving ? (Math.floor(stepN) % 2 ? 1 : 3) : 0; ctx.drawImage(set[dir][fr], x, y); }
+function drawWorld(){
+  const ox = (P.x - P.fx) * P.mv, oy = (P.y - P.fy) * P.mv;
+  const camX = P.x * 16 - ox - 72, camY = P.y * 16 - oy - 64;
+  rect(ctx, 0, 0, W, H, '#000');
+  const tx0 = Math.floor(camX / 16), ty0 = Math.floor(camY / 16);
+  for (let ty = ty0; ty <= ty0 + 10; ty++) for (let tx = tx0; tx <= tx0 + 11; tx++){
+    const sx = tx * 16 - camX, sy = ty * 16 - camY, t = tileAt(tx, ty), k = key(tx, ty);
+    if (t){
+      let img = T.floor[(tx * 3 + ty * 5) % 7 === 0 ? 1 : (tx + ty * 3) % 11 === 0 ? 2 : 0];
+      if (F.stairs && F.stairs.x === tx && F.stairs.y === ty) img = T.stairs;
+      else if (F.revealed.has(k)) img = T.spikes;
+      ctx.drawImage(img, sx, sy);
+    } else if (tileAt(tx, ty + 1)) ctx.drawImage(F.torches.has(k) ? TORCH[(frame >> 3) % 2] : T.wall, sx, sy);
+    else { let near = false; for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) if (tileAt(tx + dx, ty + dy)){ near = true; break; } if (near) ctx.drawImage(T.top, sx, sy); }
+  }
+  for (const f of F.feats.values()){
+    const sx = f.x * 16 - camX, sy = f.y * 16 - camY; if (sx < -16 || sy < -16 || sx > W || sy > H) continue;
+    if (f.type === 'chest') ctx.drawImage(f.used ? CHEST_OPEN : CHEST, sx, sy);
+    else if (f.type === 'fountain') ctx.drawImage(f.used ? FOUNT_USED : FOUNT[(frame >> 4) % 2], sx, sy);
+    else if (f.type === 'npc') ctx.drawImage(SPR.stranger.down[0], sx, sy);
+    else if (f.type === 'altar') ctx.drawImage(T.altar, sx, sy);
+    else if (f.type === 'priest') ctx.drawImage(FOE_SPR.p, sx, sy + ((frame >> 5) % 2));
+  }
+  const lead = leader(), fol = follower();
+  if (fol && (FW.x !== P.x || FW.y !== P.y || P.mv)){
+    const fx = FW.x * 16 - (FW.x - FW.fx) * P.mv - camX, fy = FW.y * 16 - (FW.y - FW.fy) * P.mv - camY;
+    drawChar(SPR[fol.id], FW.dir, fx, fy, P.mv > 0);
+  }
+  drawChar(SPR[lead.id], P.dir, 72, 64, P.mv > 0);
+  if (FX.bannerT > 0){ FX.bannerT--; box(4, 4, 48, 20, false); txt(FX.banner, 12, 10); }
+}
+
+function hpBar(x, y, w, frac){
+  rect(ctx, x, y, w, 5, '#bcbcbc'); rect(ctx, x + 1, y + 1, w - 2, 3, '#000');
+  const fw = Math.round((w - 2) * Math.max(0, Math.min(1, frac)));
+  rect(ctx, x + 1, y + 1, fw, 3, frac > .5 ? '#58d854' : frac > .2 ? '#f8b800' : '#f83800');
+  if (frac > 0) rect(ctx, x + 1, y + 1, fw, 1, frac > .5 ? '#b8f818' : frac > .2 ? '#fce0a8' : '#fca044');
+}
+function ellipse(cx, cy, rx, ry, col){ for (let y = -ry; y <= ry; y++){ const w = Math.round(rx * Math.sqrt(1 - (y * y) / (ry * ry))); rect(ctx, cx - w, cy + y, w * 2, 1, col); } }
+function drawBattle(){
+  const sh = B.shake > 0 ? (B.shake--, (frame % 2 ? 2 : -2)) : 0;
+  ctx.save(); ctx.translate(sh, 0);
+  // the temple hall: brick wall at the back, flagstones in front, torches either side
+  rect(ctx, -4, 0, W + 8, H, '#1e1a30');
+  for (let x = -16; x < W + 16; x += 16){ ctx.drawImage(T.wall, x, 0); ctx.drawImage(T.wall, x, 16); }
+  rect(ctx, -4, 32, W + 8, 2, '#06040a');
+  for (let y = 34; y < 96; y += 16) for (let x = -16; x < W + 16; x += 16) ctx.drawImage(T.floor[((x >> 4) * 3 + (y >> 4) * 5) % 7 === 0 ? 1 : 0], x, y);
+  ctx.drawImage(TORCH[(frame >> 3) % 2], 92, 0); ctx.drawImage(TORCH[((frame >> 3) + 1) % 2], 144, 16);
+  // stone platforms
+  ellipse(124, 51, 34, 6, '#000'); ellipse(124, 50, 33, 5, '#4c3e6e'); ellipse(124, 49, 30, 3, '#6c5c96');
+  ellipse(40, 92, 38, 6, '#000'); ellipse(40, 91, 37, 5, '#4c3e6e'); ellipse(40, 90, 34, 3, '#6c5c96');
+  // foe
+  const f = B.foes[B.show];
+  if (f && !f.gone && !(B.blinkF > 0 && (B.blinkF >> 2) % 2)){
+    const fx = 100 + Math.round(B.foeX);
+    const img = foeImg(f, B.show), bob = f.type === 'g' || f.daze > 0 ? 0 : (frame >> 5) % 2;
+    if (B.faint > 0){ ctx.save(); ctx.beginPath(); ctx.rect(fx, 0, 48, 52); ctx.clip(); ctx.drawImage(img, fx, 2 + Math.round(B.faint * 50)); ctx.restore(); }
+    else ctx.drawImage(img, fx, 2 + bob);
+  }
+  if (B.blinkF > 0) B.blinkF--;
+  // hero, seen from behind
+  const h = B.hero;
+  if (h && !(B.blinkH > 0 && (B.blinkH >> 2) % 2) && h.hp > 0) ctx.drawImage(SPR[h.id].back, 14 + Math.round(B.heroX), 48);
+  if (B.blinkH > 0) B.blinkH--;
+  ctx.restore();
+  // foe status box (top left)
+  if (f){
+    box(0, 0, 92, 38, false);
+    txt(f.label.length > 10 ? f.label.slice(0, 10) : f.label, 6, 6, f.boss ? '#f87858' : '#fcfcfc');
+    txt('HP', 6, 16, '#f8d878'); hpBar(24, 17, 62, f.dhp / f.max);
+    B.foes.forEach((o, i) => { const px = 7 + i * 8; if (o.hp > 0) rect(ctx, px, 26, 5, 5, '#f83800'); else { rect(ctx, px, 26, 5, 5, '#7c7c7c'); rect(ctx, px + 1, 27, 3, 3, '#000'); } });
+    txt(f.daze > 0 ? 'DZE' : `AC${f.ac}`, 52, 25, f.daze > 0 ? '#3cbcfc' : '#bcbcbc');
+  }
+  // hero status box (bottom right)
+  if (h){
+    box(78, 52, 82, 44, false);
+    txt(h.name, 84, 57, '#fcfcfc');
+    txt('HP', 84, 65, '#f8d878'); hpBar(102, 66, 52, h.dhp / h.max);
+    const tag = h.hp <= 0 ? 'DWN' : h.poss > 0 ? 'POS' : h.guard ? 'GRD' : h.raged > 0 ? 'RGE' : (S.smoke > 0 && h.id !== 'fighter') ? 'SMK' : '';
+    txt(tag, 84, 74, h.poss > 0 || h.hp <= 0 ? '#f83800' : '#3cbcfc');
+    const hs = `${Math.max(0, Math.round(h.dhp))}/${h.max}`; txt(hs, 154 - hs.length * 8, 74, '#fcfcfc');
+    const o = S.heroes.find(x => x !== h);
+    if (o){ const os = `${o.id === 'cleric' ? 'CLR' : 'FTR'} ${Math.max(0, Math.round(o.dhp))}`; txt(os, 154 - os.length * 8, 83, o.hp > 0 ? '#bcbcbc' : '#7c7c7c'); }
+  }
+  drawDice();
+  box(0, 96, 160, 48, false);
+}
+
+function drawDialog(gb){
+  if (!DLG) return;
+  if (!gb) box(0, 96, 160, 48, false);
+  const col = '#fcfcfc', pg = DLG.pages[DLG.p];
+  let left = DLG.n; pg.forEach((ln, i) => { const s = ln.slice(0, Math.max(0, left)); left -= ln.length; txt(s, 8, 104 + i * 16, col); });
+  if (dlgFull() && !DLG.hold && !DLG.auto && (frame >> 4) % 2 === 0){ const c = col; rect(ctx, 146, 132, 7, 1, c); rect(ctx, 147, 133, 5, 1, c); rect(ctx, 148, 134, 3, 1, c); rect(ctx, 149, 135, 1, 1, c); }
+  if (dlgFull() && DLG.p < DLG.pages.length - 1 && !(frame >> 4) % 2){ rect(ctx, 146, 132, 7, 3, col); }
+}
+function drawMenu(){
+  if (!MENU) return; const M = MENU;
+  if (M.box === 'world' || M.box === 'gb') box(M.x, M.y, M.w, M.h, false);
+  const col = '#fcfcfc', dim = '#5c5c5c';
+  M.items.forEach((it, i) => { const ix = M.x + M.ox + (i % M.cols) * M.colW, iy = M.y + M.oy + Math.floor(i / M.cols) * M.rowH;
+    txt(it.label, ix, iy, it.disabled ? dim : col); if (i === M.i) cursor(ix - 9, iy, col); });
+}
+function drawParty(){
+  rect(ctx, 0, 0, W, H, '#000'); box(0, 0, 160, 144, false);
+  const c = S.heroes[0], f = S.heroes[1], q = S.q, Y = '#f8d878', G = '#bcbcbc';
+  ctx.drawImage(SPR.cleric.down[0], 136, 8); ctx.drawImage(SPR.fighter.down[0], 136, 42);
+  txt('CLERIC', 8, 8, Y); txt(`HP ${Math.max(0, c.hp)}/${c.max}`, 8, 18);
+  txt(`AC${c.ac} ATK${sgn(c.atk)}`, 8, 28, G); txt(`HEL${c.heal} DZE${c.myst} RGE${c.rage}`, 8, 38, G);
+  txt('FIGHTER', 8, 52, Y); txt(`HP ${Math.max(0, f.hp)}/${f.max}`, 8, 62);
+  txt(`AC${f.ac} ATK${sgn(f.atk)}`, 8, 72, G); txt(`SMOKE${f.smoke} STAR${f.stars}`, 8, 82, G);
+  txt(`EVIDENCE ${evidence()}`, 8, 96, Y);
+  txt(`WRT${q.writings} PNT${q.pentacles} WIT${q.witnesses}`, 8, 106, G);
+  txt(`RELICS ${q.relics}${q.athame ? ' ATHAME' : ''}`, 8, 116, G);
+  txt(`B${S.floor}F  GOAL: B${LAST_FLOOR}F`, 8, 128, '#f87858');
+}
+function drawTitle(){
+  rect(ctx, 0, 0, W, H, '#0a0610');
+  for (let i = 0; i < 40; i++){ const x = (i * 37 + frame * (i % 3 === 0 ? .2 : 0)) % W, y = (i * 53) % 90; rect(ctx, Math.floor(x), y, 1, 1, i % 5 ? '#3c2c5c' : '#7c6ca0'); }
+  // the temple silhouette
+  rect(ctx, 30, 62, 100, 40, '#1c1430'); for (let i = 0; i < 6; i++) rect(ctx, 36 + i * 17, 70, 6, 32, '#2c2248');
+  for (let i = 0; i < 26; i++) rect(ctx, 80 - i * 2, 40 + i, i * 4, 1, '#1c1430');
+  rect(ctx, 76, 30, 8, 12, '#1c1430'); rect(ctx, 79, 24, 2, 8, '#a81000'); rect(ctx, 76, 27, 8, 2, '#a81000');
+  rect(ctx, 0, 102, W, 42, '#120c1c');
+  txtC('DARK', 8, '#a81000', 2); txtC('TEMPLE', 26, '#f8d878', 2);
+  txtC('DARK', 7, '#f83800', 2);
+  ctx.drawImage(SPR.cleric.down[(frame >> 4) % 2 ? 0 : 2], 56, 104); ctx.drawImage(SPR.fighter.down[0], 88, 104);
+  ctx.drawImage(SKULL[0] || FOE_SPR.p, 122, 86); ctx.drawImage(DEMON[blinkFrame(3)] || FOE_SPR.p, 18, 86);
+  if ((frame >> 5) % 2 === 0) txtC('PRESS START', 126, '#fcfcfc');
+}
+function drawStory(){ rect(ctx, 0, 0, W, H, '#000'); ctx.drawImage(SPR.cleric.down[0], 60, 40); ctx.drawImage(SPR.fighter.down[0], 84, 40);
+  for (let i = 0; i < 9; i++) rect(ctx, 20 + i * 14, 70, 8, 2, '#2c2248'); }
+function drawOver(){
+  rect(ctx, 0, 0, W, H, '#000'); txtC('THE TEMPLE', 30, '#a81000', 1); txtC('CLAIMS YOU', 42, '#a81000', 1);
+  ctx.drawImage(FOE_SPR.p, 72, 60);
+  txtC(`FELL ON B${S.floor}F`, 88, '#bcbcbc'); txtC(`EVIDENCE ${evidence()}`, 100, '#7c7c7c');
+  if ((frame >> 5) % 2 === 0) txtC('PRESS A', 124, '#fcfcfc');
+}
+function drawWon(){
+  rect(ctx, 0, 0, W, H, '#0a0610');
+  txtC('VICTORY!', 10, '#f8d878', 2);
+  ctx.drawImage(SPR.cleric.down[0], 60, 34); ctx.drawImage(SPR.fighter.down[0], 84, 34);
+  txtC('THE PRIEST IS SLAIN.', 58, '#fcfcfc');
+  const e = evidence();
+  txtC(`EVIDENCE ${e} RELICS ${S.q.relics}`, 72, '#bcbcbc');
+  txtC(e >= 2 ? 'THE CHURCH HAS' : 'HIS DEATH IS', 88, '#f8b800'); txtC(e >= 2 ? 'ITS PROOF.' : 'PROOF ENOUGH.', 98, '#f8b800');
+  if ((frame >> 5) % 2 === 0) txtC('PRESS A', 124, '#fcfcfc');
+}
+
+function draw(){
+  ctx.imageSmoothingEnabled = false;
+  if (mode === 'title') drawTitle();
+  else if (mode === 'story') drawStory();
+  else if (mode === 'world'){ drawWorld(); drawDice(); }
+  else if (mode === 'battle') drawBattle();
+  else if (mode === 'over') drawOver();
+  else if (mode === 'won') drawWon();
+  else rect(ctx, 0, 0, W, H, '#000');
+  drawDialog(mode === 'battle');
+  drawMenu();
+  if (PANEL) PANEL.fn();
+  if (FX.toastT > 0){ FX.toastT--; const w = FX.toast.length * 8 + 16; box(W - w, 0, w, 20, false); txt(FX.toast, W - w + 8, 6, '#fcfcfc'); }
+  if (FX.wipe > 0){ const h = Math.round(FX.wipe * 72); for (let y = 0; y < 9; y++) rect(ctx, 0, y * 16, W, Math.min(16, Math.ceil(FX.wipe * 16)), '#000'); rect(ctx, 0, 72 - h, W, h * 2, 'rgba(0,0,0,.0)'); }
+  if (FX.flash > 0){ FX.flash--; if (FX.flash % 4 < 2){ ctx.globalCompositeOperation = 'difference'; rect(ctx, 0, 0, W, H, '#fff'); ctx.globalCompositeOperation = 'source-over'; } }
+  if (FX.fade > 0){ ctx.globalAlpha = Math.min(1, FX.fade); rect(ctx, 0, 0, W, H, '#000'); ctx.globalAlpha = 1; }
+}
+
+function update(){
+  frame++;
+  while (pressQ.length) dispatch(pressQ.shift());
+  for (let i = timers.length - 1; i >= 0; i--){ const t = timers[i]; t.n--; if (t.fn) t.fn(1 - t.n / t.total); if (t.n <= 0){ timers.splice(i, 1); t.res(); } }
+  if (DLG){ if (!dlgFull()){ DLG.n++; if (DLG.n % 3 === 0) SFX.text(); } else { DLG.t++; if (DLG.auto && DLG.t >= DLG.auto){ if (DLG.p < DLG.pages.length - 1){ DLG.p++; DLG.n = 0; DLG.t = 0; } else { const r = DLG.res; DLG = null; r(); } } } }
+  diceUpdate();
+  if (S){ const all = B ? S.heroes.concat(B.foes) : S.heroes; all.forEach(u => { if (u.dhp > u.hp) u.dhp = Math.max(u.hp, u.dhp - .25); else if (u.dhp < u.hp) u.dhp = Math.min(u.hp, u.dhp + .35); }); }
+  if (mode === 'world' && P) worldUpdate();
+}
+
+let last = performance.now(), acc = 0;
+function loop(now){
+  acc += Math.min(100, now - last); last = now;
+  while (acc >= 1000 / 60){ update(); acc -= 1000 / 60; }
+  draw(); requestAnimationFrame(loop);
+}
+const startUp = () => { glyphs = {}; measureFont(); cutSheet(); mode = 'title'; fit(); };
+Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
+fit(); requestAnimationFrame(loop);
+}
 </script>
 <script>
 /* BIGGUN Arcade: "Arcade" button. First tap asks "Leave?", second tap goes back to the hall. */
