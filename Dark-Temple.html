@@ -61,6 +61,14 @@ body{font-family:"Press Start 2P",monospace;touch-action:none;user-select:none;-
 .coin i{display:block;width:30px;height:36px;border-radius:4px;background:linear-gradient(#1a1a1e,#0a0a0c);box-shadow:inset 0 0 0 2px #555,0 0 8px rgba(224,20,47,.5);position:relative}
 .coin i::after{content:'';position:absolute;left:13px;top:7px;width:4px;height:20px;border-radius:2px;background:#000;box-shadow:0 0 5px #e0142f,inset 0 0 2px #e0142f}
 button:focus-visible{outline:2px solid #f8d878;outline-offset:3px}
+/* Wide screens: a skinnier cabinet standing in the BIGGUN Arcade hall, like Sheep */
+body.hall{background:radial-gradient(ellipse at 50% 30%,#1d1925 0%,#0d0a12 55%,#07040a 100%)}
+body.hall::before,body.hall::after{content:'';position:fixed;left:0;right:0;z-index:0;pointer-events:none}
+body.hall::before{top:26px;height:3px;background:#ff9a3c;box-shadow:0 0 12px #ff9a3c,0 9px 0 #2f9e44,0 9px 12px #2f9e44}
+body.hall::after{bottom:0;height:22%;background:linear-gradient(180deg,#7a4a8a 0 3px,rgba(122,74,138,.25) 3px,transparent 14px),linear-gradient(180deg,#120e18,#07040a);box-shadow:0 -2px 14px rgba(168,116,187,.6)}
+#shell{z-index:1}
+#shell.stand{left:50%;right:auto;transform:translateX(-50%);
+  box-shadow:0 0 0 2px #000,0 0 46px -8px rgba(208,20,47,.6),0 30px 80px rgba(0,0,0,.85)}
 /* BIGGUN Arcade return button: a red pill beside SELECT and START */
 #arcade-return{text-decoration:none}
 #arcade-return span{background:linear-gradient(#ff9aa6,#d0142f);box-shadow:0 0 10px rgba(224,20,47,.55),0 3px 0 #5a0610}
@@ -282,9 +290,21 @@ const press = b => { audio(); pressQ.push(b); };
 /* ================= screen scaling ================= */
 function fit(){
   const land = matchMedia('(orientation:landscape) and (max-height:620px)').matches, vw = innerWidth, vh = innerHeight;
-  const aw = land ? vw - 2 * Math.max($('dpad').offsetWidth, $('ab').offsetWidth + 40) - 70 : vw - 46;
-  const ah = land ? vh - 40 : vh - $('dpad').offsetHeight - $('ss').offsetHeight - $('mq').offsetHeight - 96;
-  let s = Math.min(aw / W, ah / H); if (s >= 3) s = Math.floor(s); s = Math.max(1, s);
+  const shell = $('shell');
+  const scaleFor = (aw, ah) => { let s = Math.min(aw / W, ah / H); if (s >= 3) s = Math.floor(s); return Math.max(1, s); };
+  const avH = () => vh - $('dpad').offsetHeight - $('ss').offsetHeight - $('mq').offsetHeight - 96;
+  // Wide screens: like Sheep, the cabinet stands in the arcade hall at the width
+  // its screen needs, instead of stretching across the whole window.
+  let stand = false;
+  if (!land){
+    shell.classList.remove('stand'); shell.style.width = '';
+    const cw = Math.max(400, Math.round(W * scaleFor(Infinity, avH()) + 100));
+    if (cw < vw - 60){ stand = true; shell.classList.add('stand'); shell.style.width = cw + 'px'; }
+  } else { shell.classList.remove('stand'); shell.style.width = ''; }
+  document.body.classList.toggle('hall', stand);
+  const aw = land ? vw - 2 * Math.max($('dpad').offsetWidth, $('ab').offsetWidth + 40) - 70 : (stand ? shell.offsetWidth : vw) - 46;
+  const ah = land ? vh - 40 : avH();
+  const s = scaleFor(aw, ah);
   cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
 }
 addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 200));
