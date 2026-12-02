@@ -449,7 +449,9 @@ button{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border-rad
 .mtg-card.mini{width:min(40cqw, 180px);}
 .mtg-card.mini .mtg-card-art{height:min(15cqw, 70px);}
 .dock-hint{font-size:0.82rem;}
-#screen .overlay .card{width:min(92cqw, 460px); max-height:88cqh;}
+/* rules and end-of-deal pages show on the machine's screen */
+#screen .overlay{padding:0.6rem;}
+#screen .overlay .card{width:min(94cqw, 460px); max-height:94cqh; padding:1rem 1.05rem;}
 /* title screen and gallery sized to the screen, not the window */
 #title-ui h1{font-size:clamp(2.6rem, 17cqw, 6.4rem);}
 #title-ui{gap:0.8rem;}
@@ -611,29 +613,6 @@ button{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border-rad
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-<div class="glass" aria-hidden="true"></div>
-</div></div>
-
-<!-- control deck: PASS and DISCARD on the left, FLIP and PLAY on the right -->
-<div id="deck">
-  <div class="btn-group" id="left-btns">
-    <button class="rb pass" id="cab-pass" aria-label="Pass the card to the foe"><span>PASS</span></button>
-    <button class="rb disc" id="cab-discard" aria-label="Discard the card"><span>DISC</span><small id="cab-disc-n">1</small></button>
-  </div>
-  <div class="btn-group" id="right-btns">
-    <button class="rb flip" id="cab-flip" aria-label="Flip the next card"><span id="cab-flip-label">FLIP</span></button>
-    <button class="rb play" id="cab-play" aria-label="Play the card"><span>PLAY</span></button>
-  </div>
-</div>
-
-<div id="pills">
-  <a class="pill arcade" id="arcade-return" data-game="orc-tower" href="index.html" aria-label="Back to the arcade"><span></span><em class="ar-label">ARCADE</em></a>
-  <button class="pill" id="home-btn" aria-label="Back to the title screen"><span></span>TITLE</button>
-  <button class="pill green" id="rules-btn" aria-label="How to play"><span></span>RULES</button>
-  <div class="keys">KEYBOARD: <b>F</b> FLIP · <b>ENTER</b> PLAY · <b>SPACE</b> PASS · <b>D</b> DISCARD · <b>N</b> NEW DEAL</div>
-</div>
-
 <div class="overlay" id="howto-overlay">
   <div class="card">
     <h2>How to Play</h2>
@@ -657,6 +636,29 @@ button{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border-rad
     <p>Win by card 10 for ★★★, by card 15 for ★★. Drag the scene to look around; tap the shrine or the deck to flip. Keys: Enter play · Space pass · D discard · F flip.</p>
     <button class="btn" id="howto-back-btn">Back</button>
   </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="glass" aria-hidden="true"></div>
+</div></div>
+
+<!-- control deck: PASS and DISCARD on the left, FLIP and PLAY on the right -->
+<div id="deck">
+  <div class="btn-group" id="left-btns">
+    <button class="rb pass" id="cab-pass" aria-label="Pass the card to the foe"><span>PASS</span></button>
+    <button class="rb disc" id="cab-discard" aria-label="Discard the card"><span>DISC</span><small id="cab-disc-n">1</small></button>
+  </div>
+  <div class="btn-group" id="right-btns">
+    <button class="rb flip" id="cab-flip" aria-label="Flip the next card"><span id="cab-flip-label">FLIP</span></button>
+    <button class="rb play" id="cab-play" aria-label="Play the card"><span>PLAY</span></button>
+  </div>
+</div>
+
+<div id="pills">
+  <a class="pill arcade" id="arcade-return" data-game="orc-tower" href="index.html" aria-label="Back to the arcade"><span></span><em class="ar-label">ARCADE</em></a>
+  <button class="pill" id="home-btn" aria-label="Back to the title screen"><span></span>TITLE</button>
+  <button class="pill green" id="rules-btn" aria-label="How to play"><span></span>RULES</button>
+  <div class="keys">KEYBOARD: <b>F</b> FLIP · <b>ENTER</b> PLAY · <b>SPACE</b> PASS · <b>D</b> DISCARD · <b>N</b> NEW DEAL</div>
 </div>
 
 </div><!-- /cab -->

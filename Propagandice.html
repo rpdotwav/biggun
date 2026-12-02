@@ -291,11 +291,15 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
   container-type:size;
   box-shadow:0 0 0 6px #030204, 0 0 0 8px #2a1014, 0 0 0 10px #5a1a20, 0 10px 24px rgba(0,0,0,.6);
 }
-#screen .glass{position:absolute; inset:0; z-index:1200; pointer-events:none; border-radius:8px;
+#screen .glass{position:absolute; inset:0; z-index:1400; pointer-events:none; border-radius:8px;
   background:repeating-linear-gradient(0deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px),
              linear-gradient(155deg, rgba(255,255,255,.07), transparent 38%),
              radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(0,0,0,.35) 100%);}
 #top-bar{margin:0.4rem 0.4rem 0.3rem;}
+/* rules and record pages show on the machine's screen */
+#screen .overlay{padding:0.6rem;}
+#screen .overlay .modal-card{width:min(94cqw, 460px); max-height:94cqh; padding:1rem 1.05rem;}
+#screen .overlay .modal-card h2{font-size:1.25rem;}
 #game-title{display:none;}
 #tally-bar{width:calc(100% - 16px); bottom:8px;}
 #title-ui h1{font-size:clamp(2rem, 12.5cqw, 5rem);}
@@ -470,30 +474,6 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
   </div>
 </div>
 
-<div class="glass" aria-hidden="true"></div>
-</div></div>
-
-<!-- control deck: three dice to lock, ROLL and STAND -->
-<div id="deck">
-  <div id="dice-btns">
-    <button class="die-btn" data-die="0" aria-label="Lock die 1"><span class="die-face">1</span><b>DIE 1</b></button>
-    <button class="die-btn" data-die="1" aria-label="Lock die 2"><span class="die-face">2</span><b>DIE 2</b></button>
-    <button class="die-btn" data-die="2" aria-label="Lock die 3"><span class="die-face">3</span><b>DIE 3</b></button>
-  </div>
-  <div id="act-btns">
-    <button id="stand-btn" class="rb" aria-label="Stand and resolve" disabled><span>✋</span><small>STAND</small></button>
-    <button id="roll-btn" class="rb" aria-label="Roll the dice">ROLL</button>
-  </div>
-</div>
-
-<div id="pills">
-  <a class="pill arcade" id="arcade-return" data-game="propagandice" href="index.html" aria-label="Back to the arcade"><span></span><em class="ar-label">ARCADE</em></a>
-  <button class="pill" id="record-btn" aria-label="Record"><span></span>RECORD</button>
-  <button class="pill blue" id="howto-btn-ingame" aria-label="How to Play"><span></span>RULES</button>
-  <button class="pill" id="reset-btn"><span></span>RESET</button>
-  <div class="keys">KEYBOARD: <b>1 2 3</b> LOCK DICE · <b>SPACE</b> ROLL · <b>S</b> STAND</div>
-</div>
-
 <div class="overlay" id="howto-overlay">
   <div class="modal-card">
     <h2>How to Play</h2>
@@ -524,6 +504,30 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
       <button class="btn" id="record-back-btn">Back</button>
     </div>
   </div>
+</div>
+
+<div class="glass" aria-hidden="true"></div>
+</div></div>
+
+<!-- control deck: three dice to lock, ROLL and STAND -->
+<div id="deck">
+  <div id="dice-btns">
+    <button class="die-btn" data-die="0" aria-label="Lock die 1"><span class="die-face">1</span><b>DIE 1</b></button>
+    <button class="die-btn" data-die="1" aria-label="Lock die 2"><span class="die-face">2</span><b>DIE 2</b></button>
+    <button class="die-btn" data-die="2" aria-label="Lock die 3"><span class="die-face">3</span><b>DIE 3</b></button>
+  </div>
+  <div id="act-btns">
+    <button id="stand-btn" class="rb" aria-label="Stand and resolve" disabled><span>✋</span><small>STAND</small></button>
+    <button id="roll-btn" class="rb" aria-label="Roll the dice">ROLL</button>
+  </div>
+</div>
+
+<div id="pills">
+  <a class="pill arcade" id="arcade-return" data-game="propagandice" href="index.html" aria-label="Back to the arcade"><span></span><em class="ar-label">ARCADE</em></a>
+  <button class="pill" id="record-btn" aria-label="Record"><span></span>RECORD</button>
+  <button class="pill blue" id="howto-btn-ingame" aria-label="How to Play"><span></span>RULES</button>
+  <button class="pill" id="reset-btn"><span></span>RESET</button>
+  <div class="keys">KEYBOARD: <b>1 2 3</b> LOCK DICE · <b>SPACE</b> ROLL · <b>S</b> STAND</div>
 </div>
 
 </div><!-- /cab -->
