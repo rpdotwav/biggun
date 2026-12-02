@@ -204,16 +204,58 @@ button { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
-/* BIGGUN Arcade return button */
-.arcade-return{position:fixed; z-index:50; left:calc(8px + env(safe-area-inset-left)); bottom:calc(22px + env(safe-area-inset-bottom));
-  display:inline-flex; align-items:center; gap:5px; padding:6px 10px 5px; border-radius:999px; line-height:1;
-  background:#0b0a09; color:#f5efd8; border:2px solid #4fae4a; box-shadow:0 3px 0 #000, 0 0 10px rgba(79,174,74,.35);
-  font-family:"Black Ops One", Impact, sans-serif; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; text-decoration:none;
-  -webkit-tap-highlight-color:transparent; user-select:none; transition:transform 80ms, background 150ms;}
-.arcade-return span[aria-hidden]{font-size:.85rem; letter-spacing:0;}
-.arcade-return:active{transform:translateY(2px); box-shadow:0 1px 0 #000;}
-.arcade-return.armed{background:#d9532b; border-color:#8f2f12; color:#fff;}
-@media (orientation: landscape) and (max-height: 560px){ .arcade-return{bottom:auto; top:calc(env(safe-area-inset-top) + 8px);} }
+
+/* ---------- controls styled like Dark Temple's cabinet ---------- */
+.deck { clip-path: none; border-radius: 6px 6px 12px 12px; border-top: 6px solid var(--cab);
+  background: linear-gradient(180deg, #2f5a2c, #1c3a1a 22%, #0f220e);
+  box-shadow: inset 0 3px 0 rgba(255,255,255,.1), 0 -2px 0 #000; }
+.deck::before { display: none; }
+.pad-grid { gap: 0; }
+.pad .k { margin: 3px; border: 0; border-radius: 10px; color: #f8c040;
+  background: radial-gradient(circle at 50% 35%, #4c4656, #1e1b24 75%);
+  box-shadow: 0 0 0 3px #0d0a10, 0 5px 0 3px #000; transition: transform 50ms; }
+.pad .k svg { width: 34%; height: 34%; }
+.pad .k.on { color: #f8c040; transform: translateY(3px);
+  background: radial-gradient(circle at 50% 35%, #6a6278, #2c2834 75%);
+  box-shadow: 0 0 0 3px #0d0a10, 0 2px 0 3px #000, 0 0 14px rgba(248,192,64,.45); }
+.pad .hub { margin: 24%; background: #0d0a10; box-shadow: inset 0 2px 3px #000; }
+.left-col { grid-column: 1; justify-self: center; display: grid; justify-items: center; gap: 20px; }
+.keys-hint { grid-column: auto; }
+.touch .keys-hint { display: none; }
+.side-btns { gap: 22px; }
+.arc { gap: 13px; text-decoration: none; }
+.arc i { background: radial-gradient(circle at 50% 38%, #fffbea, #e8e0c4 58%, #9a927a);
+  box-shadow: 0 0 0 5px #0d0a10, 0 0 0 7px #4a4450, 0 6px 0 7px #000; }
+.arc.amber i { background: radial-gradient(circle at 50% 38%, #ffd9a8, #ff9a3c 58%, #9a4a0c);
+  box-shadow: 0 0 0 5px #0d0a10, 0 0 0 7px #4a4450, 0 6px 0 7px #000, 0 0 16px rgba(255,154,60,.45); }
+.arc.red i { background: radial-gradient(circle at 50% 38%, #ff6a7c, #d0142f 58%, #7a0614); }
+.arc:active i { transform: translateY(4px); filter: brightness(1.2);
+  box-shadow: 0 0 0 5px #0d0a10, 0 0 0 7px #4a4450, 0 2px 0 7px #000; }
+.arc b { color: #d8e8cf; text-transform: uppercase; }
+#arcade-return.armed i { background: radial-gradient(circle at 50% 38%, #fff1b8, #f83800 58%, #7a2000);
+  box-shadow: 0 0 0 5px #0d0a10, 0 0 0 7px #4a4450, 0 6px 0 7px #000, 0 0 18px rgba(248,56,0,.8); }
+#arcade-return.armed b { color: #f8d878; }
+/* keyboard line along the bottom of the deck, like Dark Temple's */
+:root { --deck-h: calc(3 * var(--pad-key) + 16px + 30px + 22px); }
+.deck { grid-template-rows: 1fr auto; row-gap: 6px; }
+.keys-line { grid-column: 1 / -1; grid-row: 2; text-align: center; font-family: var(--stencil); font-size: .52rem;
+  letter-spacing: .1em; line-height: 1.6; color: #8fae84; }
+.keys-line b { font-weight: 400; color: #d8e8cf; }
+@media (orientation: landscape) and (max-height: 560px) {
+  .keys-line { display: none; }
+  .left-col { grid-column: 1; grid-row: 2; }
+  .side-btns { grid-column: 2; grid-row: 2; gap: 18px; }
+  .arc { grid-auto-flow: row; gap: 11px; }
+}
+
+/* ---------- the arcade hall behind the cabinet: identical to PropaganDICE and Dark Temple ---------- */
+.cab { z-index: 1; }
+@media (min-aspect-ratio: 1/1) and (min-width: 700px) and (min-height: 561px){
+  body{background:radial-gradient(ellipse at 50% 30%, #1f1a1a 0%, #0d0a0a 55%, #060404 100%);}
+  body::before, body::after{content:''; position:fixed; left:0; right:0; z-index:0; pointer-events:none;}
+  body::before{top:26px; height:3px; background:#ff9a3c; box-shadow:0 0 12px #ff9a3c, 0 9px 0 #2f9e44, 0 9px 12px #2f9e44;}
+  body::after{bottom:0; height:22%; background:linear-gradient(180deg, #7a4a8a 0 3px, rgba(122,74,138,.25) 3px, transparent 14px), linear-gradient(180deg, #140e10, #060404); box-shadow:0 -2px 14px rgba(168,116,187,.6);}
+}
 </style>
 <script>
 /* Touch devices: tap wording + auto full screen. Every device keeps the keyboard. */
@@ -241,7 +283,9 @@ button { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
   </div>
 
   <div class="deck">
-    <div class="keys-hint">Keyboard<br><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></div>
+    <div class="left-col">
+      <a class="arc red" id="arcade-return" data-game="sheep" href="index.html" aria-label="Back to the arcade"><i></i><b class="ar-label">ARCADE</b></a>
+    </div>
     <div class="pad" aria-label="Touch controls">
       <div class="pad-grid" id="pad">
         <span class="k u" data-key="ArrowUp" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M5 1.5 9 8H1z"/></svg></span>
@@ -255,6 +299,7 @@ button { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
       <button class="arc amber" id="mute" type="button" disabled aria-label="Mute"><i></i><b id="mute-label">SOUND</b></button>
       <button class="arc" id="full" type="button" aria-label="Full screen" hidden><i></i><b>FULL</b></button>
     </div>
+    <div class="keys-line">KEYBOARD: <b>ARROW KEYS</b> MOVE THE SHEEP · <b>CLICK PLAY</b> TO START</div>
   </div>
 
   <div class="base">
@@ -425,8 +470,6 @@ button { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; 
 })();
 </script>
 
-<!-- BIGGUN Arcade return button -->
-<a id="arcade-return" class="arcade-return" data-game="sheep" href="index.html" aria-label="Back to the arcade"><span aria-hidden="true">🕹️</span><span class="ar-label">Arcade</span></a>
 <script>
 /* BIGGUN Arcade: "Arcade" button. First tap asks "Leave?", second tap goes back to the hall. */
 (function(){
