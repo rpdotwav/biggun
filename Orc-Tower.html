@@ -976,6 +976,41 @@ body{
   // the orc: six 16×16 frames from the sprite sheet (a blink-and-glare loop)
   const ORC_FRAMES = [["..q.........q...", ".qq..qqqqq..qq..", "qsq.qsssssq.qtq.", "qssqsssssssqttq.", "qsqdqsssssqdqtq.", "qsqdeqsssqedqtq.", "qsqiidqsqdiiqtq.", ".qsqedqsqdeqtq..", ".qssqqsssqqttq..", ".qsssssssssttq..", "..qsssqsqsstt...", "..qssssqssstq...", "..qsssqqqsttq...", "..qqssjjjstqq...", "....qqtttqq.....", "......qqq......."], ["..q.........q...", ".qq..qqqqq..qq..", "qsq.qsssssq.qtq.", "qsssssssssssttq.", "qsqqsssssssqqtq.", "qsqdqsssssqdqtq.", "qsqiiqsssqiiqtq.", ".qsqedqsqdeqtq..", ".qssqqsssqqttq..", ".qsssssssssttq..", "..qsssqsqsstt...", "..qssssqssstq...", "..qsssqqqsttq...", "..qqssjjjstqq...", "....qqtttqq.....", "......qqq......."], ["..q.........q...", ".qq..qqqqq..qq..", "qsq.qsssssq.qtq.", "qsssssssssssttq.", "qsqsssssssssqtq.", "qsqqsssssssqqtq.", "qsqiqsssssqiqtq.", ".qsqeqqsqqeqtq..", ".qssqqsssqqttq..", ".qsssssssssttq..", "..qsssqsqsstt...", "..qssssqssstq...", "..qsssqqqsttq...", "..qqssjjjstqq...", "....qqtttqq.....", "......qqq......."], ["..q.........q...", ".qq..qqqqq..qq..", "qsq.qsssssq.qtq.", "qsssssssssssttq.", "qsqsssssssssqtq.", "qsqsssssssssqtq.", "qsqqsssssssqqtq.", ".qsqqqsssqqqtq..", ".qssqqsssqqttq..", ".qsssssssssttq..", "..qsssqsqsstt...", "..qssssqssstq...", "..qsssqqqsttq...", "..qqssjjjstqq...", "....qqtttqq.....", "......qqq......."], ["..q.........q...", ".qq..qqqqq..qq..", "qsq.qsssssq.qtq.", "qsssssssssssttq.", "qsqsssssssssqtq.", "qsqqsssssssqqtq.", "qsqiqsssssqiqtq.", ".qsqeqqsqqeqtq..", ".qssqqsssqqttq..", ".qsssssssssttq..", "..qsssqsqsstt...", "..qssssqssstq...", "..qsssqqqsttq...", "..qqssjjjstqq...", "....qqtttqq.....", "......qqq......."], [".q.........q....", "qq..qqqqq..qq...", "sq.qsssssq.qtq..", "sssssssssssttq..", "sqqsssssssqqtq..", "sqdqsssssqdqtq..", "sqiiqsssqiiqtq..", "qsqedqsqdeqtq...", "qssqqsssqqttq...", "qsssssssssttq...", ".qsssqsqsstt....", ".qssssqssstq....", ".qsssqqqsttq....", ".qqssjjjstqq....", "...qqtttqq......", ".....qqq........"]];
   const ORC_SEQ = [0,0,0,0,0,1,2,3,4,5,4,0,0,0,1,0];
+  // the dragon: your 16×16 sprite, recoloured to the dragon card's gold, with a
+  // black outline; 16 frames animate the eyes (glare, blink) and the smoke curl
+  const DRAGON_BASE = [
+    '..LLLL..........', '.....LLL........', 'DDDL...LL.......', '...DL..LLL......',
+    '....DLLLLL......', '.....DLLLLL.....', '.....DLLRKRLL...', '.....DLLLLLLLL..',
+    '.....DLLDDDDD...', '.....DLLLY......', '.....DDLLY......', '......DDLLY.....',
+    '.......DDLLY....', '........DLLY....', '........DDLY....', '........DDDY....'];
+  const DRAGON_FRAMES = (function(){
+    const N = 18, map = { L:'o', D:'O', Y:'a', R:'r', K:'k' };
+    const base = Array.from({ length: N }, () => Array(N).fill('.'));
+    DRAGON_BASE.forEach((row, y) => [...row].forEach((ch, x) => { if (map[ch]) base[y+1][x+1] = map[ch]; }));
+    const out = base.map(r => r.slice());
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+      if (base[y][x] !== '.') continue;
+      if ([[1,0],[-1,0],[0,1],[0,-1]].some(([dx, dy]) => { const c = (base[y+dy] || [])[x+dx]; return c && c !== '.'; })) out[y][x] = 'k';
+    }
+    const EYES = [[9,7], [10,7], [11,7]];
+    const SMOKE = [[14,6],[14,5],[15,4],[15,3],[14,2],[13,1],[13,0],[14,-1]].map(([x, y]) => [x + 1, y + 1]);
+    const frames = [];
+    for (let n = 0; n < 16; n++){
+      const g = out.map(r => r.slice());
+      const eye = (n === 12 || n === 13) ? ['O','O','O'] : (n === 5 || n === 6) ? ['i','k','i'] : (n === 7 || n === 8) ? ['d','k','d'] : ['r','k','r'];
+      EYES.forEach(([x, y], i) => { g[y][x] = eye[i]; });
+      SMOKE.forEach(([x, y], i) => {
+        const d = ((n - i) % 8 + 8) % 8;
+        if (d <= 2 && (g[y][x] === '.' || g[y][x] === 'k')) g[y][x] = d === 0 ? 'b' : d === 1 ? 'h' : 'H';
+      });
+      frames.push(g.map(r => r.join('')));
+    }
+    return frames;
+  })();
+  const animFrame = (card, tick) => card.t === 'orc' ? ORC_SEQ[tick % ORC_SEQ.length] : card.t === 'dragon' ? tick % DRAGON_FRAMES.length
+    : card.t === 'wall' ? tick % WALL_FRAMES.length : card.t === 'fireball' ? tick % FIRE_FRAMES.length
+    : card.t === 'arrow' ? tick % ARROW_FRAMES.length : 0;
+  const isAnimated = card => card && ['orc', 'dragon', 'wall', 'fireball', 'arrow'].includes(card.t);
 
   const pad16 = rows => rows.map(r => (r + '.'.repeat(16)).slice(0, 16));
   // the arrow: a small diagonal shot, steel head, pale shaft, blue fletching,
@@ -1022,6 +1057,73 @@ body{
       '...kkrrrrrrkk...','.....kkkkkk.....']),
     arrow: makeArrow()
   };
+  // the wall: a little wooden door in the gate swings open, two red eyes
+  // peer out of the dark, then it swings shut again (16 frames)
+  const WALL_FRAMES = (function(){
+    const base = SPRITES.wall.map(r => [...r]);
+    const rows = [];
+    for (let y = 12; y <= 16; y++){
+      const cols = []; for (let x = 4; x <= 11; x++) if (base[y][x] === 'k') cols.push(x);
+      rows.push({ y, x0: cols[0], w: cols.length });
+    }
+    const open = [1,1,1,1,1,1,0.66,0.33,0,0,0,0,0,0.33,0.66,1];
+    return open.map((f, n) => {
+      const g = base.map(r => r.slice());
+      rows.forEach(({ y, x0, w }) => {
+        const pw = Math.round(w * f);
+        for (let i = 0; i < pw; i++) g[y][x0 + i] = (i === pw - 1 && f < 1) ? 'm' : (i % 2 ? 'O' : 'A');
+      });
+      if (f === 1) g[14][9] = 'y';                       // the latch
+      if (f === 0 && n !== 10){ g[14][7] = 'r'; g[14][9] = 'r'; }   // eyes in the dark (blinking once)
+      return g.map(r => r.join(''));
+    });
+  })();
+  // the fireball: the flame tips sway, the hot core breathes, an ember drifts up (8 frames)
+  const FIRE_FRAMES = (function(){
+    const base = SPRITES.fireball;
+    const sway = [0, 1, 1, 0, 0, -1, -1, 0];
+    return sway.map((sw, n) => {
+      const g = base.map((row, y) => {
+        const s = y <= 6 ? sw : (y <= 8 ? Math.round(sw / 2) : 0);
+        const r = s > 0 ? '.' + row.slice(0, -1) : s < 0 ? row.slice(1) + '.' : row;
+        return [...r];
+      });
+      if (n % 2 === 1){
+        const hot = g.map(r => r.slice());
+        for (let y = 1; y < g.length - 1; y++) for (let x = 1; x < 15; x++)
+          if (g[y][x] === 'a' && [[1,0],[-1,0],[0,1],[0,-1]].some(([dx, dy]) => g[y+dy][x+dx] === 'y')) hot[y][x] = 'y';
+        hot.forEach((r, y) => { g[y] = r; });
+      }
+      const ey = 8 - (n % 4) * 2, ex = 2 + (n >= 4 ? 0 : 1);
+      if (ey >= 0 && g[ey][ex] === '.') g[ey][ex] = n % 4 < 2 ? 'a' : 'f';
+      return g.map(r => r.join(''));
+    });
+  })();
+
+  // the arrow: the blue fletching lights up pixel by pixel, and two air streaks
+  // slide down-left past the shaft as if it's in flight (12 frames)
+  const ARROW_FRAMES = (function(){
+    const base = SPRITES.arrow.map(r => [...r]);
+    const FEATHERS = [[4,10], [3,11], [6,12], [5,13]];
+    const lineA = [], lineB = [];
+    for (let x = 11; x >= 1; x--) lineA.push([x, 11 - x]);     // above the shaft
+    for (let x = 15; x >= 5; x--) lineB.push([x, 21 - x]);     // below the shaft
+    const frames = [];
+    for (let n = 0; n < 12; n++){
+      const g = base.map(r => r.slice());
+      FEATHERS.forEach(([x, y], j) => { g[y][x] = ((n + j) % 4) < 2 ? 'u' : 'U'; });
+      [[lineA, 0], [lineB, 5]].forEach(([line, phase]) => {
+        const head = (n + phase) % 12;
+        ['w', 'b', 'H'].forEach((col, k) => {
+          const p = line[head - k];
+          if (p && g[p[1]] && g[p[1]][p[0]] === '.') g[p[1]][p[0]] = col;
+        });
+      });
+      frames.push(g.map(r => r.join('')));
+    }
+    return frames;
+  })();
+
   const PX_FONT = {
     '1':['.#','##','.#','.#','.#'], '2':['##.','..#','.#.','#..','###'], '3':['##.','..#','.#.','..#','##.'],
     '4':['#.#','#.#','###','..#','..#'], '5':['###','#..','##.','..#','##.'], '6':['.##','#..','###','#.#','###'],
@@ -1079,6 +1181,10 @@ body{
     R(12, 13, 40, 49, dk); frame(12, 13, 40, 49, d.bright); frame(13, 14, 38, 47, d.color);
     for (let j = 16; j < 60; j += 2) R(14, j, 36, 1, shade(d.color, 0.3));
     if (card.t === 'orc') pxBlit(x, ORC_FRAMES[orcFrame], 16, 21, d.bright, 2);
+    else if (card.t === 'dragon') pxBlit(x, DRAGON_FRAMES[orcFrame], 14, 19, d.bright, 2);
+    else if (card.t === 'wall') pxBlit(x, WALL_FRAMES[orcFrame], 17, 20, d.bright, 2);
+    else if (card.t === 'fireball') pxBlit(x, FIRE_FRAMES[orcFrame], 17, 20, d.bright, 2);
+    else if (card.t === 'arrow') pxBlit(x, ARROW_FRAMES[orcFrame], 17, 20, d.bright, 2);
     else pxBlit(x, SPRITES[card.t], 17, 20, d.bright, 2);
     // name plate
     const name = pxText(PX_NAME[card.t]), nw = name[0].length;
@@ -1614,8 +1720,8 @@ body{
     const card = { t, v: (t === 'orc' || t === 'wall') ? 7 : null };
     gEl('gallery-counter').textContent = `${galleryIndex + 1} / ${TYPES.length}`;
     gEl('gallery-mtg-card').style.setProperty('--card-glow', d.bright);
-    galleryAnimCard = t === 'orc' ? card : null;
-    gEl('gallery-img').src = pixelPng(card, galleryAnimCard ? ORC_SEQ[animTick % ORC_SEQ.length] : 0);
+    galleryAnimCard = isAnimated(card) ? card : null;
+    gEl('gallery-img').src = pixelPng(card, animFrame(card, animTick));
     gEl('gallery-img').alt = d.name;
     gEl('gallery-card-name').textContent = d.name.toUpperCase();
     gEl('gallery-card-typeline').textContent = d.type.toUpperCase();
@@ -1685,8 +1791,8 @@ body{
     dockCard.classList.toggle('idle', ctx !== 'flip');
     dockCard.classList.toggle('empty-deck', !c && !S.deck.length);
     gEl('dk-back-label').textContent = ctx === 'flip' ? 'TAP TO FLIP' : (S.over ? (S.won ? 'VICTORY' : 'DEFEAT') : '...');
-    dockAnimCard = c && c.t === 'orc' ? c : null;
-    if (c){ gEl('dk-img').src = pixelPng(c, dockAnimCard ? ORC_SEQ[animTick % ORC_SEQ.length] : 0); dockCard.style.setProperty('--card-glow', DEF[c.t].bright); }
+    dockAnimCard = isAnimated(c) ? c : null;
+    if (c){ gEl('dk-img').src = pixelPng(c, animFrame(c, animTick)); dockCard.style.setProperty('--card-glow', DEF[c.t].bright); }
     else dockCard.style.removeProperty('--card-glow');
     let hint = '', hintCls = '', html = '';
     const idle = (flipOn) => btn(`DISCARD ${S.discards}`, 'discard', 'ghost', true, 'D') + btn('PASS', 'pass', 'ghost', true, 'Space')
@@ -1749,11 +1855,10 @@ body{
   let animTick = 0, dockAnimCard = null, galleryAnimCard = null;
   setInterval(() => {
     animTick++;
-    const f = ORC_SEQ[animTick % ORC_SEQ.length];
     if (dockAnimCard && uiLayers['game-ui'].classList.contains('active') && !document.getElementById('dock-card').classList.contains('is-back'))
-      document.getElementById('dk-img').src = pixelPng(dockAnimCard, f);
+      document.getElementById('dk-img').src = pixelPng(dockAnimCard, animFrame(dockAnimCard, animTick));
     if (galleryAnimCard && uiLayers['gallery-ui'].classList.contains('active'))
-      document.getElementById('gallery-img').src = pixelPng(galleryAnimCard, f);
+      document.getElementById('gallery-img').src = pixelPng(galleryAnimCard, animFrame(galleryAnimCard, animTick));
   }, 130);
 
   // the control deck's four backlit buttons follow whatever is on the screen
