@@ -226,6 +226,40 @@ function cutPriest(){
   const cut = i => { const c = mkc(16, 16); c.getContext('2d').drawImage(PSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); return c; };
   FOE_SPR.p = cut(0); PRIEST_BIG.push(big(cut(1)), big(cut(2))); FOE_BIG.p = PRIEST_BIG[0];
 }
+/* Sheep from the supplied sheet. 0 grazing (head down), 1 front 3/4, 2 left 3/4, 3 left, 4 back,
+   5 right, 6 right 3/4, 7 front. */
+const SSHEET = new Image(); SSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAAQCAYAAADeWHeIAAADXElEQVR4Xu1ZO44TQRA1yJcAERCtVsKBJZINfAqEgAMQcCSOAJzDgRMkB0ZCRAQILuDQ0qBneKM3tVXV3W4NGyxPspjx+lXVq093z7BY/Me9xoNI/eMnq0H/9vPHIfztHDZ6/Vs+0KKhx/9d+gZaYr9VVJK/fd1N6np1fVOdxF4b4Pf6t3ygRkNP7BGXvksNmPkucbXwLbmbNICXeAskMQum10aJP6f/ku+skD1cFs9rWmIu3Q/pQAUcDofRsV4DCNJb4lRExs8QxaDI/Cs0hv1+X7TRo98rvvq0ObTImofcWt1RDmDHs7H0CrJarUbHuG5FLx+gjRb/mkjwUITlcrlYr9dnm7jndYae+OkDfpD00+k0+kQBrq5vhprlHAC/Rb9FjY5xBfDI6pydWOpmAtyI73WiNwXkc5pqfRMogsbAokTToMjiVzBu2MRHGww2ahqOoD7qtcWPVgGNgY0T1cHi3ADWAIF9hwcnncjaAlo+hJU62i7XAJJYw62BLWym3zYEJ9LT79ltBVctr2m8vHhDq3nS/BM29nELoDj+y8IDuAaxVDx2MH7n8UvToBxAD0UlLs8ljLUVVr+Hkv4SqA+xRtuA1WlzUgL5Xv69FXTcAiiOxdPk/927Rt/RUswp0CLQTo0Q/raFwwm2DVOCnSjV7yE71NVMp06gxpyBObN5KcHj4TtvlRofA+0eHE0jiv/i5Vv3UTB6OrDFQcI2m83EtycqepbX6fF8fvrwfjJJevjjtX2sik7y3H44WZ5+cj0/BP726s27WzKpxfMPRINjV5Dtdjvo6pENnHInh0CdbLsCADWnUq9o+h1s2ER4y6FyskOgx2XRyNN7HgQ92JXNK360DfAACJ+2EaKnDxu7PQRGq5qnGTmN6mdXnxDowt1uNxyPx/MH9/jwnt/FFv4cKCMuujSz4fmjb3DxyVaZjF+jwepXjubE02/zFHGzdyjU2MrllgIec+zV0PM926vg6HUk4HWwQpdDu3SWuLq/trwSJZikf83VuAHdxkpvAW3s3soR2ZjtP4Nst9UUToU8evps8ev7l/NXuP68/RjGGk2k2mi1c2n8zzevB8ZNn7hv0a82qKGFb5spG7rwRRBJrY4V5ELEJejxTcDGpXbuiquxX5I3Nl5WeOI3rYMn81zIMtUAAAAASUVORK5CYII=';
+const ssheetReady = new Promise(r => { if (SSHEET.complete) r(); else { SSHEET.onload = r; SSHEET.onerror = r; } });
+const SHEEP = [];
+function cutSheep(){
+  if (SHEEP.length || !SSHEET.naturalWidth) return;
+  for (let i = 0; i < 8; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(SSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); SHEEP.push(c); }
+}
+const SHEEP_FACE = {down:7, up:4, left:3, right:5};
+/* The shepherd: the hero body template in homespun colours, with a crook painted beside him. */
+const SHEPHERD = (() => { const set = heroSet({k:'#000', H:'#ac7c00', S:'#e09070', B:'#7c7c7c', T:'#503000', F:'#503000'});
+  const crook = src => { const c = mkc(16, 16), g = c.getContext('2d'); g.drawImage(src, 0, 0);
+    rect(g,14,4,1,12,'#7c4400'); rect(g,12,1,3,1,'#7c4400'); rect(g,11,2,1,2,'#7c4400'); rect(g,14,2,1,2,'#7c4400'); return c; };
+  return {down:crook(set.down[0]), up:set.up[0], left:set.left[0], right:crook(set.right[0])}; })();
+/* Field tiles, painted in NES greens. */
+const grassPaint = (g, v) => { rect(g,0,0,16,16,'#007800');
+  [[2,3],[9,1],[12,9],[5,12],[14,14],[7,7]].forEach(([x,y],i) => { if ((i + v) % 3 !== 2){ rect(g,x,y,1,2,'#00a800'); rect(g,x+1,y+1,1,1,'#00a800'); } });
+  rect(g,(4 + v * 5) % 15,(10 + v * 3) % 15,1,1,'#005800'); rect(g,(11 + v * 2) % 15,(4 + v * 7) % 15,1,1,'#005800'); };
+const FT = {
+  grass: [0,1,2].map(v => tile(g => grassPaint(g, v))),
+  flowers: tile(g => { grassPaint(g, 1); [[3,4],[11,6],[6,11]].forEach(([x,y],i) => { rect(g,x,y-1,1,1,'#fcfcfc'); rect(g,x-1,y,3,1,'#fcfcfc'); rect(g,x,y+1,1,1,'#fcfcfc'); rect(g,x,y,1,1,i % 2 ? '#f8b800' : '#f8d878'); }); }),
+  path: tile(g => { rect(g,0,0,16,16,'#ac7c00'); rect(g,0,0,2,16,'#887000'); rect(g,14,0,2,16,'#887000');
+    [[4,3],[10,6],[6,10],[11,13],[8,1]].forEach(([x,y]) => { rect(g,x,y,2,1,'#7c4400'); rect(g,x,y+1,1,1,'#503000'); }); rect(g,0,0,1,16,'#007800'); rect(g,15,0,1,16,'#007800'); }),
+  tree: tile(g => { grassPaint(g, 2); rect(g,6,11,4,5,'#7c4400'); rect(g,8,11,2,5,'#503000'); rect(g,5,15,6,1,'#005800');
+    for (let y = 0; y < 13; y++) for (let x = 0; x < 16; x++){ const d = ((x - 7.5) / 7.6) ** 2 + ((y - 6) / 6.4) ** 2; if (d > 1) continue;
+      const edge = d > .78; rect(g,x,y,1,1, edge ? '#000' : (x + y < 10 ? '#00a800' : (x + y > 17 ? '#004000' : '#005800'))); }
+    [[5,3],[9,5],[4,7],[11,8],[7,9]].forEach(([x,y]) => rect(g,x,y,1,1,'#58d854')); }),
+  roof: tile(g => { rect(g,0,0,16,16,'#1c1430'); for (let y = 2; y < 14; y += 4) rect(g,0,y,16,1,'#2c2248'); rect(g,0,14,16,2,'#4c3e6e'); rect(g,0,14,16,1,'#6c5c96'); })
+};
+// The temple door is painted on the brick tile, so it is built the first time it is drawn.
+let FT_DOOR = null;
+const doorTile = () => FT_DOOR || (FT_DOOR = tile(g => { g.drawImage(T.wall,0,0); rect(g,3,4,10,12,'#000'); rect(g,4,2,8,2,'#000'); rect(g,4,5,8,11,'#7c4400'); rect(g,5,3,6,2,'#7c4400');
+    rect(g,7,3,2,13,'#503000'); [7,11].forEach(y => rect(g,4,y,8,1,'#503000')); rect(g,5,9,1,1,'#f8b800'); rect(g,10,9,1,1,'#f8b800'); }));
 /* Baphomet, a demon variant: frames 0 stand, 1 blink, 2-3 walk. */
 const BSHEET = new Image(); BSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABpElEQVR4Xu1VvU7DMBC+IAuhTh14kIw8AGMHBgaEeASmDqhDxw5Rh048AkIMGRg68gAd8yhMFUKRjM7Jtfb1nNgxQlTwSZbin8++++4nAP9wcapG2qdJ1x4hlf/TOLEfROMfZlPRia492/kUPiJVwFi+khRHJ3JYOJlQwTQ4OEP5JPKyWOnPeptJwZH2eABi+M4jFIHn2VZ09rYYATeMA50YyicBEDksnKsrmJv5slh5bRjCPxAA8XEBen3pujZ5AzjbyOc5rnLQdxN39WkN8Fr181MEHBJApwcQuPMIac0H7jxCWpOAGYZic+BaX/YhYvmSAN6/AEDnHiGVnxyAmAByAfTLGKB+BLi2ShC/cQ33ekRI5ffe7027PaICYPcAY3wIbt7NKd4/kvl4KdmAb5RN3zMBsNdbHLyfyAddzo166IgZdd0MmuMenRGEOkq+2AT/MnYZQNG3s6Ct/74ac7Lnt/N5Buzqqjzf54H9LdS+jaPjiyWg7qEZqh3tPBTfzM+wIeKdocCzhqMgMz5E2k+/IjvVKf1Dwc+n8smmUPAy9b7/Bc9BeTf2pAmRAAAAAElFTkSuQmCC';
 const bsheetReady = new Promise(r => { if (BSHEET.complete) r(); else { BSHEET.onload = r; BSHEET.onerror = r; } });
@@ -331,6 +365,7 @@ const SFX = {
   move:() => beep(990,.03,'square',.03), ok:() => beep(1320,.06), no:() => beep(180,.1,'square',.05),
   text:() => beep(1700,.012,'square',.015), bump:() => beep(90,.06,'triangle',.08), dice:() => beep(300 + Math.random()*700,.025,'square',.03),
   hit:() => beep(220,.14,'sawtooth',.08,-160), heal:() => tune([660,880,1175],.07), miss:() => beep(500,.12,'triangle',.05,-300),
+  baa:() => { beep(330,.32,'sawtooth',.05,-50); beep(336,.32,'square',.02,-40,.01); },
   trap:() => beep(420,.25,'sawtooth',.08,-360), fire:() => { beep(140,.4,'sawtooth',.07,520); beep(90,.45,'square',.04,260,.05); }, faint:() => beep(700,.45,'square',.05,-600), chest:() => tune([523,659,784,1047],.07),
   encounter:() => tune([880,0,880,0,1175,1047,988,932],.06,'square',.05), win:() => tune([523,523,523,659,0,587,659,784],.1),
   stairs:() => tune([784,659,523,392],.09,'triangle',.08), lose:() => tune([392,370,349,330,0,262],.18,'triangle',.08), step:() => {}
@@ -389,7 +424,7 @@ addEventListener('resize', fit); addEventListener('orientationchange', () => set
 let mode = 'boot', busy = false, frame = 0;
 let DLG = null, MENU = null, DICE = null, PANEL = null, aWait = [];
 const timers = [];
-const FX = {flash:0, fade:0, wipe:0, toast:'', toastT:0, banner:'', bannerT:0};
+const FX = {hintT:0, flash:0, fade:0, wipe:0, toast:'', toastT:0, banner:'', bannerT:0};
 const wait = n => new Promise(res => timers.push({n, res}));
 const anim = (n, fn) => new Promise(res => timers.push({n, total:n, fn, res}));
 const waitA = () => new Promise(res => aWait.push(res));
@@ -496,6 +531,47 @@ function bfs(map, MW, MH, sx, sy, solid){
     if (nx < 0 || ny < 0 || nx >= MW || ny >= MH || !map[ny][nx] || solid.has(k) || k in d) continue; d[k] = d[key(x, y)] + 1; q.push([nx, ny]); } }
   return d;
 }
+/* The opening field: a clearing ringed by trees, the temple front along the top, a path to its door. */
+function makeField(){
+  const MW = 21, MH = 16, map = Array.from({length:MH}, () => new Uint8Array(MW)), tiles = [];
+  const extraTrees = [[4,6],[16,5],[3,11],[17,10],[14,12],[2,8],[6,4],[15,3]];
+  for (let y = 0; y < MH; y++){ const row = [];
+    for (let x = 0; x < MW; x++){
+      let t = 'g';
+      if (x <= 1 || x >= 19 || y >= 14) t = 't';
+      if (y <= 2) t = (x >= 7 && x <= 13) ? (y === 0 ? 'r' : y === 1 && (x === 8 || x === 12) ? 'W' : 'w') : 't';
+      if (y === 3 && (x <= 3 || x >= 17)) t = 't';
+      if (extraTrees.some(([a, b]) => a === x && b === y)) t = 't';
+      if (x === 10 && y >= 3 && y <= 12) t = 'p';
+      if (t === 'g' && (x * 7 + y * 11) % 13 === 0) t = 'f';
+      row.push(t); map[y][x] = 'gpf'.includes(t) ? 1 : 0;
+    }
+    tiles.push(row);
+  }
+  const feats = new Map([[key(10, 2), {type:'door', x:10, y:2, used:false}], [key(7, 8), {type:'shepherd', x:7, y:8, used:false, dir:'down'}]]);
+  const sheep = [[4,9],[13,7],[15,9],[12,12],[6,12]].map(([x, y], i) => ({x, y, fx:x, fy:y, mv:0, dir:'down', graze:i % 2 === 0, t:20 + i * 30, seed:i}));
+  return {kind:'field', map, MW, MH, tiles, feats, sheep, traps:new Set(), trapKind:new Map(), revealed:new Set(), stairs:null, torches:new Set(), start:{cx:10, cy:10}};
+}
+const sheepAt = (x, y, skip) => F.sheep && F.sheep.find(s => s !== skip && ((s.x === x && s.y === y) || (s.mv > 0 && s.fx === x && s.fy === y)));
+function sheepUpdate(){
+  if (!F || F.kind !== 'field' || !P) return;
+  for (const s of F.sheep){
+    if (s.mv > 0){ s.mv--; continue; }
+    if (--s.t > 0) continue;
+    s.t = 50 + rnd(150);
+    if (rnd(10) <= 4){ s.graze = !s.graze; continue; }
+    const d = pickOne(['up','down','left','right']), [dx, dy] = DIRS[d], nx = s.x + dx, ny = s.y + dy;
+    s.dir = d; s.graze = false;
+    const blocked = !tileAt(nx, ny) || F.feats.has(key(nx, ny)) || sheepAt(nx, ny, s) || (P.x === nx && P.y === ny) || (P.fx === nx && P.fy === ny) || (FW.x === nx && FW.y === ny);
+    if (!blocked){ s.fx = s.x; s.fy = s.y; s.x = nx; s.y = ny; s.mv = 16; }
+  }
+}
+function sheepImg(s){
+  if (!SHEEP.length) return null;
+  if (s.mv > 0) return SHEEP[SHEEP_FACE[s.dir]];
+  if (s.graze) return SHEEP[(frame + s.seed * 37) % 120 < 96 ? 0 : 7];
+  return SHEEP[SHEEP_FACE[s.dir]];
+}
 const tileAt = (x, y) => (x < 0 || y < 0 || x >= F.MW || y >= F.MH) ? 0 : F.map[y][x];
 
 /* ================= overworld ================= */
@@ -512,6 +588,8 @@ function worldUpdate(){
   P.dir = d; const [dx, dy] = DIRS[d], nx = P.x + dx, ny = P.y + dy, f = F.feats.get(key(nx, ny));
   if (f){ if (!bumpLock){ bumpLock = true; run(() => interact(f)); } return; }
   if (!tileAt(nx, ny)){ if (!bumpLock){ bumpLock = true; SFX.bump(); } return; }
+  const sh = F.kind === 'field' && sheepAt(nx, ny);
+  if (sh){ if (!bumpLock){ bumpLock = true; sh.dir = dirTo(sh.x, sh.y, P.x, P.y); sh.graze = false; sh.t = 90; SFX.baa(); } return; }
   bumpLock = false;
   FW.fx = FW.x; FW.fy = FW.y; if (FW.x !== P.x || FW.y !== P.y){ FW.dir = dirTo(FW.x, FW.y, P.x, P.y); FW.x = P.x; FW.y = P.y; }
   P.fx = P.x; P.fy = P.y; P.x = nx; P.y = ny; P.mv = 16; stepN++;
@@ -520,6 +598,7 @@ const dirTo = (x, y, tx, ty) => tx > x ? 'right' : tx < x ? 'left' : ty > y ? 'd
 
 function onStep(){
   FW.fx = FW.x; FW.fy = FW.y;
+  if (F.kind === 'field') return;          // no traps or fights out in the field
   const k = key(P.x, P.y);
   if (F.traps.has(k) && !F.revealed.has(k)) return run(() => trapEvent(k));
   if (F.stairs && P.x === F.stairs.x && P.y === F.stairs.y) return run(stairsEvent);
@@ -540,6 +619,22 @@ async function interact(f){
   } else if (f.type === 'npc'){
     if (f.used){ await say('THE STRANGER HAS GONE QUIET.'); return; }
     f.used = true; await stranger(f);
+  } else if (f.type === 'shepherd'){
+    f.dir = dirTo(f.x, f.y, P.x, P.y);
+    if (!f.used){
+      f.used = true;
+      await say('AH, PILGRIMS. YOU\'VE COME FOR THE DARK TEMPLE, THEN.');
+      await say('ITS BELLS HAVEN\'T RUNG IN A HUNDRED YEARS. YET EVERY NIGHT I HEAR CHANTING... AND HOOFBEATS.');
+      await say('MY SHEEP GO MISSING. SKULLS COME ROLLING OUT AT DAWN. THE VILLAGE WON\'T COME NEAR IT.');
+      await say('THEY SAY A PRIEST STILL KEEPS THE ALTAR ON THE LOWEST FLOOR. BRING THE CHURCH ITS PROOF.');
+      await say('MIND THE FLOOR STONES. SOME OF THEM CLICK. AND DRINK FROM ANY HOLY FONT YOU FIND.');
+    } else await say('THE DOOR\'S RIGHT THERE. MAY YOUR GOD WALK WITH YOU.');
+    f.dir = 'down';
+  } else if (f.type === 'door'){
+    show('THE TEMPLE DOOR.\nGO INSIDE?');
+    const r = await menu([{label:'YES', value:1}, {label:'NO', value:0}], {x:104, y:52, w:56, h:42, rowH:14, cancel:true, box:'world'});
+    DLG = null;
+    if (r){ SFX.stairs(); await fadeTo(1); await enterFloor(1); }
   } else if (f.type === 'altar'){
     await say('A BLACKENED ALTAR, SLICK WITH OLD WAX.');
   } else if (f.type === 'priest'){
@@ -923,12 +1018,11 @@ async function victory(){
 }
 async function newGame(){
   S = newState(); await fadeTo(1);
-  mode = 'story'; await fadeTo(0);
-  await say('YOU ARE AN ELF CLERIC OF THE CHURCH, SENT WITH A HIRED FIGHTER TO THE DARK TEMPLE ON THE MOORS.');
-  await say('ITS BELLS HAVE NOT RUNG IN A HUNDRED YEARS. YET EACH NIGHT THE VILLAGERS HEAR CHANTING... AND HOOFBEATS.');
-  await say('GATHER PROOF OF BLACK MAGIC. SOME SAY A PRIEST STILL KEEPS THE ALTAR ON THE LOWEST FLOOR.');
-  await say('D-PAD TO MOVE. A TO TALK, OPEN AND CONFIRM. B TO GO BACK. START FOR THE MENU.');
-  await fadeTo(1); await enterFloor(1);
+  S.floor = 0; S.since = 0; F = makeField();
+  P = {x:10, y:10, fx:10, fy:10, dir:'up', mv:0};
+  FW = {x:10, y:11, fx:10, fy:11, dir:'up'};
+  mode = 'world'; await fadeTo(0);
+  FX.hintT = 300;
 }
 
 /* ================= input dispatch ================= */
@@ -957,6 +1051,12 @@ function drawWorld(){
   const tx0 = Math.floor(camX / 16), ty0 = Math.floor(camY / 16);
   for (let ty = ty0; ty <= ty0 + 10; ty++) for (let tx = tx0; tx <= tx0 + 11; tx++){
     const sx = tx * 16 - camX, sy = ty * 16 - camY, t = tileAt(tx, ty), k = key(tx, ty);
+    if (F.kind === 'field'){
+      const c = (tx < 0 || ty < 0 || tx >= F.MW || ty >= F.MH) ? 't' : F.tiles[ty][tx];
+      ctx.drawImage(c === 'g' ? FT.grass[(tx * 5 + ty * 3) % 3] : c === 'f' ? FT.flowers : c === 'p' ? FT.path : c === 'r' ? FT.roof
+        : c === 'w' ? T.wall : c === 'W' ? TORCH[(frame >> 3) % 2] : FT.tree, sx, sy);
+      continue;
+    }
     if (t){
       let img = T.floor[(tx * 3 + ty * 5) % 7 === 0 ? 1 : (tx + ty * 3) % 11 === 0 ? 2 : 0];
       if (F.stairs && F.stairs.x === tx && F.stairs.y === ty) img = T.stairs;
@@ -974,6 +1074,13 @@ function drawWorld(){
     else if (f.type === 'npc') ctx.drawImage(SPR.stranger.down[0], sx, sy);
     else if (f.type === 'altar') ctx.drawImage(T.altar, sx, sy);
     else if (f.type === 'priest') ctx.drawImage(FOE_SPR.p, sx, sy + ((frame >> 5) % 2));
+    else if (f.type === 'door') ctx.drawImage(doorTile(), sx, sy);
+    else if (f.type === 'shepherd') ctx.drawImage(SHEPHERD[f.dir] || SHEPHERD.down, sx, sy);
+  }
+  if (F.sheep) for (const s of F.sheep){
+    const img = sheepImg(s); if (!img) continue;
+    const sx = s.x * 16 - (s.x - s.fx) * s.mv - camX, sy = s.y * 16 - (s.y - s.fy) * s.mv - camY - (s.mv > 0 ? (s.mv >> 2) % 2 : 0);
+    if (sx > -16 && sy > -16 && sx < W && sy < H) ctx.drawImage(img, sx, sy);
   }
   const lead = leader(), fol = follower();
   if (fol && (FW.x !== P.x || FW.y !== P.y || P.mv)){
@@ -982,6 +1089,7 @@ function drawWorld(){
   }
   drawChar(SPR[lead.id], P.dir, 72, 64, P.mv > 0);
   if (FX.bannerT > 0){ FX.bannerT--; box(4, 4, 48, 20, false); txt(FX.banner, 12, 10); }
+  if (FX.hintT > 0 && !DLG && !MENU){ FX.hintT--; box(0, 0, 160, 20, false); txt('A:TALK START:MENU', 12, 6, '#f8d878'); }
 }
 
 function hpBar(x, y, w, frac){
@@ -1071,7 +1179,7 @@ function drawParty(){
   txt(`EVIDENCE ${evidence()}`, 8, 96, Y);
   txt(`WRT${q.writings} PNT${q.pentacles} WIT${q.witnesses}`, 8, 106, G);
   txt(`RELICS ${q.relics}${q.athame ? ' ATHAME' : ''}`, 8, 116, G);
-  txt(`B${S.floor}F  GOAL: B${LAST_FLOOR}F`, 8, 128, '#f87858');
+  txt(`${S.floor ? 'B' + S.floor + 'F' : 'MOORS'}  GOAL: B${LAST_FLOOR}F`, 8, 128, '#f87858');
 }
 function drawTitle(){
   rect(ctx, 0, 0, W, H, '#0a0610');
@@ -1131,7 +1239,7 @@ function update(){
   if (DLG){ if (!dlgFull()){ DLG.n++; if (DLG.n % 3 === 0) SFX.text(); } else { DLG.t++; if (DLG.auto && DLG.t >= DLG.auto){ if (DLG.p < DLG.pages.length - 1){ DLG.p++; DLG.n = 0; DLG.t = 0; } else { const r = DLG.res; DLG = null; r(); } } } }
   diceUpdate();
   if (S){ const all = B ? S.heroes.concat(B.foes) : S.heroes; all.forEach(u => { if (u.dhp > u.hp) u.dhp = Math.max(u.hp, u.dhp - .25); else if (u.dhp < u.hp) u.dhp = Math.min(u.hp, u.dhp + .35); }); }
-  if (mode === 'world' && P) worldUpdate();
+  if (mode === 'world' && P){ worldUpdate(); sheepUpdate(); }
 }
 
 let last = performance.now(), acc = 0;
@@ -1140,8 +1248,8 @@ function loop(now){
   while (acc >= 1000 / 60){ update(); acc -= 1000 / 60; }
   draw(); requestAnimationFrame(loop);
 }
-const startUp = () => { glyphs = {}; measureFont(); cutSheet(); cutBaph(); cutGhost(); cutHeroes(); cutFire(); cutCentaur(); cutWolf(); cutPriest(); mode = 'title'; fit(); };
-Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady, bsheetReady, gsheetReady, hsheetReady, fsheetReady, csheetReady, wsheetReady, psheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
+const startUp = () => { glyphs = {}; measureFont(); cutSheet(); cutBaph(); cutGhost(); cutHeroes(); cutFire(); cutCentaur(); cutWolf(); cutPriest(); cutSheep(); mode = 'title'; fit(); };
+Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady, bsheetReady, gsheetReady, hsheetReady, fsheetReady, csheetReady, wsheetReady, psheetReady, ssheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
 fit(); requestAnimationFrame(loop);
 }
 </script>
