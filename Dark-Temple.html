@@ -167,6 +167,74 @@ function cutSheet(){
   for (let i = 0; i < 6; i++){ DEMON.push(cut(i, 1)); DEMON_BIG.push(big(DEMON[i])); }
   FOE_SPR.g = SKULL[0]; FOE_SPR.c = DEMON[0]; FOE_BIG.g = SKULL_BIG[0]; FOE_BIG.c = DEMON_BIG[0];
 }
+/* Player sprites from the supplied 160x32 sheet: row 0 Cleric, row 1 Fighter.
+   Columns: down, down step A, down step B, up, up step A, up step B, left, left step, right, right step. */
+const HSHEET = new Image(); HSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAgCAYAAACVf3P1AAAEXUlEQVR4Xu2aoXIjMQyGk5uAgIP3CAWFfYiCwoIDfYR7gIKCwgUFfYB7hIIDgQf6EIUF9wgHDwRkJjdyVo5WK9myNY23mf1mMpM4+9uyJGu9iReLmZmGLJWx90q7dj1n1stY/Qe08uFJx5Ucsl+8KO67C+05J856n/8Oyefro1Zfq0OK9V9YqukdAAenaCsk7bhZb/FfSx82if0KE3D7/rBfXz6Fj9urB7EErt/67w/XDirhlPQ5cvbn+Ag9hfsf/W7Fq485wfJgvTjE34pFHysgJhSIMBEp0IYd8uQDpqK3kLLfwkfoOTQG4HetKGh49Hw8KR9SlOj5LTiwfR9XQKlNo7X+HCjxt4RXT/H2ldKLDyGaoF8J2YeQ1vpGG3jEOz4g+pBUoqoYGPRhfy/Fzxr7Uj2fyH6320VP7v48hveriy62rVZh26j+fDMVfW/ncS79vKz2N9JT4sOe0XZOrT7GkPkgl/RxATJ7EVFPGwfJk0IJ4qwni7fCf4Pk0/rKLKBREnCsC7BQVz3uYA8IFY9m/e51FV4IfIdVUWJqesmJJfafWk8BO1O25vDqEW8/Of0xuxg08eD96vp4a7bQWv/JWa4vn8x3FAGv/lh0Lrpc1UyS04/2gNAbln9MIkw+Uh2Tf+G11m9/yz5Z38T2pP0N9ZS9ZEc/B81+r/7kY/IKCBNL/dMBpCY/Cb1erZMPUDi3lvoBfB7G/d+xerG7lkG/XN9Ie3n1Rsnx6gP7x+vDq09G/jmHdD3tLwe/1ju+Vx99Ylic0rWl4yOjGBjH1+y1xqDVuMPyzSZbMvngAMFZuco6uH2wLPWO79XjnKx47Y9JSAYs9Z90vdUPrcadmTkt83lAmZOeiZuYDSedu/hX3O2V7JLNW2jPPYHNep//wu3e2UetvlYXtwyldo/OA2odAP132gpJOm7Wm/zX0odNYi8+X/963ogl8Pv9rdjOaa3/7HD/Wf2OePVaP6trW/xL9KPjWGC8NBC0aYlFaa0/F2gMwKebt+zWZ4BHD2PRWJcmXolePA+4ex1XQKlNo7X+HCjxt4RXT/H2ldKLDyGaoF8J2YeQ1vrSjTCjtT7sAyUfkkpUFQOD/vBXrFCArLEv1Y/+C376dgjHw9+jITA4bU+dB5ySnlJjfwM9JT7sGW0fLSRsKNQPYkjIJT1SpB+cB0RDc0ByCkk46/vFm0Px3yD5tL4M2lBBK/W1ulHycTS7B3vA+5cNXhj49+MxvBDoBK7RmJpeckKJ/afWU8DOlK05vHrE209OLz6EYPIhNAmtUE0L/SdnCdue57uynz0IXn0EbDDu/0Ryevo7IBgd9w1ff3YxceA9kjBmMno14bvOZH8j/QjRju4Yixw1+hoNpVR/lucB6YIRyJ5nbKgfwO0w7v8iFfpl13XmvbzkW6c+AD9DhBceq2Kfc0jX0/5y8Gu943v10SfG83he+5FRDIzja/ZaY9Bq3AHzecDxyfDUf+Cc+TxgOp8i/wHEUlus4btpkAAAAABJRU5ErkJggg==';
+const hsheetReady = new Promise(r => { if (HSHEET.complete) r(); else { HSHEET.onload = r; HSHEET.onerror = r; } });
+function cutHeroes(){
+  if (!HSHEET.naturalWidth) return;
+  ['cleric','fighter'].forEach((id, row) => {
+    const c = []; for (let i = 0; i < 10; i++){ const k = mkc(16, 16); k.getContext('2d').drawImage(HSHEET, i * 16, row * 16, 16, 16, 0, 0, 16, 16); c.push(k); }
+    SPR[id] = {down:[c[0], c[1], c[0], c[2]], up:[c[3], c[4], c[3], c[5]], left:[c[6], c[7], c[6], c[7]], right:[c[8], c[9], c[8], c[9]], back:big(c[3])};
+  });
+}
+/* Ghost, a Skully variant: frames 0 and 2 eyes open, 1 and 3 eyes shut. */
+const GSHEET = new Image(); GSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAA0ElEQVR4XuVW7Q6AIAisxvs/sVtNF2WIXpRzse6f2InHhzFNP8es6Q8hrNJOROq33vmFKE18DhQIb/wlF4cuj+CRfwnAHXgU2Uoy8SYLIzpM0Za2NZtEr8CM9m+ugAgkNorIhcg14iMgvsX/mW4Bzr4oH3Q3DtAjHvKl3anyF4JnMYoAvBHeA6P9N1tAlpIVHviP3oA77wAC6mOEXvzUArXDDD1XTI77uUhHM5gj/BcVECe9fNrT1i1V3vimFkBjMMIX+ZcAyMzXBNWEeOf/EhtkEry/nZ9e6gAAAABJRU5ErkJggg==';
+const gsheetReady = new Promise(r => { if (GSHEET.complete) r(); else { GSHEET.onload = r; GSHEET.onerror = r; } });
+const GHOST = [], GHOST_BIG = [];
+function cutGhost(){
+  if (GHOST.length || !GSHEET.naturalWidth) return;
+  for (let i = 0; i < 4; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(GSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); GHOST.push(c); GHOST_BIG.push(big(c)); }
+  FOE_SPR.h = GHOST[0]; FOE_BIG.h = GHOST_BIG[0];
+}
+// The ghost sways between its two shapes and shuts its eyes now and then.
+const centPhase = seed => (frame + seed * 23) % 64;
+const ghostFrame = seed => ((frame >> 4) % 2 ? 2 : 0) + ((frame + seed * 53) % 160 < 10 ? 1 : 0);
+/* Fire trap: 4 flame frames from the supplied sheet, looped on a sprung fire trap. */
+const FSHEET = new Image(); FSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAACCUlEQVR4Xu1V223CQBA8UErgn/y5FoqgOoqgFv+Ff/dANJebzeyyZx8of2EkhMC3r7mZdSlvvPFv8FXKPQ67H50+Cx7FaCzOjZ6N2IrrPR8iAMGfpexGB86w1eBfIiPyeCnl6RmY6H55/WYA5EGOrSFZ7xWymN96XiaXZ7QHByTh8KNNRfZr4dBMD88QoP30aqIua2GO7BKGLACofLbIyKQ2Ij+cgVR7FurVPS5T/ejz22F+SHM7P2Y2AjIW6/HTtKVcA3LoAPX3MpVy/W0mDpENhRzxhpFHSXRESX7cMp7Vus1+WxfmfMrDlG7m/y5ZpVTbuBxhf0QpquwZyxj9VjlzMDJvvbbaarv4TGPczerAbDLzbrZMondrPPZH++gNZITqQBbHHJJL/ZwpSes95Gn7gP0z3ixg8qLkn5A+vUsfOq+JPIHd2b9OSXz0cOwDnjblnbwdKHv6nvKPtTk0+uO8e7293WH27/rr7PxIT2fLRP8z32P402Q5ePt4zo2MRlzjiCFpQh49b8M1oCfWrmcC4Yq6G8KS3dfbawvDXhNBBVxKvQ0NcGgbHjlERYhFo3EAjSVhPVj96+wIXF3WiZJ1yX4gGDdQk2eyb/8dl25fP1hh/iHH2llgpQ/GqpUcqYxt6nPAs1DbdkAm6zV0Xy1ZYUUyfLWANq6EqiUa0OvWOz8lsZGrs34DSPjztqCGh5UAAAAASUVORK5CYII=';
+const fsheetReady = new Promise(r => { if (FSHEET.complete) r(); else { FSHEET.onload = r; FSHEET.onerror = r; } });
+const FIRE = [];
+function cutFire(){
+  if (FIRE.length || !FSHEET.naturalWidth) return;
+  for (let i = 0; i < 4; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(FSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); FIRE.push(c); }
+}
+/* Centaur, the Priest's bodyguard: the two supplied idle frames, flipped to face right. */
+const CSHEET = new Image(); CSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAABUElEQVR4XqVUO04DMRCdRStacggaCiQqTpCeFSy34AihywW4AWUkFpT0nCBVpKRB2oKajh7JaKyZ7NgzTrzOkyzLnzee53k2gIYD2LcAfd/jWjEsfh1Fc83NMLPc+ESqkSfKJI9y4wTg69nB9mIF1793AA9H+TFOFuD+Ppe+BNzLEzJK4K7enediT6XcI4PvYR6OyAhwkgCf8WIytNiMGQmMFnBG94OZm16jeXWdqdezmAB0bQPYCwFJvjJhjHraVOQHgO8dB43d6QXU00bxA2EGnxOoiGy+c0xCeGDU02Buiq9uoH4aRHRkSp7ZvF6aZcK/IiWgmw2iLL5U47pZKr5GO9dlKOGzCUehnQO83d+a5cqB5JsmpA0HYq0PnlPKd6SKlcmxf0a4LvdEt1DED0rw8nMeKKMx+sR75fFjrfZIlPADE1IwnkuNGeovKOH/AxLt3H0VLNRtAAAAAElFTkSuQmCC';
+const csheetReady = new Promise(r => { if (CSHEET.complete) r(); else { CSHEET.onload = r; CSHEET.onerror = r; } });
+const CENT = [], CENT_BIG = [];
+function cutCentaur(){
+  if (CENT.length || !CSHEET.naturalWidth) return;
+  for (let i = 0; i < 2; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(CSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); const f = flipH(c); CENT.push(f); CENT_BIG.push(big(f)); }
+  FOE_SPR.k = CENT[0]; FOE_BIG.k = CENT_BIG[0];
+}
+/* Direwolf: the two supplied idle frames, which it shifts between as it stalks. */
+const WSHEET = new Image(); WSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAABN0lEQVR4XsVUMW7CQBBcIv5Bky4voHB4gZUyZQooqS0KUpnKb6BJmRLxguDCL6Cj4SVGc9Kc1sdx2bMUZZrz6m52Zte3J5KBj/e3Xh8P4zGY5pCeZ6XUVTkwIXIwp4Dhr+/DhATEPrDg1HZ9UcxlV+1l26ykbTt5LebmHHW1D8yLPFmENSAKcM3BonxxxgGsiLMNAJfrMUc3WYDZAP7Xz/Hski3XG7cytkBfWF3Ar5eQRFzAMdB8GEbbdQHJDoBM4TFtt/CjHYjNN42wCq7SiD/PEUvxQ9yNUNhyVk4DaKEXF/FjyBELz4cxoHMMDDDJZ7Oa4DsmHuLRO2Dl+1+gxSkSu3j65qOSFCx8ZwBtR7X6mSTYBeydyq5Hd7iHOOlAvRmP+G4KsBkTp1hszwIL3/wQ/RX+3cANP4e258QSQOwAAAAASUVORK5CYII=';
+const wsheetReady = new Promise(r => { if (WSHEET.complete) r(); else { WSHEET.onload = r; WSHEET.onerror = r; } });
+const WOLF = [], WOLF_BIG = [];
+function cutWolf(){
+  if (WOLF.length || !WSHEET.naturalWidth) return;
+  for (let i = 0; i < 2; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(WSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); WOLF.push(c); WOLF_BIG.push(big(c)); }
+  FOE_SPR.w = WOLF[0]; FOE_BIG.w = WOLF_BIG[0];
+}
+/* Priest from the supplied sheet: frame 0 stands at the altar in the dungeon,
+   frames 1-2 are his battle idle (staff raised, sparks twinkling). */
+const PSHEET = new Image(); PSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAQCAYAAABQrvyxAAABnklEQVR4XrVWsXHDMAxkcilSeoAUGiGlB0jpwqWKDJBSI3gElR7AhUqXLjxAyozgIgOoVMccSEIEIYKGmOTvdBRFPgGQD4jGyLDGJI8WIq+djjA2g/cDVtl9ELyywyYdaUfXl+bPxjW87/eNfTmNubWKfAh4eP5IeI+ZABaLECQ7yKDigfPAw5auzYPndqnzeHo8ANFBsnhuTi2PyiaLnF0IHoPhx1jaBQdBSit5V2vMG7Wt5tOTAxnmJPRvEJL2TwE74arAtDX21nfugXf4hmNC3qzgwQkkWGk38rMS2h667K58HvqihBS8gKsBCZGq4iSk4Ad/owQXAaAJoRwiqni33m9M0+1cALnqprPrA4ANeJLK2H4w5tzG0ekS++3o5IIOJAlY4jVdHzg7KiE1P9idwf8JTu+oddD7dPHaxBbGcA4NXMMrZKqKj/nobS1yyCFZiDsPfU0AEk8bQAU/rQb3TiDcjzg0vBKq+ar7COLOfUj8GdXeozR2aRLH5Gj86/nLt/vXMBT6Emp5iN/yKbhUJOlkpUQ+anmI1XZ/AOItnkYAkH0tAAAAAElFTkSuQmCC';
+const psheetReady = new Promise(r => { if (PSHEET.complete) r(); else { PSHEET.onload = r; PSHEET.onerror = r; } });
+const PRIEST_BIG = [];
+function cutPriest(){
+  if (PRIEST_BIG.length || !PSHEET.naturalWidth) return;
+  const cut = i => { const c = mkc(16, 16); c.getContext('2d').drawImage(PSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); return c; };
+  FOE_SPR.p = cut(0); PRIEST_BIG.push(big(cut(1)), big(cut(2))); FOE_BIG.p = PRIEST_BIG[0];
+}
+/* Baphomet, a demon variant: frames 0 stand, 1 blink, 2-3 walk. */
+const BSHEET = new Image(); BSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABpElEQVR4Xu1VvU7DMBC+IAuhTh14kIw8AGMHBgaEeASmDqhDxw5Rh048AkIMGRg68gAd8yhMFUKRjM7Jtfb1nNgxQlTwSZbin8++++4nAP9wcapG2qdJ1x4hlf/TOLEfROMfZlPRia492/kUPiJVwFi+khRHJ3JYOJlQwTQ4OEP5JPKyWOnPeptJwZH2eABi+M4jFIHn2VZ09rYYATeMA50YyicBEDksnKsrmJv5slh5bRjCPxAA8XEBen3pujZ5AzjbyOc5rnLQdxN39WkN8Fr181MEHBJApwcQuPMIac0H7jxCWpOAGYZic+BaX/YhYvmSAN6/AEDnHiGVnxyAmAByAfTLGKB+BLi2ShC/cQ33ekRI5ffe7027PaICYPcAY3wIbt7NKd4/kvl4KdmAb5RN3zMBsNdbHLyfyAddzo166IgZdd0MmuMenRGEOkq+2AT/MnYZQNG3s6Ct/74ac7Lnt/N5Buzqqjzf54H9LdS+jaPjiyWg7qEZqh3tPBTfzM+wIeKdocCzhqMgMz5E2k+/IjvVKf1Dwc+n8smmUPAy9b7/Bc9BeTf2pAmRAAAAAElFTkSuQmCC';
+const bsheetReady = new Promise(r => { if (BSHEET.complete) r(); else { BSHEET.onload = r; BSHEET.onerror = r; } });
+const BAPH = [], BAPH_BIG = [];
+function cutBaph(){
+  if (BAPH.length || !BSHEET.naturalWidth) return;
+  for (let i = 0; i < 4; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(BSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); BAPH.push(c); BAPH_BIG.push(big(c)); }
+  FOE_SPR.b = BAPH[0]; FOE_BIG.b = BAPH_BIG[0];
+}
 // The skull's rotation follows how far it has rolled, so it turns as it slides and rests upright.
 const rollFrame = dx => ((Math.floor(dx / 6) % 8) + 8) % 8;
 // The demon blinks every few seconds (frames 0-5 played in 12 ticks), each one on its own beat.
@@ -174,6 +242,14 @@ const blinkFrame = seed => { const t = (frame + seed * 47) % 200; return t < 12 
 function foeImg(f, i){
   if (f.type === 'g' && SKULL_BIG.length) return SKULL_BIG[rollFrame(B.foeX)];
   if (f.type === 'c' && DEMON_BIG.length) return DEMON_BIG[blinkFrame(i)];
+  if (f.type === 'h' && GHOST_BIG.length) return GHOST_BIG[ghostFrame(i)];
+  if (f.type === 'p' && PRIEST_BIG.length) return PRIEST_BIG[(frame >> 4) % 2];
+  if (f.type === 'w' && WOLF_BIG.length) return WOLF_BIG[((frame + i * 29) >> 5) % 2];
+  if (f.type === 'k' && CENT_BIG.length) return CENT_BIG[centPhase(i) < 32 ? 0 : 1];
+  if (f.type === 'b' && BAPH_BIG.length){
+    if (B.walking) return BAPH_BIG[2 + ((frame >> 3) % 2)];
+    return BAPH_BIG[(frame + i * 61) % 170 < 8 ? 1 : 0];
+  }
   return FOE_BIG[f.type];
 }
 const CHEST_ROWS = ["................","................","...kkkkkkkkkk...","..kOOOOOOOOOOk..","..kOoooooooooOk.","..kOYooooooYOk..","..kkkkkkkkkkkk..","..kOYOOkkOOYOk..","..kOYOOYYOOYOk..","..kOYOOkkOOYOk..","..kOYOOOOOOYOk..","..kOYOOOOOOYOk..","..kkkkkkkkkkkk..","................","................","................"];
@@ -255,7 +331,7 @@ const SFX = {
   move:() => beep(990,.03,'square',.03), ok:() => beep(1320,.06), no:() => beep(180,.1,'square',.05),
   text:() => beep(1700,.012,'square',.015), bump:() => beep(90,.06,'triangle',.08), dice:() => beep(300 + Math.random()*700,.025,'square',.03),
   hit:() => beep(220,.14,'sawtooth',.08,-160), heal:() => tune([660,880,1175],.07), miss:() => beep(500,.12,'triangle',.05,-300),
-  trap:() => beep(420,.25,'sawtooth',.08,-360), faint:() => beep(700,.45,'square',.05,-600), chest:() => tune([523,659,784,1047],.07),
+  trap:() => beep(420,.25,'sawtooth',.08,-360), fire:() => { beep(140,.4,'sawtooth',.07,520); beep(90,.45,'square',.04,260,.05); }, faint:() => beep(700,.45,'square',.05,-600), chest:() => tune([523,659,784,1047],.07),
   encounter:() => tune([880,0,880,0,1175,1047,988,932],.06,'square',.05), win:() => tune([523,523,523,659,0,587,659,784],.1),
   stairs:() => tune([784,659,523,392],.09,'triangle',.08), lose:() => tune([392,370,349,330,0,262],.18,'triangle',.08), step:() => {}
 };
@@ -400,9 +476,9 @@ function genFloor(n){
     put(others.length ? others[Math.floor(others.length / 2)] : start, 'fountain');
     if (Math.random() < .65) put(pickOne(others.length ? others : rooms), 'npc');
     // hidden traps on open floor, away from the start room
-    const traps = new Set(), floorTiles = [];
+    const traps = new Set(), trapKind = new Map(), floorTiles = [];
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (map[y][x] && !used.has(key(x, y)) && !(x >= start.x && x < start.x + start.w && y >= start.y && y < start.y + start.h)) floorTiles.push([x, y]);
-    for (let i = 0; i < 3 + n && floorTiles.length; i++){ const [x, y] = floorTiles.splice(Math.floor(Math.random() * floorTiles.length), 1)[0]; traps.add(key(x, y)); }
+    for (let i = 0; i < 3 + n && floorTiles.length; i++){ const [x, y] = floorTiles.splice(Math.floor(Math.random() * floorTiles.length), 1)[0]; traps.add(key(x, y)); trapKind.set(key(x, y), rnd(2) === 1 ? 'spikes' : 'fire'); }
     // every walkable tile must stay reachable once the solid things are placed
     const solid = new Set([...feats.values()].map(f => key(f.x, f.y)));
     const reach = bfs(map, MW, MH, start.cx, start.cy, solid);
@@ -410,7 +486,7 @@ function genFloor(n){
     if (Object.keys(reach).length !== walk) continue;
     const torches = new Set();
     for (let y = 0; y < MH - 1; y++) for (let x = 0; x < MW; x++) if (!map[y][x] && map[y + 1][x] && (x * 7 + y * 13) % 9 === 0) torches.add(key(x, y));
-    return {map, MW, MH, rooms, start, feats, traps, revealed:new Set(), stairs, torches, final};
+    return {map, MW, MH, rooms, start, feats, traps, trapKind, revealed:new Set(), stairs, torches, final};
   }
   throw new Error('dungeon generation failed');
 }
@@ -500,17 +576,18 @@ async function stranger(f){
   await relicPrayer('YOU PRAY TOGETHER...');
 }
 async function trapEvent(k){
-  F.revealed.add(k); SFX.trap(); FX.flash = 6;
+  const fire = F.trapKind && F.trapKind.get(k) === 'fire';
+  F.revealed.add(k); (fire ? SFX.fire : SFX.trap)(); FX.flash = 6;
   // The trap's score stays under the table (d4+8 shallow, d8+8 deep); each hero rolls a visible d20 + DEX to beat it.
   const dc = rnd(isDeep() ? 8 : 4) + 8;
-  await say(`CLICK! SPIKES BURST FROM THE FLOOR! BEAT ${dc} TO DODGE.`);
+  await say(fire ? `WHOOSH! FLAMES ROAR UP FROM THE FLOOR! BEAT ${dc} TO DODGE.` : `CLICK! SPIKES BURST FROM THE FLOOR! BEAT ${dc} TO DODGE.`);
   for (const h of liveHeroes()){
     show(`${h.name}: D20${sgn(h.dex)}\nBEAT ${dc}! PRESS A`);
     const [v] = await rollDice([20], {labels:['DEX']});
     const tot = v + h.dex;
     if (tot > dc){ SFX.ok(); await say(`${tot}! ${h.name} LEAPS CLEAR!`); }
     else { const d = rnd(4); h.hp = Math.max(0, h.hp - d); h.dhp = h.hp; SFX.hit(); FX.flash = 4;
-      await say(`${tot}... ${h.name} IS CAUGHT AND TAKES ${d}!` + (h.hp <= 0 ? ` ${h.name} FALLS!` : '')); }
+      await say(`${tot}... ${h.name} IS ${fire ? 'SCORCHED' : 'CAUGHT'} AND TAKES ${d}!` + (h.hp <= 0 ? ` ${h.name} FALLS!` : '')); }
     DICE = null;
   }
   if (partyDown()) return gameOver();
@@ -549,14 +626,19 @@ async function pauseMenu(){
 function toggleSound(){ soundOn = !soundOn; try { localStorage.setItem('dt8-sound', soundOn ? '1' : '0'); } catch(e){} FX.toast = soundOn ? 'SOUND ON' : 'SOUND OFF'; FX.toastT = 70; if (soundOn) SFX.ok(); }
 
 /* ================= encounters ================= */
+const skullKind = () => rnd(2) === 1 ? 'g' : 'h';
+const demonKind = () => rnd(2) === 1 ? 'c' : 'b';
 function rollGroups(){
   // Who stirs in the dark — all rolled under the table, before the battle starts.
-  const deep = isDeep(), v = rnd(12), g = [];
-  if (v <= (deep ? 5 : 7)) g.push(['g', deep ? rnd(4) : half(rnd(6))]);
-  else { g.push(['c', deep ? half(rnd(4)) : 1]); if (deep && rnd(6) >= 4) g.push(['g', half(rnd(4))]); }
+  // Skully, Ghost, Demon, Baphomet and Direwolf are equally likely (a d5).
+  const deep = isDeep(), kind = ['g', 'h', 'c', 'b', 'w'][rnd(5) - 1], g = [];
+  if (kind === 'g' || kind === 'h') g.push([kind, deep ? rnd(4) : half(rnd(6))]);
+  else if (kind === 'w') g.push([kind, deep ? half(rnd(6)) : half(rnd(4))]);
+  else { g.push([kind, deep ? half(rnd(4)) : 1]); if (deep && rnd(6) >= 4) g.push([skullKind(), half(rnd(4))]); }
   return g;
 }
-function bossGroups(){ const g = [['p', 1]]; if (rnd(6) >= 4) g.push(['c', 1]); if (rnd(6) >= 4) g.push(['g', rnd(3)]); return g; }
+// The final fight: the Priest, his two Centaur bodyguards and a pair of Demons (or Baphomets, coin flip).
+function bossGroups(){ return [['p', 1], ['k', 2], [demonKind(), 2]]; }
 async function randomBattle(){
   S.since = 0; SFX.encounter();
   const res = await battle(rollGroups(), false);
@@ -566,15 +648,19 @@ async function randomBattle(){
 /* ================= battle (Game Boy style) ================= */
 const FOES = {
   g:{name:'SKULLY', ac:11, hpN:1, hpS:4, atk:1, dmg:6},
+  h:{name:'GHOST', ac:11, hpN:1, hpS:4, atk:1, dmg:6},
   c:{name:'DEMON', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
-  p:{name:'PRIEST', ac:15, hpN:1, hpS:8, hpMod:6, atk:3, dmg:8, boss:true}
+  b:{name:'BAPHOMET', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
+  w:{name:'DIREWOLF', ac:12, hpN:2, hpS:4, atk:2, dmg:6},
+  k:{name:'CENTAUR', ac:14, hpN:1, hpS:6, hpMod:6, atk:2, dmg:10, frayproof:true},
+  p:{name:'PRIEST', ac:15, hpN:1, hpS:8, hpMod:6, atk:3, dmg:8, boss:true, frayproof:true}
 };
 let B = null;
 const liveFoes = () => B.foes.filter(f => f.hp > 0);
 const frayDmg = v => v === 1 ? 0 : v <= 5 ? 1 : 2;
 const smokePen = who => (S.smoke > 0 && who !== 'fighter') ? 2 : 0;
 const heroAtk = h => h.atk + (h.raged > 0 ? 2 : 0) - smokePen(h.id);
-const plural = n => n === 'SKULLY' ? 'SKULLIES' : n + 'S';
+const plural = n => n === 'SKULLY' ? 'SKULLIES' : n === 'DIREWOLF' ? 'DIREWOLVES' : n + 'S';
 const sgn = n => n >= 0 ? '+' + n : String(n);
 
 async function battle(groups, boss){
@@ -586,13 +672,16 @@ async function battle(groups, boss){
   // Pokemon-style flash, then a wipe to black.
   for (let i = 0; i < 3; i++){ FX.flash = 4; await wait(8); }
   await anim(22, t => { FX.wipe = t; });
-  B = {foes, show:0, hero:leader(), foeX:-110, heroX:110, foeY:0, blinkF:0, blinkH:0, shake:0, round:0, fled:false, boss, faint:0};
+  B = {foes, show:0, hero:leader(), foeX:-110, heroX:110, foeY:0, walking:true, blinkF:0, blinkH:0, shake:0, round:0, fled:false, boss, faint:0};
   mode = 'battle'; FX.wipe = 0;
   await anim(40, t => { B.foeX = -110 * (1 - t); B.heroX = 110 * (1 - t); });
+  B.walking = false;
   const names = [...new Set(foes.map(f => f.name))];
-  await say(boss ? 'THE SATANIC PRIEST' + (foes.length > 1 ? ' AND HIS SERVANTS' : '') + ' ATTACK!'
-    : foes.length === 1 ? (foes[0].type === 'g' ? 'A SKULLY ROLLS IN!' : `A ${foes[0].name} BLOCKS THE WAY!`)
-    : foes.every(f => f.type === 'g') ? `${foes.length} SKULLIES COME ROLLING IN!` : `${foes.length} FOES: ${names.length === 1 ? plural(names[0]) : names.join(' & ')}!`);
+  await say(boss ? `THE SATANIC PRIEST, HIS CENTAUR GUARDS AND TWO ${plural(foes[foes.length - 1].name)} ATTACK!`
+    : foes.length === 1 ? (foes[0].type === 'g' ? 'A SKULLY ROLLS IN!' : foes[0].type === 'h' ? 'A GHOST DRIFTS IN!' : foes[0].type === 'w' ? 'A DIREWOLF STALKS IN!' : `A ${foes[0].name} BLOCKS THE WAY!`)
+    : foes.every(f => f.type === 'g') ? `${foes.length} SKULLIES COME ROLLING IN!`
+    : foes.every(f => f.type === 'h') ? `${foes.length} GHOSTS DRIFT IN!`
+    : foes.every(f => f.type === 'w') ? `${foes.length} DIREWOLVES STALK IN!` : `${foes.length} FOES: ${names.length === 1 ? plural(names[0]) : names.join(' & ')}!`);
 
   while (liveFoes().length && !partyDown() && !B.fled){
     B.round++;
@@ -617,7 +706,7 @@ async function battle(groups, boss){
 
 async function showFoe(f){
   const i = B.foes.indexOf(f); if (i === B.show) return;
-  await anim(8, t => { B.foeX = 70 * t; }); B.show = i; await anim(8, t => { B.foeX = 70 * (1 - t); });
+  B.walking = true; await anim(8, t => { B.foeX = 70 * t; }); B.show = i; await anim(8, t => { B.foeX = 70 * (1 - t); }); B.walking = false;
 }
 async function showHero(h){
   if (B.hero === h) return;
@@ -699,14 +788,16 @@ async function pickHero(list){
 }
 
 async function attack(h, t){
-  const atk = heroAtk(h), others = liveFoes().filter(f => f !== t);
-  const ft = others.length ? others.sort((a, b) => a.hp - b.hp)[0] : t;
+  // Fray never lands on the Priest or his Centaurs: it goes to another foe, or to nobody.
+  const atk = heroAtk(h), others = liveFoes().filter(f => f !== t && !f.frayproof);
+  const ft = others.length ? others.sort((a, b) => a.hp - b.hp)[0] : (t.frayproof ? null : t);
   show(`D20${sgn(atk)} VS AC${t.ac}\nPRESS A TO ROLL!`);
   const [d, dm, fr] = await rollDice([20, h.wpn, h.fray], {labels:['HIT','DMG','FRY']});
   const hit = d + atk >= t.ac, fd = frayDmg(fr);
   if (hit){ await bsay(`${d + atk}! ${h.name} HITS ${t.label} FOR ${dm}!`); await hitFoe(t, dm); }
   else { SFX.miss(); await bsay(`${d + atk}... ${h.name} MISSES!`); }
-  if (fd && ft.hp > 0){ await bsay(`FRAY ${fr}: ${fd} DAMAGE TO ${ft.label}.`); await hitFoe(ft, fd); }
+  if (fd && ft && ft.hp > 0){ await bsay(`FRAY ${fr}: ${fd} DAMAGE TO ${ft.label}.`); await hitFoe(ft, fd); }
+  else if (fd && !ft) await bsay(`FRAY ${fr}: ${t.label} IS UNTOUCHED.`);
   else if (!fd) await bsay(`FRAY ${fr}: NOTHING.`);
   DICE = null;
   await checkFaints();
@@ -721,6 +812,7 @@ async function skill(h, s){
     await bsay(`${t.name} ${was <= 0 ? 'RISES AGAIN' : 'RECOVERS'} +${t.hp - was} HP!`); DICE = null; await hpSettled();
   } else if (s === 'daze'){
     const t = await pickFoe(); if (!t) return;
+    if (t.boss && await priestWard(h, 'myst')) return;
     show(`DAZE: D4 TURNS\nPRESS A TO ROLL!`);
     const [v] = await rollDice([4], {labels:['DZE']});
     t.daze = v; h.myst--; SFX.ok(); await bsay(`${t.label} IS DAZED FOR ${v} TURN${v > 1 ? 'S' : ''}!`); DICE = null;
@@ -738,6 +830,13 @@ async function skill(h, s){
     h.stars--; await bsay(`THROWING STAR! 3 DAMAGE TO ${t.label}!`); await hitFoe(t, 3); await checkFaints();
     if (liveFoes().length) return 'again';
   }
+}
+// The Priest's dark ward: a d4 rolled in the open; on a 1 the Cleric's spell is turned aside (and spent).
+async function priestWard(h, charge){
+  show(`THE PRIEST'S WARD\n1 ON D4 = DODGED`);
+  const [w] = await rollDice([4], {auto:true, labels:['WRD']});
+  if (w === 1){ h[charge]--; SFX.miss(); await bsay('1! THE PRIEST TURNS THE SPELL ASIDE!'); DICE = null; return true; }
+  await bsay(`${w}. THE WARD FAILS!`); DICE = null; return false;
 }
 async function possessedTurn(h){
   const ally = S.heroes.find(x => x !== h);
@@ -758,6 +857,8 @@ async function foePhase(){
     // The foe's choice of target is a hidden d6: odd Cleric, even Fighter.
     let target = S.heroes[rnd(6) % 2 ? 0 : 1]; if (!valid.includes(target)) target = valid[0];
     await showFoe(f); await showHero(target);
+    const stalks = f.type === 'b';
+    if (stalks){ B.walking = true; await anim(24, t => { B.foeX = -24 * t; B.foeY = 18 * t; }); B.walking = false; }
     const fatk = f.atk - smokePen('foe'), ac = target.ac + (target.guard ? 4 : 0);
     show(`${f.label}\nATTACKS ${target.name}!`);
     const [a, dm] = await rollDice([20, f.dmg], {auto:true, labels:['HIT','DMG']});
@@ -770,6 +871,7 @@ async function foePhase(){
         target.poss = p; await bsay(`POSSESSED FOR ${p} TURN${p > 1 ? 'S' : ''}! THEY WILL STRIKE THEIR ALLY.`); DICE = null;
       }
     } else { SFX.miss(); await bsay(`${a + fatk}... MISSED!`); DICE = null; }
+    if (stalks && B){ B.walking = true; await anim(18, t => { B.foeX = -24 * (1 - t); B.foeY = 18 * (1 - t); }); B.walking = false; B.foeX = 0; B.foeY = 0; }
   }
 }
 
@@ -858,8 +960,10 @@ function drawWorld(){
     if (t){
       let img = T.floor[(tx * 3 + ty * 5) % 7 === 0 ? 1 : (tx + ty * 3) % 11 === 0 ? 2 : 0];
       if (F.stairs && F.stairs.x === tx && F.stairs.y === ty) img = T.stairs;
-      else if (F.revealed.has(k)) img = T.spikes;
+      const burning = F.revealed.has(k) && F.trapKind && F.trapKind.get(k) === 'fire';
+      if (F.revealed.has(k) && !burning) img = T.spikes;
       ctx.drawImage(img, sx, sy);
+      if (burning && FIRE.length) ctx.drawImage(FIRE[((frame >> 3) + tx + ty) % 4], sx, sy);
     } else if (tileAt(tx, ty + 1)) ctx.drawImage(F.torches.has(k) ? TORCH[(frame >> 3) % 2] : T.wall, sx, sy);
     else { let near = false; for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) if (tileAt(tx + dx, ty + dy)){ near = true; break; } if (near) ctx.drawImage(T.top, sx, sy); }
   }
@@ -901,9 +1005,9 @@ function drawBattle(){
   ellipse(40, 92, 38, 6, '#000'); ellipse(40, 91, 37, 5, '#4c3e6e'); ellipse(40, 90, 34, 3, '#6c5c96');
   // foe
   const f = B.foes[B.show];
-  if (f && !f.gone && !(B.blinkF > 0 && (B.blinkF >> 2) % 2)){
+  if (f && !f.gone && !(B.blinkF > 0 && (B.blinkF >> 2) % 2) && B.foeY <= 0){
     const fx = 100 + Math.round(B.foeX);
-    const img = foeImg(f, B.show), bob = f.type === 'g' || f.daze > 0 ? 0 : (frame >> 5) % 2;
+    const img = foeImg(f, B.show), bob = (f.type === 'h' ? Math.round(Math.sin(frame / 12) * 2) - 2 : f.type === 'k' || f.type === 'p' ? 0 : f.type === 'g' || f.type === 'b' || f.daze > 0 ? 0 : (frame >> 5) % 2) + Math.round(B.foeY);
     if (B.faint > 0){ ctx.save(); ctx.beginPath(); ctx.rect(fx, 0, 48, 52); ctx.clip(); ctx.drawImage(img, fx, 2 + Math.round(B.faint * 50)); ctx.restore(); }
     else ctx.drawImage(img, fx, 2 + bob);
   }
@@ -931,6 +1035,11 @@ function drawBattle(){
     const hs = `${Math.max(0, Math.round(h.dhp))}/${h.max}`; txt(hs, 154 - hs.length * 8, 74, '#fcfcfc');
     const o = S.heroes.find(x => x !== h);
     if (o){ const os = `${o.id === 'cleric' ? 'CLR' : 'FTR'} ${Math.max(0, Math.round(o.dhp))}`; txt(os, 154 - os.length * 8, 83, o.hp > 0 ? '#bcbcbc' : '#7c7c7c'); }
+  }
+  // a stalking foe steps out in front of the status boxes, growing as it nears the hero
+  if (f && !f.gone && B.foeY > 0 && !(B.blinkF > 0 && (B.blinkF >> 2) % 2)){
+    const k = B.foeY / 18, sz = 48 + Math.round(k * 12);
+    ctx.drawImage(foeImg(f, B.show), 100 + Math.round(B.foeX) - (sz - 48), 2 + Math.round(B.foeY), sz, sz);
   }
   drawDice();
   box(0, 96, 160, 48, false);
@@ -1031,8 +1140,8 @@ function loop(now){
   while (acc >= 1000 / 60){ update(); acc -= 1000 / 60; }
   draw(); requestAnimationFrame(loop);
 }
-const startUp = () => { glyphs = {}; measureFont(); cutSheet(); mode = 'title'; fit(); };
-Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
+const startUp = () => { glyphs = {}; measureFont(); cutSheet(); cutBaph(); cutGhost(); cutHeroes(); cutFire(); cutCentaur(); cutWolf(); cutPriest(); mode = 'title'; fit(); };
+Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady, bsheetReady, gsheetReady, hsheetReady, fsheetReady, csheetReady, wsheetReady, psheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
 fit(); requestAnimationFrame(loop);
 }
 </script>
