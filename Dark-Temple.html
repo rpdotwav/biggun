@@ -106,7 +106,7 @@ const rnd = n => 1 + Math.floor(Math.random() * n);
 const half = n => Math.max(1, Math.ceil(n / 2));
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 const GB = ['#e0f8d0', '#88c070', '#346856', '#081820'];
-const LAST_FLOOR = 5, DEEP_FROM = 3;
+const LAST_FLOOR = 2, DEEP_FROM = 2;   // two floors for now: B1F, then the deep altar floor B2F
 
 /* ================= canvas + sprite helpers ================= */
 function mkc(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -437,7 +437,7 @@ function say(text, opt = {}){ return new Promise(res => { const lines = wrapText
   for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2));
   DLG = {pages, p:0, n:0, t:0, res, auto:opt.auto || 0, hold:!!opt.hold}; }); }
 const show = text => { say(text, {hold:true}); };
-const bsay = text => say(text, {auto:70});      // battle lines advance on their own; A skips
+const bsay = text => say(text, {auto:150});     // battle lines advance on their own after 2.5 s; A skips
 function dlgFull(){ const pg = DLG.pages[DLG.p]; return DLG.n >= pg.join('').length; }
 function dlgAdvance(){ if (!dlgFull()){ DLG.n = 999; return; }
   if (DLG.p < DLG.pages.length - 1){ DLG.p++; DLG.n = 0; DLG.t = 0; SFX.move(); return; }
@@ -627,7 +627,8 @@ async function interact(f){
       await say('ITS BELLS HAVEN\'T RUNG IN A HUNDRED YEARS. YET EVERY NIGHT I HEAR CHANTING... AND HOOFBEATS.');
       await say('MY SHEEP GO MISSING. SKULLS COME ROLLING OUT AT DAWN. THE VILLAGE WON\'T COME NEAR IT.');
       await say('THEY SAY A PRIEST STILL KEEPS THE ALTAR ON THE LOWEST FLOOR. BRING THE CHURCH ITS PROOF.');
-      await say('MIND THE FLOOR STONES. SOME OF THEM CLICK. AND DRINK FROM ANY HOLY FONT YOU FIND.');
+      await say('MIND THE FLOOR STONES. SOME OF THEM CLICK.');
+      await say('IN THE OLD DAYS THERE WERE HOLY FONTS DOWN THERE. PILGRIMS SAID THE WATER HEALED ANY WOUND... BUT THAT WAS LONG AGO.');
     } else await say('THE DOOR\'S RIGHT THERE. MAY YOUR GOD WALK WITH YOU.');
     f.dir = 'down';
   } else if (f.type === 'door'){
@@ -701,7 +702,7 @@ async function enterFloor(n){
   mode = 'world'; await fadeTo(0);
   FX.banner = `B${n}F`; FX.bannerT = 120;
   if (n === DEEP_FROM) await say('THE AIR GROWS COLD. FOES DOWN HERE TRAVEL IN COMPANY.');
-  if (n === LAST_FLOOR) await say('THE ALTAR LEVEL. SOMEWHERE AHEAD, THE PRIEST KEEPS HIS RITE.');
+  if (n === LAST_FLOOR) await say('SOMEWHERE AHEAD, THE PRIEST KEEPS HIS RITE AT THE ALTAR.');
 }
 async function pauseMenu(){
   const c = S.heroes[0];
