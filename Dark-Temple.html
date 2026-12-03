@@ -207,8 +207,8 @@ function cutCentaur(){
   for (let i = 0; i < 2; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(CSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); const f = flipH(c); CENT.push(f); CENT_BIG.push(big(f)); }
   FOE_SPR.k = CENT[0]; FOE_BIG.k = CENT_BIG[0];
 }
-/* Direwolf: the two supplied idle frames, which it shifts between as it stalks. */
-const WSHEET = new Image(); WSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAABN0lEQVR4XsVUMW7CQBBcIv5Bky4voHB4gZUyZQooqS0KUpnKb6BJmRLxguDCL6Cj4SVGc9Kc1sdx2bMUZZrz6m52Zte3J5KBj/e3Xh8P4zGY5pCeZ6XUVTkwIXIwp4Dhr+/DhATEPrDg1HZ9UcxlV+1l26ykbTt5LebmHHW1D8yLPFmENSAKcM3BonxxxgGsiLMNAJfrMUc3WYDZAP7Xz/Hski3XG7cytkBfWF3Ar5eQRFzAMdB8GEbbdQHJDoBM4TFtt/CjHYjNN42wCq7SiD/PEUvxQ9yNUNhyVk4DaKEXF/FjyBELz4cxoHMMDDDJZ7Oa4DsmHuLRO2Dl+1+gxSkSu3j65qOSFCx8ZwBtR7X6mSTYBeydyq5Hd7iHOOlAvRmP+G4KsBkTp1hszwIL3/wQ/RX+3cANP4e258QSQOwAAAAASUVORK5CYII=';
+/* Direwolf: the two supplied idle frames (recoloured brown to stand out from the purple floor). */
+const WSHEET = new Image(); WSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAABMElEQVR4XsVUsQ3CMBA0iAHoYQAKSkpKCkagiARlCgZhAIoUFCClYIQUlCkpKRgg9GwQdBaHPsZJ3pEQJ0XOy76/e/ttYwKwnAxLudyNu2AQQlrNxvgqJrL7U50ChrP7s0cC4k+gQZEn5Wgem1M0Nev0Zh55YsbzWJ3jGE0r5oG+RlgCogDHECzirTUOYEQcbAA4X4sQ3cYC1AZwXpdkb5MdDjs7MtZANqwsoNUAiPjQgF0g+b4CGg1I4S7bruF7DdC1rJg7wCowookAd30T38XXFeJZUZCVM4aoFOc15BVz17sxIHNUDDDJJr318O8Td1H3Dmj5n5dQilPE13iy83kEddDwrQFsO6qVzyTBXcBcEZsSu8M5xLXqb7TxbRMiuU+cYr45DTT81nfg1/i7gResN7gtA1CaOQAAAABJRU5ErkJggg==';
 const wsheetReady = new Promise(r => { if (WSHEET.complete) r(); else { WSHEET.onload = r; WSHEET.onerror = r; } });
 const WOLF = [], WOLF_BIG = [];
 function cutWolf(){
@@ -461,7 +461,8 @@ function newState(){
       {id:'cleric', name:'CLERIC', ac:16, dex:2, atk:1, hp:15, max:15, fray:6, wpn:8, wname:'SWORD', heal:2, myst:2, rage:2, poss:0, raged:0, guard:0, dhp:15},
       {id:'fighter', name:'FIGHTER', ac:17, dex:1, atk:2, hp:20, max:20, fray:8, wpn:10, wname:'MACE', smoke:4, stars:2, poss:0, raged:0, guard:0, dhp:20}
     ],
-    q:{relics:0, writings:0, pentacles:0, witnesses:0, athame:0, wand:0, priest:false}
+    q:{relics:0, writings:0, pentacles:0, witnesses:0, athame:0, wand:0, priest:false},
+    seen:{}     // foe kinds the party has already met in random fights
   };
 }
 const liveHeroes = () => S.heroes.filter(h => h.hp > 0);
@@ -726,8 +727,12 @@ const skullKind = () => rnd(2) === 1 ? 'g' : 'h';
 const demonKind = () => rnd(2) === 1 ? 'c' : 'b';
 function rollGroups(){
   // Who stirs in the dark — all rolled under the table, before the battle starts.
-  // Skully, Ghost, Demon, Baphomet and Direwolf are equally likely (a d5).
-  const deep = isDeep(), kind = ['g', 'h', 'c', 'b', 'w'][rnd(5) - 1], g = [];
+  // Skully, Ghost, Demon, Baphomet and Direwolf. A kind the party hasn't met yet is 30 times
+  // as likely as one it has, so every kind usually turns up before the Priest.
+  const kinds = ['g', 'h', 'c', 'b', 'w'], wt = kinds.map(k => S.seen[k] ? 1 : 30);
+  let r = Math.random() * wt.reduce((a, b) => a + b, 0), kind = kinds[0];
+  for (let i = 0; i < kinds.length; i++){ r -= wt[i]; if (r < 0){ kind = kinds[i]; break; } }
+  const deep = isDeep(), g = [];
   if (kind === 'g' || kind === 'h') g.push([kind, deep ? rnd(4) : half(rnd(6))]);
   else if (kind === 'w') g.push([kind, deep ? half(rnd(6)) : half(rnd(4))]);
   else { g.push([kind, deep ? half(rnd(4)) : 1]); if (deep && rnd(6) >= 4) g.push([skullKind(), half(rnd(4))]); }
@@ -765,6 +770,7 @@ async function battle(groups, boss){
     const d = FOES[t], hp = Array.from({length:d.hpN}, () => rnd(d.hpS)).reduce((a, b) => a + b, 0) + (d.hpMod || 0);
     foes.push({...d, type:t, label:n > 1 ? `${d.name} ${'ABCDE'[i]}` : d.name, hp, max:hp, dhp:hp, daze:0, gone:false});
   }
+  if (!boss) foes.forEach(f => { S.seen[f.type] = true; });
   // Pokemon-style flash, then a wipe to black.
   for (let i = 0; i < 3; i++){ FX.flash = 4; await wait(8); }
   await anim(22, t => { FX.wipe = t; });
