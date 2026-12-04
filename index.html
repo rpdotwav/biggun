@@ -148,6 +148,12 @@ const GAMES = [
     tagline:'An elf cleric, a hired sword, and an old temple on the edge of the moors.',
     players:'1 Player', genre:'Dice Dungeon Crawl',
     color:'#7a4a8a', accent:'#f0be6c', font:"'Cinzel Decorative'", icon:'🕯️', attract:'darkTemple'
+  },
+  {
+    id:'ruwyn', title:'Ruwyn', file:'Ruwyn.html',
+    tagline:'An 8-bit wanderer, a town called Emberholt, and six stones with six guardians.',
+    players:'1 Player', genre:'8-Bit Dice RPG',
+    color:'#c8401a', accent:'#f8b030', font:"'Press Start 2P'", icon:'💎', attract:'ruwyn'
   }
 ];
 
@@ -262,6 +268,47 @@ const ATTRACT = {
       ctx.restore();
     }
     title(ctx, 'PROPAGANDICE', W/2, H*0.66, 40, "'Bebas Neue'", '#f2e8d5', '#c8102e', 5);
+  },
+
+  // Ruwyn: the game's own title screen, ash falling on a ruined skyline and six stones bobbing
+  ruwyn(ctx, t, W, H){
+    const px = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
+    const ground = Math.round(H * 0.7);
+    px(0, 0, W, H, '#140a0c');
+    for (let i = 0; i < 70; i++){
+      const x = (i * 37 + t * 9 * (1 + i % 3)) % W, y = (i * 53 + t * (12 + (i % 4) * 6)) % ground;
+      px(x, y, 2, 2, i % 5 ? '#5c4c4c' : '#bca0a0');
+    }
+    px(0, ground - 46, W, 46, '#2c1818');
+    const B = [[0.02,0.55,0.11],[0.14,0.62,0.07],[0.22,0.5,0.1],[0.33,0.64,0.06],[0.4,0.58,0.08],[0.56,0.46,0.07],[0.64,0.6,0.1],[0.75,0.54,0.08],[0.84,0.64,0.07],[0.9,0.52,0.1]];
+    B.forEach(([bx, by, bw], i) => {
+      const x = bx * W, y = by * H, w = bw * W;
+      px(x, y, w, ground - y, '#1c0c10');
+      for (let k = 0; k < 3; k++) if ((i + k) % 3) px(x + 4 + k * 8, y + 6 + k * 10, 4, 4, (t % 3 < 1.5 && k === 1) ? '#f8b800' : '#3c2020');
+    });
+    px(0, ground, W, H - ground, '#0c0608');
+    // the six stones: spirit, earth, air, other, muse, daemon
+    const ST = [['#fcfcfc','#a4e4fc','#9c9c9c'],['#00a800','#b8f818','#005800'],['#0078f8','#a4e4fc','#0000bc'],['#e45c10','#fca044','#a81000'],['#d82800','#f87858','#7c0800'],['#3c3c3c','#d800cc','#101010']];
+    const sp = W * 0.12, sx0 = W / 2 - sp * 2.5;
+    ST.forEach(([L, Hc, D], i) => {
+      const cx = Math.round(sx0 + i * sp), cy = Math.round(H * 0.5 + Math.sin(t * 2.4 + i) * 3), r = 9;
+      ctx.fillStyle = '#000'; ctx.beginPath(); ctx.moveTo(cx, cy - r - 2); ctx.lineTo(cx + r + 2, cy); ctx.lineTo(cx, cy + r + 2); ctx.lineTo(cx - r - 2, cy); ctx.fill();
+      ctx.fillStyle = L; ctx.beginPath(); ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); ctx.fill();
+      ctx.fillStyle = D; ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx + r, cy); ctx.fill();
+      px(cx - 4, cy - 4, 3, 3, Hc);
+    });
+    // the wanderer walks along the ground
+    const P = 3, wx = ((t * 22) % (W + 40)) - 20, wy = ground + 4, step = Math.floor(t * 6) % 2;
+    px(wx + P, wy, P * 4, P * 2, '#7c4400');                 // hair
+    px(wx + P, wy + P * 2, P * 4, P * 2, '#fcbcb0');         // face
+    px(wx + P * 3, wy + P * 2, P, P, '#000');                // eye
+    px(wx, wy + P * 4, P * 6, P * 3, '#008888');             // coat
+    px(wx, wy + P * 5, P * 6, P, '#a81000');                 // scarf
+    px(wx + P, wy + P * 7, P, P * 2 - step * P, '#503000'); px(wx + P * 4, wy + P * 7, P, P + step * P, '#503000');
+    ctx.font = "26px 'Press Start 2P', monospace"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#7c0800'; ctx.fillText('RUWYN', W / 2 + 3, H * 0.18 + 3);
+    ctx.fillStyle = '#f83800'; ctx.fillText('RUWYN', W / 2, H * 0.18);
+    ctx.font = "8px 'Press Start 2P', monospace"; ctx.fillStyle = '#f8d878'; ctx.fillText('THE SIX STONES', W / 2, H * 0.3);
   },
 
   darkTemple(ctx, t, W, H){
