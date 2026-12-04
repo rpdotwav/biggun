@@ -396,10 +396,7 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 #record-reset-btn.confirm{ border-color:#ff6b5a; color:#ff6b5a; }
 
 #arcade-return .ar-label{text-transform:uppercase;}
-/* BIGGUN Arcade return button: a rivet in the crown, beside RESET */
-#arcade-return{text-decoration:none; font-family:'Black Ops One',sans-serif; font-size:0.36rem; letter-spacing:0;
-  background:radial-gradient(circle at 35% 30%, #ffc0c8, #d0142f 48%, #6b1310); color:#fff6e0; text-shadow:0 1px 0 rgba(0,0,0,0.5);}
-#arcade-return.armed{background:radial-gradient(circle at 35% 30%, #fff1b8, #f83800 50%, #7a2000); box-shadow:0 2px 0 #0b0704, 0 0 12px rgba(248,56,0,0.85), inset 0 1px 0 rgba(255,255,255,0.5);}
+
 
 /* ---------- Taller machine: bigger crown buttons and a bigger scoreboard ---------- */
 :root{ --cell: min(calc((100vw - 124px) / 5), 74px, calc((100dvh - 500px) / 3)); }
@@ -409,7 +406,6 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 .rivet-btn svg{ width:18px; height:18px; }
 .rivet-q{ font-size:1.15rem; }
 .rivet-btn.reset{ font-size:0.5rem; }
-#arcade-return{ font-size:0.44rem; }
 #marquee-title{ margin-top:10px; padding:0 84px; white-space:nowrap; }
 #marquee-sub{ padding:0 84px; white-space:nowrap; }
 #scoreboard{ gap:7px; margin-bottom:10px; }
@@ -424,6 +420,22 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 .score-mid{ gap:3px; padding:6px 7px; }
 .turn-counter, .roll-counter{ font-size:clamp(0.98rem, 4.5vw, 1.15rem); }
 .score-vs{ font-size:0.52rem; }
+
+/* BIGGUN Arcade return button: a round red button outside the machine, bottom left */
+#arcade-return{
+  position:fixed; z-index:20; left:calc(14px + env(safe-area-inset-left)); bottom:calc(14px + env(safe-area-inset-bottom));
+  height:34px; padding:0 16px; border-radius:999px; display:flex; align-items:center; justify-content:center; text-decoration:none;
+  font-family:'Black Ops One',sans-serif; font-size:0.62rem; letter-spacing:0.08em; color:#fff6e0; text-shadow:0 1px 0 rgba(0,0,0,0.55);
+  background:linear-gradient(180deg, #ff8a98, #d0142f 45%, #8a1018); border:3px solid #5a4420;
+  box-shadow:0 4px 0 #3d0a10, 0 7px 12px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.45);
+  -webkit-tap-highlight-color:transparent; transition:transform 80ms;
+}
+#arcade-return:active{ transform:translateY(3px); box-shadow:0 1px 0 #3d0a10, 0 3px 6px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.45); }
+#arcade-return.armed{ background:linear-gradient(180deg, #fff1b8, #f83800 50%, #9a2a00); color:#241705; text-shadow:none;
+  box-shadow:0 4px 0 #5a1a00, 0 0 16px rgba(248,56,0,0.85), inset 0 2px 0 rgba(255,255,255,0.5); }
+/* keep a strip clear at the bottom so the button never sits on the machine */
+#stage{ padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+@media (min-width:700px){ #stage{ padding-bottom:calc(0.35rem + env(safe-area-inset-bottom)); } }
 </style>
 </head>
 <body>
@@ -472,7 +484,6 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
           <button id="howto-btn-ingame" class="rivet-btn" aria-label="How to Play"><span class="rivet-q">?</span></button>
         </div>
         <div class="crown-btns right">
-          <a id="arcade-return" class="rivet-btn" data-game="propagandice" href="index.html" aria-label="Back to the arcade"><span class="ar-label">ARCADE</span></a>
           <button id="reset-btn" class="rivet-btn reset" aria-label="Reset game">RESET</button>
         </div>
         <div id="marquee-title">PropaganDICE</div>
@@ -556,6 +567,9 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
   </div>
 </div>
 
+
+<!-- BIGGUN Arcade return button: outside the machine, bottom left -->
+<a id="arcade-return" data-game="propagandice" href="index.html" aria-label="Back to the arcade"><span class="ar-label">ARCADE</span></a>
 
 <div id="flash-overlay"></div>
 
