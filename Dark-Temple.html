@@ -263,6 +263,15 @@ const FT = {
 let FT_DOOR = null;
 const doorTile = () => FT_DOOR || (FT_DOOR = tile(g => { g.drawImage(T.wall,0,0); rect(g,3,4,10,12,'#000'); rect(g,4,2,8,2,'#000'); rect(g,4,5,8,11,'#7c4400'); rect(g,5,3,6,2,'#7c4400');
     rect(g,7,3,2,13,'#503000'); [7,11].forEach(y => rect(g,4,y,8,1,'#503000')); rect(g,5,9,1,1,'#f8b800'); rect(g,10,9,1,1,'#f8b800'); }));
+/* Bats: a swarm of three, from the two supplied 16x16 frames (wings up, wings down). */
+const VSHEET = new Image(); VSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAA1ElEQVR4XtWUQQrDMAwEldJDn9RjntKn9Sk59km9pUh4jSQsWYUE2gETSOTVysmG6A/YE4/ZsxLXUhVJo8XVftvc14vepYlHyKbnuvFFC+ztXhWpf99JltZjA14cGMdqU9Sc6/XqOjB7e5EsPZQYmEy4PLZVNmECpt3DawknBKq+6zEs0B2iERz7Ju68TXNlyu9HnxFyApUJIcJNsQzRhIOPV2M+7Ogdzjg8pocLZkT/gdNy70EMDZNUVJimAgwNMIXcR6S5r5xANRUpSSrK/EwqTuUD0jWEe292SR8AAAAASUVORK5CYII=';
+const vsheetReady = new Promise(r => { if (VSHEET.complete) r(); else { VSHEET.onload = r; VSHEET.onerror = r; } });
+const BATS_BIG = [];
+function cutBats(){
+  if (BATS_BIG.length || !VSHEET.naturalWidth) return;
+  for (let i = 0; i < 2; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(VSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); BATS_BIG.push(big(c)); if (!i) FOE_SPR.v = c; }
+  FOE_BIG.v = BATS_BIG[0];
+}
 /* Baphomet, a demon variant: frames 0 stand, 1 blink, 2-3 walk. */
 const BSHEET = new Image(); BSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABpElEQVR4Xu1VvU7DMBC+IAuhTh14kIw8AGMHBgaEeASmDqhDxw5Rh048AkIMGRg68gAd8yhMFUKRjM7Jtfb1nNgxQlTwSZbin8++++4nAP9wcapG2qdJ1x4hlf/TOLEfROMfZlPRia492/kUPiJVwFi+khRHJ3JYOJlQwTQ4OEP5JPKyWOnPeptJwZH2eABi+M4jFIHn2VZ09rYYATeMA50YyicBEDksnKsrmJv5slh5bRjCPxAA8XEBen3pujZ5AzjbyOc5rnLQdxN39WkN8Fr181MEHBJApwcQuPMIac0H7jxCWpOAGYZic+BaX/YhYvmSAN6/AEDnHiGVnxyAmAByAfTLGKB+BLi2ShC/cQ33ekRI5ffe7027PaICYPcAY3wIbt7NKd4/kvl4KdmAb5RN3zMBsNdbHLyfyAddzo166IgZdd0MmuMenRGEOkq+2AT/MnYZQNG3s6Ct/74ac7Lnt/N5Buzqqjzf54H9LdS+jaPjiyWg7qEZqh3tPBTfzM+wIeKdocCzhqMgMz5E2k+/IjvVKf1Dwc+n8smmUPAy9b7/Bc9BeTf2pAmRAAAAAElFTkSuQmCC';
 const bsheetReady = new Promise(r => { if (BSHEET.complete) r(); else { BSHEET.onload = r; BSHEET.onerror = r; } });
@@ -281,6 +290,7 @@ function foeImg(f, i){
   if (f.type === 'c' && DEMON_BIG.length) return DEMON_BIG[blinkFrame(i)];
   if (f.type === 'h' && GHOST_BIG.length) return GHOST_BIG[ghostFrame(i)];
   if (f.type === 'p' && PRIEST_BIG.length) return PRIEST_BIG[PRIEST_LOOP[(frame >> 3) % PRIEST_LOOP.length]];
+  if (f.type === 'v' && BATS_BIG.length) return BATS_BIG[((frame + i * 5) >> 3) % 2];
   if (f.type === 'w' && WOLF_BIG.length) return WOLF_BIG[((frame + i * 29) >> 5) % 2];
   if (f.type === 'k' && CENT_BIG.length) return CENT_BIG[centPhase(i) < 32 ? 0 : 1];
   if (f.type === 'b' && BAPH_BIG.length){
@@ -730,14 +740,15 @@ const skullKind = () => rnd(2) === 1 ? 'g' : 'h';
 const demonKind = () => rnd(2) === 1 ? 'c' : 'b';
 function rollGroups(){
   // Who stirs in the dark — all rolled under the table, before the battle starts.
-  // Skully, Ghost, Demon, Baphomet and Direwolf. A kind the party hasn't met yet is 30 times
+  // Skully, Ghost, Demon, Baphomet, Direwolf and Bats. A kind the party hasn't met yet is 30 times
   // as likely as one it has, so every kind usually turns up before the Priest.
-  const kinds = ['g', 'h', 'c', 'b', 'w'], wt = kinds.map(k => S.seen[k] ? 1 : 30);
+  const kinds = ['g', 'h', 'c', 'b', 'w', 'v'], wt = kinds.map(k => S.seen[k] ? 1 : 30);
   let r = Math.random() * wt.reduce((a, b) => a + b, 0), kind = kinds[0];
   for (let i = 0; i < kinds.length; i++){ r -= wt[i]; if (r < 0){ kind = kinds[i]; break; } }
   const deep = isDeep(), g = [];
   if (kind === 'g' || kind === 'h') g.push([kind, deep ? rnd(4) : half(rnd(6))]);
   else if (kind === 'w') g.push([kind, deep ? half(rnd(6)) : half(rnd(4))]);
+  else if (kind === 'v') g.push([kind, deep ? half(rnd(4)) : 1]);
   else { g.push([kind, deep ? half(rnd(4)) : 1]); if (deep && rnd(6) >= 4) g.push([skullKind(), half(rnd(4))]); }
   return g;
 }
@@ -755,6 +766,7 @@ const FOES = {
   h:{name:'GHOST', ac:11, hpN:1, hpS:4, atk:1, dmg:6},
   c:{name:'DEMON', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
   b:{name:'BAPHOMET', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
+  v:{name:'BATS', ac:10, hpN:1, hpS:4, atk:1, dmg:4},
   w:{name:'DIREWOLF', ac:12, hpN:2, hpS:4, atk:2, dmg:6},
   k:{name:'CENTAUR', ac:14, hpN:1, hpS:6, hpMod:6, atk:2, dmg:10, frayproof:true},
   p:{name:'PRIEST', ac:15, hpN:1, hpS:8, hpMod:6, atk:3, dmg:8, boss:true, frayproof:true}
@@ -764,7 +776,7 @@ const liveFoes = () => B.foes.filter(f => f.hp > 0);
 const frayDmg = v => v === 1 ? 0 : v <= 5 ? 1 : 2;
 const smokePen = who => (S.smoke > 0 && who !== 'fighter') ? 2 : 0;
 const heroAtk = h => h.atk + (h.raged > 0 ? 2 : 0) - smokePen(h.id);
-const plural = n => n === 'SKULLY' ? 'SKULLIES' : n === 'DIREWOLF' ? 'DIREWOLVES' : n + 'S';
+const plural = n => n === 'SKULLY' ? 'SKULLIES' : n === 'DIREWOLF' ? 'DIREWOLVES' : n === 'BATS' ? 'SWARMS OF BATS' : n + 'S';
 const sgn = n => n >= 0 ? '+' + n : String(n);
 
 async function battle(groups, boss){
@@ -783,10 +795,11 @@ async function battle(groups, boss){
   B.walking = false;
   const names = [...new Set(foes.map(f => f.name))];
   await say(boss ? `THE SATANIC PRIEST, HIS CENTAUR GUARDS AND TWO ${plural(foes[foes.length - 1].name)} ATTACK!`
-    : foes.length === 1 ? (foes[0].type === 'g' ? 'A SKULLY ROLLS IN!' : foes[0].type === 'h' ? 'A GHOST DRIFTS IN!' : foes[0].type === 'w' ? 'A DIREWOLF STALKS IN!' : `A ${foes[0].name} BLOCKS THE WAY!`)
+    : foes.length === 1 ? (foes[0].type === 'g' ? 'A SKULLY ROLLS IN!' : foes[0].type === 'h' ? 'A GHOST DRIFTS IN!' : foes[0].type === 'w' ? 'A DIREWOLF STALKS IN!' : foes[0].type === 'v' ? 'A SWARM OF BATS FLAPS IN!' : `A ${foes[0].name} BLOCKS THE WAY!`)
     : foes.every(f => f.type === 'g') ? `${foes.length} SKULLIES COME ROLLING IN!`
     : foes.every(f => f.type === 'h') ? `${foes.length} GHOSTS DRIFT IN!`
-    : foes.every(f => f.type === 'w') ? `${foes.length} DIREWOLVES STALK IN!` : `${foes.length} FOES: ${names.length === 1 ? plural(names[0]) : names.join(' & ')}!`);
+    : foes.every(f => f.type === 'w') ? `${foes.length} DIREWOLVES STALK IN!`
+    : foes.every(f => f.type === 'v') ? `${foes.length} SWARMS OF BATS FLAP IN!` : `${foes.length} FOES: ${names.length === 1 ? plural(names[0]) : names.join(' & ')}!`);
 
   while (liveFoes().length && !partyDown() && !B.fled){
     B.round++;
@@ -1125,7 +1138,7 @@ function drawBattle(){
   const f = B.foes[B.show];
   if (f && !f.gone && !(B.blinkF > 0 && (B.blinkF >> 2) % 2) && B.foeY <= 0){
     const fx = 100 + Math.round(B.foeX);
-    const img = foeImg(f, B.show), bob = (f.type === 'h' ? Math.round(Math.sin(frame / 12) * 2) - 2 : f.type === 'k' || f.type === 'p' ? 0 : f.type === 'g' || f.type === 'b' || f.daze > 0 ? 0 : (frame >> 5) % 2) + Math.round(B.foeY);
+    const img = foeImg(f, B.show), bob = (f.type === 'h' ? Math.round(Math.sin(frame / 12) * 2) - 2 : f.type === 'v' ? Math.round(Math.sin(frame / 7) * 3) - 4 : f.type === 'k' || f.type === 'p' ? 0 : f.type === 'g' || f.type === 'b' || f.daze > 0 ? 0 : (frame >> 5) % 2) + Math.round(B.foeY);
     if (B.faint > 0){ ctx.save(); ctx.beginPath(); ctx.rect(fx, 0, 48, 52); ctx.clip(); ctx.drawImage(img, fx, 2 + Math.round(B.faint * 50)); ctx.restore(); }
     else ctx.drawImage(img, fx, 2 + bob);
   }
@@ -1258,8 +1271,8 @@ function loop(now){
   while (acc >= 1000 / 60){ update(); acc -= 1000 / 60; }
   draw(); requestAnimationFrame(loop);
 }
-const startUp = () => { glyphs = {}; measureFont(); cutSheet(); cutBaph(); cutGhost(); cutHeroes(); cutFire(); cutCentaur(); cutWolf(); cutPriest(); cutSheep(); mode = 'title'; fit(); };
-Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady, bsheetReady, gsheetReady, hsheetReady, fsheetReady, csheetReady, wsheetReady, psheetReady, ssheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
+const startUp = () => { glyphs = {}; measureFont(); cutSheet(); cutBaph(); cutGhost(); cutHeroes(); cutFire(); cutCentaur(); cutWolf(); cutPriest(); cutSheep(); cutBats(); mode = 'title'; fit(); };
+Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady, bsheetReady, gsheetReady, hsheetReady, fsheetReady, csheetReady, wsheetReady, psheetReady, ssheetReady, vsheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
 fit(); requestAnimationFrame(loop);
 }
 </script>
