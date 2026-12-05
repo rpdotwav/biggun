@@ -129,22 +129,39 @@ const MON = {
     ".....yk.yk......",
     "................",
     "................"] },
-  scav: { size:16, pal:{k:'#000', H:'#887000', h:'#ac7c00', e:'#3cbcfc', S:'#e09070', M:'#7c7c7c', C:'#7c4400', c:'#c8a050', y:'#503000', P:'#585858'}, blink:'M', rows:[
+  scav: { size:16, pal:{k:'#000000', a:'#887000', b:'#ac7c00', c:'#3cbcfc', d:'#e09070', e:'#7c7c7c', f:'#7c4400', g:'#503000', h:'#585858'}, rows:[
     "................",
     "....kkkkkk......",
-    "...kHHHHHHk.....",
-    "..kHHhhhhHHk....",
-    "..kHkkkkkkHk....",
-    "..kHkeekeekHk...",
-    "..kHkSSSSSkHk...",
-    "...kkMMMMMkk....",
-    "..kCCCyCCCCCk...",
-    ".kCkCCyCCCkCk.kk",
-    ".kSkCCCyCCkSkkck",
-    ".kSkCCCCyCkkcccck",
-    "..kkCCCCCCkkccck",
-    "...kPPPkPPPkkkk.",
-    "...kPPk.kPPk....",
+    "...kaaaaaak.....",
+    "..kaabbbbaak....",
+    "..kakkkkkkak....",
+    "..kakcckcckak...",
+    "..kakdddddkak...",
+    "...kkeeeeekk....",
+    "..kfffgfffffk...",
+    ".kfkffgfffkfk...",
+    ".kdkfffgffkdk...",
+    ".kdkffffgfkk....",
+    "..kkffffffkk....",
+    "...khhhkhhhk....",
+    "...khhk.khhk....",
+    "...kkkk.kkkk...."],
+    rows2:[
+    "................",
+    "....kkkkkk......",
+    "...kaaaaaak.....",
+    "..kaabbbbaak....",
+    "..kakkkkkkak....",
+    "..kakeekeekak...",
+    "..kakdddddkak...",
+    "...kkeeeeekk....",
+    "..kfffgfffffk...",
+    ".kfkffgfffkfk...",
+    ".kdkfffgffkdk...",
+    ".kdkffffgfkk....",
+    "..kkffffffkk....",
+    "...khhhkhhhk....",
+    "...khhk.khhk....",
     "...kkkk.kkkk...."] },
   gang: { size:16, pal:{k:'#000', R:'#503000', S:'#e09070', e:'#fcfcfc', M:'#d82800', J:'#585858', j:'#7c7c7c', y:'#bcbcbc', P:'#0000bc'}, blink:'S', rows:[
     "................",
@@ -180,57 +197,99 @@ const MON = {
     "..kkPPPPPPPPkk..",
     "...kPPPk.kPPPk..",
     "...kkkk...kkkk.."] },
-  hound: { size:16, pal:{k:'#000', G:'#9c9c9c', g:'#5c5c5c', e:'#f83800', w:'#fcfcfc', a:'#f87858'}, blink:'G', rows:[
+  hound: { size:16, pal:{k:'#000000', a:'#9c9c9c', b:'#f83800', c:'#fcfcfc', d:'#5c5c5c', e:'#8c8c8c', f:'#7c7c7c'}, rows:[
     "................",
     "................",
     "...kk.kk........",
-    "..kGk.kGk.......",
-    "..kGGkGGk.......",
-    ".kGGeGGGGk......",
-    "kGGGGGGGGk......",
-    "kkGkkkGGGGkkkkk.",
-    ".kwkwkGGGGGGGGGk",
-    "..kkkGGgGgGgGGGk",
-    "....kGGGGGGGGGkk",
-    "....kGGkkkkkGGk.",
-    "....kGk....kGk..",
-    "...kGk....kGk...",
+    "..kak.kak.......",
+    "..kaakaak.......",
+    ".kaabaaaak......",
+    "kaaaaaaaak......",
+    "kakakaaaaakkkkk.",
+    ".kckckaaaaaaaaak",
+    "..kkaaadadadaaak",
+    "....kaaaaaaaaakk",
+    "....kaakkkkaaak.",
+    "....kak....kak..",
+    "...kak....kak...",
+    "...kk.....kk....",
+    "................"],
+    rows2:[
+    "................",
+    "................",
+    "...k...k........",
+    "..kak.kak.......",
+    "..kaakaak.......",
+    ".kaaeaaaak......",
+    "kaaaaaaaak......",
+    "kaaaaaaaaakkkkk.",
+    ".kfkfaaaaaaaaaak",
+    "..kkaaadadadaaak",
+    "....kaaaaaaaaaak",
+    "....kaakkkkaaak.",
+    "....kak....kak..",
+    "...kak....kak...",
     "...kk.....kk....",
     "................"] },
-  boar: { size:16, pal:{k:'#000', B:'#7c4400', b:'#a8501c', e:'#f8b800', P:'#f87858', w:'#fcfcfc', n:'#503000'}, blink:'B', rows:[
+  boar: { size:16, pal:{k:'#000000', a:'#5c5c5c', b:'#a8501c', c:'#7c4400'}, anim:'step', rows:[
     "................",
     "................",
-    "......k.k.k.k...",
-    "....kkbkbkbkbk..",
-    "..kkBBBBBBBBBBk.",
-    ".kBeBeBBBBBBBBBk",
-    "kPPkBBeBBBBBBBBk",
-    "kPnPkBBBBBBBBBBk",
-    "kPPkBBBBBBBBBBBk",
-    ".kwkBBBBBBBBBBk.",
-    "..wkkBBBBBBBBk..",
-    "....kBk...kBk...",
-    "....kBk...kBk...",
-    "....kk....kk....",
+    "................",
+    ".kk.kk..........",
+    "kaakaak.k.k.k...",
+    "kabkabckckckckk.",
+    "kbbbbbbbbbbbbbck",
+    ".kbbkbbbbbbbbbck",
+    ".kbbbbbbbbbcbcck",
+    "..kbbbbbbcbbbbk.",
+    "...kbbbbbbbbbbk.",
+    "...kbbbkkkkkbbk.",
+    "....kck.....kck.",
+    "....kkk.....kkk.",
+    "................",
+    "................"],
+    rows2:[
+    "................",
+    "................",
+    "................",
+    "...kk.kk........",
+    "..kaakaak.k.k...",
+    "..kabkabccckckk.",
+    "..kbbbbbbbbbbbck",
+    "...kbbkbbbbbbbck",
+    "...kbbbbbbbcbcck",
+    "....kbbbbcbbbbk.",
+    ".....kbbbbbbbbk.",
+    ".....kbbbkkkbbk.",
+    "......kck...kck.",
+    "......kkk...kkk.",
     "................",
     "................"] },
-  bear: { size:16, pal:{k:'#000', B:'#7c4400', b:'#a8501c', p:'#f87858', e:'#f83800', M:'#c8a050', w:'#fcfcfc'}, blink:'B', rows:[
-    "..kkk......kkk..",
-    ".kBBBk....kBBBk.",
-    ".kBpBkkkkkkBpBk.",
-    "..kBBBBBBBBBBk..",
-    ".kBBBBBBBBBBBBk.",
-    ".kBBeBBBBBBeBBk.",
-    ".kBBBBBBBBBBBBk.",
-    ".kBBBBkkkkBBBBk.",
-    "..kBBkMMMMkBBk..",
-    "..kBBkMkkMkBBk..",
-    ".kBBBBkwwkBBBBk.",
-    "kBBkBBBkkBBBkBBk",
-    "kBBkBBBBBBBBkBBk",
-    "kkkkBBBBBBBBkkkk",
-    "...kBBBkkBBBk...",
-    "...kkkk..kkkk..."] },
+  bear: { size:24, pal:{k:'#000', B:'#a8501c', b:'#7c4400', G:'#503000', g:'#c87c3c', x:'#f83800', w:'#fcfcfc'}, blink:'G', rows:mirror([
+    "............",
+    "..kk........",
+    "..kBk.......",
+    "...kBk......",
+    "...kBBk.....",
+    "....kBBkkkkk",
+    "....kBBBBBBB",
+    "...kBBBBBBBB",
+    "..kBBkkkkBBB",
+    "..kBkGGGGkBB",
+    "..kBkGxxGkBB",
+    "..kBkGGGGkBB",
+    "..kBBkkkkBBk",
+    "...kBBBBBBBk",
+    "...kbBBBBBkk",
+    "....kBBBBBBB",
+    "....kBkwkwkw",
+    "....kBkkkkkk",
+    "....kBwkwkwk",
+    ".....kbBBBBB",
+    "......kBkBkB",
+    "...gg..kkkkk",
+    "..g..g......",
+    "............"]) },
   moth: { size:16, pal:{k:'#000', G:'#58d854', g:'#b8f818', b:'#bcbcbc', e:'#f83800'}, glow:{G:'#b8f818', g:'#f0fcc0'}, rows:[
     "......k..k......",
     ".......kk.......",
@@ -320,31 +379,31 @@ const MON = {
     "...k........k..."] },
 
   /* ---------- the six epic monsters, 24x24 ---------- */
-  gamma: { size:24, epic:true, pal:{k:'#000', B:'#e8e8e8', b:'#a4a4a4', G:'#58d854', g:'#b8f818', x:'#f83800', w:'#fcfcfc'}, blink:'G', rows:mirror([
-    "............",
-    "..kk........",
-    "..kBk.......",
-    "...kBk......",
-    "...kBBk.....",
-    "....kBBkkkkk",
-    "....kBBBBBBB",
-    "...kBBBBBBBB",
-    "..kBBkkkkBBB",
-    "..kBkGGGGkBB",
-    "..kBkGxxGkBB",
-    "..kBkGGGGkBB",
-    "..kBBkkkkBBk",
-    "...kBBBBBBBk",
-    "...kbBBBBBkk",
-    "....kBBBBBBB",
-    "....kBkwkwkw",
-    "....kBkkkkkk",
-    "....kBwkwkwk",
-    ".....kbBBBBB",
-    "......kBkBkB",
-    "...gg..kkkkk",
-    "..g..g......",
-    "............"]) },
+  gamma: { size:24, epic:true, pal:{k:'#000000', a:'#e63627', b:'#d5705c', c:'#e6a96a', d:'#f4b87a'}, suckers:[[8, 7], [15, 7], [6, 13], [17, 13], [8, 19], [15, 19]], ring:'#d5705c', tooth:'#fce0c8', rows:[
+    ".......kkkddddkkk.......",
+    "......k...adda...k......",
+    "......k...kddk...k......",
+    ".......k..kddk..k.......",
+    ".........kdkkdk.........",
+    ".......kkkddddkkk.......",
+    "......kkbkkdckkbkk......",
+    "......kbkbkcdkbkbk......",
+    "......kkbkkddkkbkk......",
+    ".......kkkdccckkk.......",
+    ".......dddcddddcd.......",
+    ".....kkkdddddcddkkk.....",
+    "....kkbkkddccddkkbkk....",
+    "....kbkbkdccdddkbkbk....",
+    "....kkbkkdddddckkbkk....",
+    ".....kkkddddccddkkk.....",
+    ".......ddddcddddd.......",
+    ".......kkkdddckkk.......",
+    "......kkbkkddckbkk......",
+    "......kbkbkdckbkbk......",
+    "......kkbkkddkkbkk......",
+    ".......kkkdccdkkk.......",
+    "........kdcddddk........",
+    ".........kddddk........."] },
   spider: { size:24, epic:true, pal:{k:'#000', M:'#8c8c8c', m:'#bcbcbc', y:'#f8b800', O:'#fcfcfc', G:'#58d854', g:'#b8f818', e:'#f83800', L:'#a4a4a4'}, blink:'M', rows:mirror([
     "............",
     "L.........kk",
@@ -420,7 +479,7 @@ const MON = {
     "...z........",
     "............",
     "............"]) },
-  wraith: { size:24, epic:true, pal:{k:'#000', W:'#0058f8', w:'#3cbcfc', '~':'#0000bc', e:'#fcfcfc', E:'#f83800', D:'#000058'}, blink:'W', rows:mirror([
+  wraith: { size:24, epic:true, pal:{k:'#000', W:'#0058f8', w:'#3cbcfc', '~':'#0000bc', e:'#fcfcfc', E:'#f83800', D:'#000058'}, blink:'W', blinkKeys:['e','E'], rows:mirror([
     "............",
     "............",
     ".........kkk",
@@ -445,34 +504,32 @@ const MON = {
     "~w~~~kkkkkkk",
     "~~w~~~~w~~~~",
     "............"]) },
-  daemon: { size:24, epic:true, pal:{k:'#000', D:'#6c2c9c', d:'#9c5ccc', w:'#fcfcfc', r:'#f83800', t:'#fcfcfc', h:'#bcbcbc'}, rows:mirror([
-    "...h....h...",
-    "...hh...hh..",
-    "....khk.khk.",
-    ".....kDkkDDk",
-    "....kkDDDDDD",
-    "...kDDDDDDDD",
-    "..kDDdDDDDDD",
-    ".kDDDDDDDDDD",
-    ".kDdDDDDDDDD",
-    "kDDDDDDDDDDD",
-    "kDDDDDDDDDDD",
-    "kDDDDDDDDDDD",
-    "kDDDDDDDDDkk",
-    "kDDDDDDDDktt",
-    ".kDDDDDDDkkk",
-    ".kDDDDDDDDDD",
-    "..kDDDDDDDDD",
-    "...kDDdDDDDD",
-    "....kkDDDDDD",
-    "......kDkDkD",
-    ".....kDk.kDk",
-    "....kDk...kD",
-    "....kk.....k",
-    "............"]),
-    eyes:[[7,7],[11,5],[16,7],[4,11],[9,10],[14,10],[19,11],[6,16],[17,16]] }
+  daemon: { size:24, epic:true, pal:{k:'#000000', a:'#282735', b:'#353e4f', c:'#6a2c5b', d:'#82445d', e:'#a23a5b', f:'#ae665a', g:'#ef966e', h:'#63a4f8', i:'#ffffff'}, eyeSets:[[0,4,8],[1,5,7],[2,3,6],[0,1,2,3,4,5,6,7,8]], lid:'#6a2c5b', rows:[
+    ".........kkkkk..........",
+    "........keeeeek.........",
+    ".......keeihiddk........",
+    "......keedddddddk.......",
+    ".....keihiddihidck......",
+    ".....kedddddddddck......",
+    ".....kihidihidihik......",
+    ".....kedddddddddck......",
+    ".....keihiddihidck......",
+    ".....kkddddddddckk......",
+    ".....kkkddihicckkk......",
+    ".....kkkkcdddckkkk......",
+    ".....bkkkkgfgkkkkb......",
+    ".....bbkkkkgkkkkbb......",
+    ".....bbbkkkkkkkbbb......",
+    ".....aabkkkkkkkbaa......",
+    ".....ddbbkkkkkbbdd......",
+    ".....ddbbkkkkkbbdd......",
+    ".......bbbbkbbbb........",
+    ".......bbbbbbbbb........",
+    "......bbbbababbbb.......",
+    "......bbbbbbbbbbb.......",
+    "......bbbbababbbb.......",
+    ".....bbbbbbbbbbbbb......"] }
 };
-const MON_SHUT = [[1,4,8],[0,5],[2,6,7],[]];   // the daemon's eyes that are shut in each frame
 
 /* ---------- the stones: one gem, six colours ---------- */
 const STONE_ROWS = mirror(["........","........",".....kkk","....kLLL","...kLHHL","..kLHHLL","..kLLLLR","..kLLLRR","..kLLRRL","..kDLLLL","...kDDLL","....kDDD",".....kkk","........","........","........"]);
@@ -485,6 +542,32 @@ const STONE_COL = {
   daemon:{L:'#3c3c3c', H:'#7c7c7c', D:'#101010', R:'#d800cc'}
 };
 
+/* ---------- every animation frame of a monster ---------- */
+const RING = [[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];   // clockwise from the top
+function buildFrames(m){
+  const fill = (g, x, y, c) => { g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+  const copyOf = src => { const c = mkc(src.width, src.height); c.getContext('2d').drawImage(src, 0, 0); return c; };
+  if (m.compose){ const [[a, b], pos] = m.compose;
+    return [a, b].map(rows => { const c = mkc(16, 16), g = c.getContext('2d'), s = sprite(rows, m.pal); pos.forEach(([x, y]) => g.drawImage(s, x, y)); return c; }); }
+  const base = sprite(m.rows, m.pal, m.size);
+  if (m.suckers){
+    // 8 steps: the teeth alternate between + and x, and one pale tooth walks clockwise round the ring
+    return [0,1,2,3,4,5,6,7].map(s => { const c = copyOf(base), g = c.getContext('2d');
+      m.suckers.forEach(([cx, cy]) => { RING.forEach(([dx, dy], i) => fill(g, cx + dx, cy + dy, (i % 2 === s % 2) ? (i === s ? m.tooth : m.ring) : '#000')); fill(g, cx, cy, '#000'); });
+      return c; });
+  }
+  if (m.eyeSets){
+    const eyes = []; m.rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'h') eyes.push([x, y]); }));
+    const shut = set => { const c = copyOf(base), g = c.getContext('2d'); set.forEach(i => { const [x, y] = eyes[i]; for (let d = -1; d <= 1; d++) fill(g, x + d, y, m.lid); }); return c; };
+    return [base, ...m.eyeSets.map(shut)];
+  }
+  const f = [base];
+  if (m.glow) f.push(sprite(m.rows, {...m.pal, ...m.glow}, m.size));
+  if (m.rows2) f.push(sprite(m.rows2, m.pal, m.size));
+  else if (m.blink) f.push(sprite(m.rows, {...m.pal, ...Object.fromEntries((m.blinkKeys || ['e']).map(c => [c, m.pal[m.blink]]))}, m.size));
+  return f;
+}
+
 const $ = id => document.getElementById(id);
 const cv = $('scr'), ctx = cv.getContext('2d');
 const W = 160, H = 144;
@@ -492,6 +575,7 @@ const rnd = n => 1 + Math.floor(Math.random() * n);
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 const GB = ['#e0f8d0', '#88c070', '#346856', '#081820'];
 const SAVE_KEY = 'ruwyn8-save';
+let ARENA = false;     // true while the Bestiary arena is running
 
 /* ================= canvas + sprite helpers ================= */
 function mkc(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -544,28 +628,15 @@ const FOLK_PAL = [
 const FOLK = FOLK_PAL.map(p => heroSet({k:'#000', S:'#e09070', E:'#e09070', F:'#503000', ...p}));
 
 /* ================= monsters ================= */
-function monBase(m){
-  if (m.compose){ const [[a, b], pos] = m.compose;
-    return [a, b].map(rows => { const c = mkc(16, 16), g = c.getContext('2d'), s = sprite(rows, m.pal); pos.forEach(([x, y]) => g.drawImage(s, x, y)); return c; }); }
-  return [sprite(m.rows, m.pal, m.size)];
-}
-function eyeDraw(g, x, y, shut){ rect(g,x-2,y-2,5,5,'#000'); if (shut){ rect(g,x-1,y,3,1,'#9c5ccc'); return; } rect(g,x-1,y-1,3,3,'#fcfcfc'); rect(g,x,y,1,1,'#f83800'); }
 const MSPR = {}, MBIG = {};
-for (const k in MON){
-  const m = MON[k]; let frames;
-  if (m.eyes){ frames = MON_SHUT.map(sh => paintOn(sprite(m.rows, m.pal, 24), g => m.eyes.forEach(([x, y], i) => eyeDraw(g, x, y, sh.includes(i))))); }
-  else {
-    frames = monBase(m);
-    if (m.glow) frames.push(sprite(m.rows, {...m.pal, ...m.glow}, m.size));
-    if (m.blink && !m.compose) frames.push(sprite(m.rows, {...m.pal, e:m.pal[m.blink], E:m.pal[m.blink]}, m.size));
-  }
-  MSPR[k] = frames; MBIG[k] = frames.map(f => big(f, m.size === 24 ? 2 : 3));
-}
+for (const k in MON){ const m = MON[k]; MSPR[k] = buildFrames(m); MBIG[k] = MSPR[k].map(f => big(f, m.size === 24 ? 2 : 3)); }
 // which frame a foe shows now: wings flap, moths pulse, eyes blink, each on its own beat
 function monFrame(type, seed){
   const m = MON[type], fr = MSPR[type];
-  if (m.eyes) return Math.floor((frame + seed * 31) / 40) % 4;
+  if (m.suckers) return Math.floor((frame + seed * 5) / 6) % 8;
+  if (m.eyeSets){ const t = frame + seed * 37, c = Math.floor(t / 70); return t % 70 < 60 ? 0 : 1 + c % 4; }
   if (m.compose) return (frame >> 3) % 2;
+  if (m.anim === 'step') return (frame >> 4) % 2;
   if (m.glow) return (frame >> 4) % 2;
   if (fr.length > 1 && (frame + seed * 47) % 190 < 8) return fr.length - 1;
   return 0;
@@ -860,7 +931,7 @@ const FOES = {
   wolf:    {name:'WIREWOLF', title:'A WIREWOLF', hp:[20,25,30], ac:14, atk:5, dmg:[12,0], exp:15, coins:[30,40,50], group:1, verb:'CRACKLES IN', drop:'wpn'},
   stag:    {name:'STAG', title:'A SPIRIT STAG', hp:[20,25,30], ac:14, atk:5, dmg:[12,2], exp:20, coins:[0], group:1, verb:'APPEARS', heal:20, drop:'shd'},
   eidolon: {name:'EIDOLON', title:'AN EIDOLON', hp:[50,60], ac:15, atk:6, dmg:[12,0], exp:40, coins:[30,40,50], group:1, verb:'MATERIALIZES', twice:true, drop:'wpn'},
-  daemon:  {name:'DAEMON', title:'THE NINE-EYED DAEMON', hp:[26], ac:13, atk:3, dmg:[8,0], exp:15, coins:[30], epic:true, special:'stare'},
+  daemon:  {name:'NINE EYED', title:'NINE EYED', hp:[26], ac:13, atk:3, dmg:[8,0], exp:15, coins:[30], epic:true, special:'stare'},
   king:    {name:'KING', title:'THE HOLLOW KING', hp:[28], ac:13, atk:3, dmg:[8,0], exp:15, coins:[30], epic:true, special:'drain'},
   gamma:   {name:'GAMMAPOD', title:'THE GAMMAPOD', hp:[32], ac:13, atk:4, dmg:[8,0], exp:18, coins:[40], epic:true, special:'burn'},
   roc:     {name:'STORM ROC', title:'THE STORM ROC', hp:[48], ac:14, atk:5, dmg:[10,0], exp:25, coins:[60], epic:true, special:'bolt'},
@@ -1370,8 +1441,8 @@ async function battle(groups, epic){
   else if (B.fled){ res = 'fled'; await say('GOT AWAY SAFELY!'); }
   else { res = 'win'; SFX.win(); await say(epic ? `${f0.title} IS DEFEATED!` : 'THE FOES ARE DRIVEN OFF!'); await spoils(); }
   h.guard = 0; h.stun = 0; h.burn = 0; S.smoke = 0; h.dhp = h.hp;
-  if (res === 'lost'){ await collapse(); return res; }
-  await fadeTo(1); mode = 'world'; B = null; await fadeTo(0);
+  if (res === 'lost' && !ARENA){ await collapse(); return res; }
+  await fadeTo(1); mode = ARENA ? 'arena' : 'world'; B = null; await fadeTo(0);
   return res;
 }
 async function spoils(){
@@ -1431,6 +1502,7 @@ async function heroTurn(){
     if (a === 'fight'){ const t = await pickFoe(); if (!t) continue; await attack(t); return; }
     if (a === 'guard'){ h.guard = 1; SFX.ok(); await bsay('YOU RAISE YOUR GUARD! AC +4 TILL YOUR NEXT TURN.'); return; }
     if (a === 'run'){
+      if (ARENA){ B.fled = true; return; }   // the Bestiary lets you leave any test fight at once
       if (B.epic){ SFX.no(); await bsay('THERE IS NO RUNNING FROM THIS ONE!'); continue; }
       show('D20: 10+ TO FLEE\nPRESS A TO ROLL!');
       const [v] = await rollDice([20], {labels:['RUN']});
@@ -1593,12 +1665,75 @@ async function newGame(){
   FX.hintT = 300;
 }
 async function titleStart(){
-  const sv = loadSave();
-  if (sv){
-    const r = await menu([{label:'CONTINUE', value:'c'}, {label:'NEW GAME', value:'n'}], {x:36, y:96, w:88, h:42, rowH:14, box:'world', cancel:false});
-    if (r === 'c'){ S = sv; S.hero.dhp = S.hero.hp; await fadeTo(1); await enterTown({x:16, y:14, fx:16, fy:14, dir:'down', mv:0}); FX.hintT = 200; return; }
+  const sv = loadSave(), items = [];
+  if (sv) items.push({label:'CONTINUE', value:'c'});
+  items.push({label:'NEW GAME', value:'n'}, {label:'BESTIARY', value:'b'});
+  const r = await menu(items, {x:32, y:144 - items.length * 14 - 18, w:96, h:items.length * 14 + 14, rowH:14, box:'world'});
+  if (!r) return;
+  if (r === 'c'){ S = sv; S.hero.dhp = S.hero.hp; await fadeTo(1); await enterTown({x:16, y:14, fx:16, fy:14, dir:'down', mv:0}); FX.hintT = 200; return; }
+  if (r === 'b'){
+    await fadeTo(1); ARENA = true; arenaSetup(); mode = 'arena'; await fadeTo(0);
+    await arenaLoop();
+    ARENA = false; S = null; F = null; B = null; DLG = null;
+    await fadeTo(1); mode = 'title'; await fadeTo(0); return;
   }
   await newGame();
+}
+
+
+/* ================= battle arena (test build only) ================= */
+const ARENA_LIST = ['bats','pigeon','scav','gang','leader','hound','boar','bear','moth','beetle','stonekin','wolf','stag','eidolon','daemon','king','gamma','roc','spider','wraith'];
+const homeOf = k => REG_ORDER.find(r => REG[r].foes.includes(k) || REG[r].epic === k) || 'forest';
+let AR = {sel:'bats', reg:'forest', last:''};
+function arenaKit(){
+  // a fresh level-3 wanderer with the gun, body armor and a full pack before every fight
+  const h = S.hero; Object.assign(h, {lvl:3, max:100, hp:100, dhp:100, wpn:'gun', shd:'body_armor', stun:0, burn:0, guard:0});
+  S.inv = {food:{candy:3, honey:3}, med:{first_aid_kit:3, medical_bag:2}, art:{}, gear:{flares:3, smoke_bombs:3, geiger_counter:1, lead_apron:1, gas_mask:1}};
+}
+function arenaSetup(){ S = newState(); S.hero.exp = 70; arenaKit(); F = {kind:'arena', reg:'forest'}; }
+const range = a => a.length > 1 ? `${Math.min(...a)}-${Math.max(...a)}` : String(a[0]);
+function foeInfo(k){ const d = FOES[k];
+  return `HP ${range(d.hp)} AC${d.ac}\nHIT+${d.atk} DMG D${d.dmg[0]}${d.dmg[1] ? '+' + d.dmg[1] : ''}${d.twice ? ' X2' : ''}`; }
+async function arenaLoop(){
+  for (;;){
+    mode = 'arena';
+    const items = ARENA_LIST.map(k => ({label:(FOES[k].epic ? '*' : ' ') + FOES[k].name, value:k}));
+    const k = await menu(items, {x:0, y:0, w:100, h:96, oy:9, ox:14, rowH:11, view:7, box:'world', start:ARENA_LIST.indexOf(AR.sel),
+      onMove:it => { AR.sel = it.value; AR.reg = homeOf(it.value); show(foeInfo(it.value)); }});
+    if (!k){ DLG = null; return; }
+    AR.sel = k; const d = FOES[k];
+    let groups = [[k, 1]];
+    if (k === 'leader'){
+      show('THE GANG LEADER.\nBRING HIS GANG?');
+      const n = await menu([{label:'ALONE', value:0}, {label:'+1 GANGER', value:1}, {label:'+2 GANGERS', value:2}], {x:52, y:46, w:108, h:46, rowH:12, box:'world'});
+      if (n === null) continue; if (n) groups.push(['gang', n]);
+    } else if (!d.epic && d.group > 1){
+      show(`HOW MANY ${plural(d.name)}?`);
+      const n = await menu(Array.from({length:d.group}, (_, i) => ({label:String(i + 1), value:i + 1})), {x:104, y:96 - d.group * 12 - 14, w:56, h:d.group * 12 + 14, oy:7, rowH:12, box:'world'});
+      if (n === null) continue; groups = [[k, n]];
+    }
+    show('PICK A BATTLEFIELD.');
+    const r = await menu(REG_ORDER.map(x => ({label:REG[x].name, value:x})), {x:24, y:8, w:136, h:84, oy:9, rowH:12, box:'world', start:REG_ORDER.indexOf(AR.reg), onMove:it => { AR.reg = it.value; }});
+    if (r === null) continue;
+    AR.reg = r; F = {kind:'arena', reg:r}; DLG = null;
+    arenaKit(); SFX.encounter();
+    const res = await battle(groups, !!d.epic);
+    mode = 'arena'; arenaKit();
+    AR.last = res === 'win' ? 'WIN' : res === 'fled' ? 'FLED' : 'LOST';
+    SFX[res === 'win' ? 'ok' : 'no']();
+    await say(`RESULT: ${AR.last}. YOU ARE HEALED AND RESUPPLIED.`);
+  }
+}
+function drawArena(){
+  const R = RT[AR.reg];
+  rect(ctx, 0, 0, W, H, R.sky);
+  for (let x = 0; x < W; x += 16){ ctx.drawImage(R.wall, x, 0); ctx.drawImage(R.wall, x, 16); }
+  rect(ctx, 0, 32, W, 2, '#000');
+  for (let y = 34; y < 96; y += 16) for (let x = 0; x < W; x += 16) ctx.drawImage(R.ground[((x >> 4) * 3 + (y >> 4) * 5) % 7 === 0 ? 1 : 0], x, y);
+  ellipse(132, 90, 26, 5, '#00000099');
+  const k = AR.sel, img = MBIG[k][monFrame(k, 0)], fly = FOES[k].fly;
+  ctx.drawImage(img, 108, 40 + (fly ? Math.round(Math.sin(frame / 10) * 2) - 2 : (frame >> 5) % 2));
+  box(102, 0, 58, 30); txt('ARENA', 111, 6, '#f83800'); txt('B:EXIT', 107, 17, '#8a7894');
 }
 
 /* ================= input dispatch ================= */
@@ -1662,7 +1797,7 @@ function drawWorld(){
     else if (f.type === 'camp') ctx.drawImage(f.used ? CAMP[2] : CAMP[(frame >> 3) % 2], sx, sy);
     else if (f.type === 'stranger') ctx.drawImage(SPR.stranger.down[0], sx, sy);
     else if (f.type === 'pedestal'){ ctx.drawImage(PEDESTAL, sx, sy); if (!f.used){ const st = REG[F.reg].stone; ctx.drawImage(STONE_SPR[st], sx, sy - 6 - ((frame >> 4) % 2)); } }
-    else if (f.type === 'epic') later.push(() => ctx.drawImage(MSPR[f.who][monFrame(f.who, 1)], sx - 4, sy - 8 + ((frame >> 5) % 2)));
+    else if (f.type === 'epic'){ const z = MON[f.who].size, o = z - 16; later.push(() => ctx.drawImage(MSPR[f.who][monFrame(f.who, 1)], sx - (o >> 1), sy - o + ((frame >> 5) % 2))); }
   }
   if (F.folk) for (const s of F.folk){
     const sx = s.x * 16 - (s.x - s.fx) * s.mv - camX, sy = s.y * 16 - (s.y - s.fy) * s.mv - camY;
@@ -1710,12 +1845,12 @@ function drawBattle(){
     txt(f.daze > 0 ? 'DZE' : `AC${f.ac}`, 52, 25, f.daze > 0 ? '#3cbcfc' : '#bcbcbc');
   }
   box(78, 52, 82, 44);
-  txt(`LV${h.lvl}`, 84, 57, '#fcfcfc'); txt('$' + S.coins, Math.max(116, 154 - (String(S.coins).length + 1) * 8), 57, '#f8d878');
+  txt(`LV${h.lvl}`, 84, 57, '#fcfcfc'); const acs = `AC${heroAC()}`; txt(acs, 154 - acs.length * 8, 57, '#bcbcbc');
   txt('HP', 84, 65, '#f8d878'); hpBar(102, 66, 52, h.dhp / h.max);
   const tag = h.stun > 0 ? 'STN' : h.burn > 0 ? 'BRN' : h.guard ? 'GRD' : S.smoke > 0 ? 'SMK' : '';
   txt(tag, 84, 74, h.stun || h.burn ? '#f83800' : '#3cbcfc');
   const hs = `${Math.max(0, Math.round(h.dhp))}/${h.max}`; txt(hs, 154 - hs.length * 8, 74, '#fcfcfc');
-  txt(`AC${heroAC()}`, 84, 83, '#bcbcbc'); const wd = `D${wpnDie()[0]}${wpnDie()[1] ? '+' + wpnDie()[1] : ''}`; txt(wd, 154 - wd.length * 8, 83, '#bcbcbc');
+  txt('DMG', 84, 83, '#f8d878'); const wd = `D${wpnDie()[0]}${wpnDie()[1] ? '+' + wpnDie()[1] : ''}`; txt(wd, 154 - wd.length * 8, 83, '#bcbcbc');
   drawDice();
   box(0, 96, 160, 48);
 }
@@ -1811,6 +1946,7 @@ function draw(){
   else if (mode === 'battle') drawBattle();
   else if (mode === 'over') drawOver();
   else if (mode === 'won') drawWon();
+  else if (mode === 'arena') drawArena();
   else rect(ctx, 0, 0, W, H, '#000');
   if (PANEL) PANEL.fn();
   drawDialog();
