@@ -216,15 +216,18 @@ function cutWolf(){
   for (let i = 0; i < 2; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(WSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); WOLF.push(c); WOLF_BIG.push(big(c)); }
   FOE_SPR.w = WOLF[0]; FOE_BIG.w = WOLF_BIG[0];
 }
-/* Priest from the supplied sheet: frame 0 stands at the altar in the dungeon,
-   frames 1-2 are his battle idle (staff raised, sparks twinkling). */
-const PSHEET = new Image(); PSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAQCAYAAABQrvyxAAABnklEQVR4XrVWsXHDMAxkcilSeoAUGiGlB0jpwqWKDJBSI3gElR7AhUqXLjxAyozgIgOoVMccSEIEIYKGmOTvdBRFPgGQD4jGyLDGJI8WIq+djjA2g/cDVtl9ELyywyYdaUfXl+bPxjW87/eNfTmNubWKfAh4eP5IeI+ZABaLECQ7yKDigfPAw5auzYPndqnzeHo8ANFBsnhuTi2PyiaLnF0IHoPhx1jaBQdBSit5V2vMG7Wt5tOTAxnmJPRvEJL2TwE74arAtDX21nfugXf4hmNC3qzgwQkkWGk38rMS2h667K58HvqihBS8gKsBCZGq4iSk4Ad/owQXAaAJoRwiqni33m9M0+1cALnqprPrA4ANeJLK2H4w5tzG0ekS++3o5IIOJAlY4jVdHzg7KiE1P9idwf8JTu+oddD7dPHaxBbGcA4NXMMrZKqKj/nobS1yyCFZiDsPfU0AEk8bQAU/rQb3TiDcjzg0vBKq+ar7COLOfUj8GdXeozR2aRLH5Gj86/nLt/vXMBT6Emp5iN/yKbhUJOlkpUQ+anmI1XZ/AOItnkYAkH0tAAAAAElFTkSuQmCC';
+/* Priest from the supplied 24x24 sheet (6 frames). Frame 1 (hands down) stands at the altar in the
+   dungeon; frames 2-6 are his battle casting loop, sparks gathering into an orb and back. */
+const PSHEET = new Image(); PSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAAYCAYAAAAVpXQNAAACZklEQVR4Xu2Zr1IDMRDGU4YHQCAQPACyEskjVCJ4CGQlspJHQCCQlUgkspIHQCAQSNwxe5e9bgPdP8mlXGF/M51ep3dfcpvvdnNJCDaaEPpPDf6u/tsL3FsHPbbBxwd1a+uTe5gY+t8sjtdnz9/bY8v1Ev9DHwb35Cwnbrr4LBZNmM/r6aN54j0cSKMa6TsfjROimdZPVRnj0rc/wbr+U/PY2tDro3lq6CfmsQA3QNMn/T0E49C3BZ2i7z+0AVnChl4ftO33odMH3aT/2gw0LuwB0kFLS402QPNu2fXl4tJqIhnUhDbsJpW5vAlp/w/lq0ZG/hxCB+rnzVN4QBMH+ekhZ57C02l2xtyR/v4ZqMbAUmrr1xhYyo71NQbqUy19CyPA/yVPk0Y/xdKe6/MUxUeaA7WzfzTO9X3XE/wm/+XWc5U+tv+xWrafPk3LuL5gHs34cvGXnuSNtQc0z+3VZq8K1oRE/efTrq3lKisLub7CQBRIDnR8S+Lfvtrh6/vnY3dMvyET0HOEzqao9MnKt+v/EP/fjo9UwnoH0tKFJQxAh+ZCr09LZASyJH7MuD5PaXxEA1EwtaUlbChcn2ff4pNu3G2UMDKRzd0A1ern4vrC/CfZGN82vixsBopvPCLa81Jyr9Pi+jxDxMdUwhwnhTPQ5Gg6U0UsnictCaSo9TNxfZ5B4iOtRGtMoTlnGyXXanB9wUSaIHJ4CXOKcAM5RWhTWDObhnD+um4LFqDi9oJWg8P1eUYbH89AThEaA31zPwDZCLKSYWd8G65vzD5jij9XftrNy7R0pZBSBljKmesLxtmH+H8BlC6em2l/aoQAAAAASUVORK5CYII=';
 const psheetReady = new Promise(r => { if (PSHEET.complete) r(); else { PSHEET.onload = r; PSHEET.onerror = r; } });
 const PRIEST_BIG = [];
+const PRIEST_LOOP = [1, 2, 3, 4, 5, 4, 3, 2];   // ping-pong through frames 2-6
 function cutPriest(){
   if (PRIEST_BIG.length || !PSHEET.naturalWidth) return;
-  const cut = i => { const c = mkc(16, 16); c.getContext('2d').drawImage(PSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); return c; };
-  FOE_SPR.p = cut(0); PRIEST_BIG.push(big(cut(1)), big(cut(2))); FOE_BIG.p = PRIEST_BIG[0];
+  const cut = i => { const c = mkc(24, 24); c.getContext('2d').drawImage(PSHEET, i * 24, 0, 24, 24, 0, 0, 24, 24); return c; };
+  FOE_SPR.p = cut(0);
+  for (let i = 0; i < 6; i++) PRIEST_BIG.push(big(cut(i), 2));   // 24px at 2x = 48px, the same size as the other foes
+  FOE_BIG.p = PRIEST_BIG[1];
 }
 /* Sheep from the supplied sheet. 0 grazing (head down), 1 front 3/4, 2 left 3/4, 3 left, 4 back,
    5 right, 6 right 3/4, 7 front. */
@@ -277,7 +280,7 @@ function foeImg(f, i){
   if (f.type === 'g' && SKULL_BIG.length) return SKULL_BIG[rollFrame(B.foeX)];
   if (f.type === 'c' && DEMON_BIG.length) return DEMON_BIG[blinkFrame(i)];
   if (f.type === 'h' && GHOST_BIG.length) return GHOST_BIG[ghostFrame(i)];
-  if (f.type === 'p' && PRIEST_BIG.length) return PRIEST_BIG[(frame >> 4) % 2];
+  if (f.type === 'p' && PRIEST_BIG.length) return PRIEST_BIG[PRIEST_LOOP[(frame >> 3) % PRIEST_LOOP.length]];
   if (f.type === 'w' && WOLF_BIG.length) return WOLF_BIG[((frame + i * 29) >> 5) % 2];
   if (f.type === 'k' && CENT_BIG.length) return CENT_BIG[centPhase(i) < 32 ? 0 : 1];
   if (f.type === 'b' && BAPH_BIG.length){
@@ -1080,7 +1083,7 @@ function drawWorld(){
     else if (f.type === 'fountain') ctx.drawImage(f.used ? FOUNT_USED : FOUNT[(frame >> 4) % 2], sx, sy);
     else if (f.type === 'npc') ctx.drawImage(SPR.stranger.down[0], sx, sy);
     else if (f.type === 'altar') ctx.drawImage(T.altar, sx, sy);
-    else if (f.type === 'priest') ctx.drawImage(FOE_SPR.p, sx, sy + ((frame >> 5) % 2));
+    else if (f.type === 'priest'){ const w = FOE_SPR.p.width; ctx.drawImage(FOE_SPR.p, sx - (w - 16) / 2, sy + 16 - w); }
     else if (f.type === 'door') ctx.drawImage(doorTile(), sx, sy);
     else if (f.type === 'shepherd') ctx.drawImage(SHEPHERD[f.dir] || SHEPHERD.down, sx, sy);
   }
@@ -1206,7 +1209,7 @@ function drawStory(){ rect(ctx, 0, 0, W, H, '#000'); ctx.drawImage(SPR.cleric.do
   for (let i = 0; i < 9; i++) rect(ctx, 20 + i * 14, 70, 8, 2, '#2c2248'); }
 function drawOver(){
   rect(ctx, 0, 0, W, H, '#000'); txtC('THE TEMPLE', 30, '#a81000', 1); txtC('CLAIMS YOU', 42, '#a81000', 1);
-  ctx.drawImage(FOE_SPR.p, 72, 60);
+  ctx.drawImage(FOE_SPR.p, 80 - FOE_SPR.p.width / 2, 60);
   txtC(`FELL ON B${S.floor}F`, 88, '#bcbcbc'); txtC(`EVIDENCE ${evidence()}`, 100, '#7c7c7c');
   if ((frame >> 5) % 2 === 0) txtC('PRESS A', 124, '#fcfcfc');
 }
