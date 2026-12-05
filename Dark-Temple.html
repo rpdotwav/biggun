@@ -272,6 +272,18 @@ function cutBats(){
   for (let i = 0; i < 2; i++){ const c = mkc(16, 16); c.getContext('2d').drawImage(VSHEET, i * 16, 0, 16, 16, 0, 0, 16, 16); BATS_BIG.push(big(c)); if (!i) FOE_SPR.v = c; }
   FOE_BIG.v = BATS_BIG[0];
 }
+/* Rip void trap (4 frames) and the stair-guarding serpent (6 frames), both 24x24. */
+const RSHEET = new Image(); RSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAYCAYAAAAF6fiUAAACC0lEQVR4Xu1YUXbDMAjLUXbMHKmHyN26Z8+4GIOdgvjoXvWzn1XBQggnx/HFv8Qz81TneX40fxqaMCniXNdFvCn8x9F5ofzMLFDeCU2g8pC0B2U2uHCzMyDB9Xiip7eSM2GoAagmqPzoQzTw2lH1W9wwfu4atPhWY8PF8wZmmIdNk0yGcO0VZVRFtnXxUe4UmQ/nF5mPdn/XgTcYGaGyYJoEN5jg09jypir/58VwBnpGlN8yTmm415zW2EhXhsZLcccgUFQYcrw1ud4uMsgLCKZ+kZE5mTajF4+4fiq3m7RIU3ZKHKuxKs4CuFNrLGKpd2cbyxbhfG0Khtrd+uyE92bayvEtKkKZKa7GFD/T3opb84971VyXRtpCfBw/9QD0V7xwRQ+z449CEz86ufzMU/3uN+DdMuQObarIZtzBULzghC538Yau1R+FWT+C2Bxf/ur+7pgtRha9HE1xvJ9OlEuB9YwYboiEwNI9zuVVnbdxftSd9feWRs66t9u8Rw3iAavYAfBvM//dqRXQLgueKFYhs106KgzFnRVBUSqMm1tH5BnEnXLXJ0hy9CdaKb4UJCIQw26XuCPIqB8xtR18vKAwMhOGzEyWmY/8sGaRo7KeR4O2R9xutHKZ7xDgBA/GhDcAdL9foR5ARgxg4RLSJrdh4Ke6gfW/BEKSKrmcBf/b532gpvWLIGCN+AVNHM4AYfgB7gAAAABJRU5ErkJggg==';
+const NSHEET = new Image(); NSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJAAAAAYCAYAAAAVpXQNAAACr0lEQVR4Xu2aoVIDMRCGrwwwuAockjdAg2KqMegKNAhwFZUVdSDgCaox1cWB5g2QOEQdU8QxS9ljSTfZ5JKDW8g3U3Pt/U02f3aT3HUKTy6f+iX96cXupON5a8VsNit7vR57X4y+SxeJ0Qdi75dog75PHE1EE9CO1TENMhwOy9FotPJ/KfQHg0E5Ho9FY8a0n5KizS5c+nUG2SSlvtNA+Ec08HDt9mG7atN9/0o0IcB1XIv+weT8I/se77+sxAKum8YMHeRQfdtktOGrH9ruamC5P4bBxQ8tA9iYEKDD3CxIpd90+xHoO529XIxoxg2JEeCjD9kWPqHavvqhWLOHWZMByDy+GcfEdHdqfc6g5rWY9lMTQSYyMbNQaJYI1a8LmNSn/b6I6wYkRfARrebROsgmKU20TsVxYM/2psXGfF68dbvF9eORrxlFtOtz0FgVnzvVVIt1oO36VQbisgIlNgNp16fYZjAlxkSa9KsMBB3mFshcvayDdn0bdEeK1F0ncrRd37qIXjx3y5vXr/IVm4FMtOvTLHG6Nf3o3ubO3BrPULTor/l0jJsFKdGuTydaE7RZ/9siGqHZAQc3ZVr+G/rLrXwT2WcZHx36KxnobwzusvQ2bX4wz+HdSdLSReOvQV8sYSkzD4dmfTBPk+3XoM+WsBC4nVvKoGZ9N78dnygDcecVUDbgegoTZX3ZPOYxy0/Hn912Yh22rSHo0126kMTdgrT2yPrLtxlsk0xTfJxrIO4QkTMPnH/AB3ckvoePWd+NhviwJQzMsHieVgeJtM7SToFh6OGZeZ+NrO9+vqgpPuIayJwFmGVSnbxm/bAs1Lb4Ww2Es8DsnnRcD99fPhXiC09Z342W+DgzkGQWG76PJrK+bCLhJyxtiX8UdV59DSHry1v8kHiG0nT8M/+Ed1HuKjPSF6XXAAAAAElFTkSuQmCC';
+const rnReady = Promise.all([RSHEET, NSHEET].map(im => new Promise(r => { if (im.complete) r(); else { im.onload = r; im.onerror = r; } })));
+const RIFT = [], SERPENT = [], SERPENT_BIG = [];
+function cutRiftSerpent(){
+  if (RIFT.length) return;
+  const cut = (img, i) => { const c = mkc(24, 24); c.getContext('2d').drawImage(img, i * 24, 0, 24, 24, 0, 0, 24, 24); return c; };
+  if (RSHEET.naturalWidth) for (let i = 0; i < 4; i++) RIFT.push(cut(RSHEET, i));
+  if (NSHEET.naturalWidth) for (let i = 0; i < 6; i++){ const c = cut(NSHEET, i); SERPENT.push(c); SERPENT_BIG.push(big(c, 2)); }
+  if (SERPENT.length){ FOE_SPR.s = SERPENT[0]; FOE_BIG.s = SERPENT_BIG[0]; }
+}
 /* Baphomet, a demon variant: frames 0 stand, 1 blink, 2-3 walk. */
 const BSHEET = new Image(); BSHEET.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABpElEQVR4Xu1VvU7DMBC+IAuhTh14kIw8AGMHBgaEeASmDqhDxw5Rh048AkIMGRg68gAd8yhMFUKRjM7Jtfb1nNgxQlTwSZbin8++++4nAP9wcapG2qdJ1x4hlf/TOLEfROMfZlPRia492/kUPiJVwFi+khRHJ3JYOJlQwTQ4OEP5JPKyWOnPeptJwZH2eABi+M4jFIHn2VZ09rYYATeMA50YyicBEDksnKsrmJv5slh5bRjCPxAA8XEBen3pujZ5AzjbyOc5rnLQdxN39WkN8Fr181MEHBJApwcQuPMIac0H7jxCWpOAGYZic+BaX/YhYvmSAN6/AEDnHiGVnxyAmAByAfTLGKB+BLi2ShC/cQ33ekRI5ffe7027PaICYPcAY3wIbt7NKd4/kvl4KdmAb5RN3zMBsNdbHLyfyAddzo166IgZdd0MmuMenRGEOkq+2AT/MnYZQNG3s6Ct/74ac7Lnt/N5Buzqqjzf54H9LdS+jaPjiyWg7qEZqh3tPBTfzM+wIeKdocCzhqMgMz5E2k+/IjvVKf1Dwc+n8smmUPAy9b7/Bc9BeTf2pAmRAAAAAElFTkSuQmCC';
 const bsheetReady = new Promise(r => { if (BSHEET.complete) r(); else { BSHEET.onload = r; BSHEET.onerror = r; } });
@@ -290,6 +302,7 @@ function foeImg(f, i){
   if (f.type === 'c' && DEMON_BIG.length) return DEMON_BIG[blinkFrame(i)];
   if (f.type === 'h' && GHOST_BIG.length) return GHOST_BIG[ghostFrame(i)];
   if (f.type === 'p' && PRIEST_BIG.length) return PRIEST_BIG[PRIEST_LOOP[(frame >> 3) % PRIEST_LOOP.length]];
+  if (f.type === 's' && SERPENT_BIG.length) return SERPENT_BIG[(frame >> 3) % 6];
   if (f.type === 'v' && BATS_BIG.length) return BATS_BIG[((frame + i * 5) >> 3) % 2];
   if (f.type === 'w' && WOLF_BIG.length) return WOLF_BIG[((frame + i * 29) >> 5) % 2];
   if (f.type === 'k' && CENT_BIG.length) return CENT_BIG[centPhase(i) < 32 ? 0 : 1];
@@ -378,6 +391,7 @@ const SFX = {
   move:() => beep(990,.03,'square',.03), ok:() => beep(1320,.06), no:() => beep(180,.1,'square',.05),
   text:() => beep(1700,.012,'square',.015), bump:() => beep(90,.06,'triangle',.08), dice:() => beep(300 + Math.random()*700,.025,'square',.03),
   hit:() => beep(220,.14,'sawtooth',.08,-160), heal:() => tune([660,880,1175],.07), miss:() => beep(500,.12,'triangle',.05,-300),
+  rift:() => { beep(110,.5,'sawtooth',.07,-70); beep(116,.5,'square',.03,-60,.04); beep(900,.12,'square',.02,-600,.1); },
   baa:() => { beep(330,.32,'sawtooth',.05,-50); beep(336,.32,'square',.02,-40,.01); },
   trap:() => beep(420,.25,'sawtooth',.08,-360), fire:() => { beep(140,.4,'sawtooth',.07,520); beep(90,.45,'square',.04,260,.05); }, faint:() => beep(700,.45,'square',.05,-600), chest:() => tune([523,659,784,1047],.07),
   encounter:() => tune([880,0,880,0,1175,1047,988,932],.06,'square',.05), win:() => tune([523,523,523,659,0,587,659,784],.1),
@@ -519,7 +533,8 @@ function genFloor(n){
       feats.set(key(far.cx, far.y), {type:'altar', x:far.cx, y:far.y, used:false});
       feats.set(key(far.cx, far.y + 1), {type:'priest', x:far.cx, y:far.y + 1, used:false});
       used.add(key(far.cx, far.y)); used.add(key(far.cx, far.y + 1));
-    } else { stairs = {x:far.cx, y:far.cy}; used.add(key(far.cx, far.cy)); }
+    } else { stairs = {x:far.cx, y:far.cy}; used.add(key(far.cx, far.cy));
+      feats.set(key(far.cx, far.cy), {type:'serpent', x:far.cx, y:far.cy, used:false}); }   // coiled on the stairs
     const chests = 2 + (n >= DEEP_FROM ? 1 : 0);
     for (let i = 0; i < chests; i++) put(pickOne(others.length ? others : rooms), 'chest');
     put(others.length ? others[Math.floor(others.length / 2)] : start, 'fountain');
@@ -527,7 +542,7 @@ function genFloor(n){
     // hidden traps on open floor, away from the start room
     const traps = new Set(), trapKind = new Map(), floorTiles = [];
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (map[y][x] && !used.has(key(x, y)) && !(x >= start.x && x < start.x + start.w && y >= start.y && y < start.y + start.h)) floorTiles.push([x, y]);
-    for (let i = 0; i < 3 + n && floorTiles.length; i++){ const [x, y] = floorTiles.splice(Math.floor(Math.random() * floorTiles.length), 1)[0]; traps.add(key(x, y)); trapKind.set(key(x, y), rnd(2) === 1 ? 'spikes' : 'fire'); }
+    for (let i = 0; i < 3 + n && floorTiles.length; i++){ const [x, y] = floorTiles.splice(Math.floor(Math.random() * floorTiles.length), 1)[0]; traps.add(key(x, y)); trapKind.set(key(x, y), ['spikes', 'fire', 'rift'][rnd(3) - 1]); }
     // every walkable tile must stay reachable once the solid things are placed
     const solid = new Set([...feats.values()].map(f => key(f.x, f.y)));
     const reach = bfs(map, MW, MH, start.cx, start.cy, solid);
@@ -650,6 +665,10 @@ async function interact(f){
     const r = await menu([{label:'YES', value:1}, {label:'NO', value:0}], {x:104, y:52, w:56, h:42, rowH:14, cancel:true, box:'world'});
     DLG = null;
     if (r){ SFX.stairs(); await fadeTo(1); await enterFloor(1); }
+  } else if (f.type === 'serpent'){
+    await say('A STRONTIUM SERPENT LIES COILED ON THE STAIRS. IT RISES TO BAR YOUR WAY!');
+    const res = await battle([['s', 1]], false);
+    if (res === 'win'){ F.feats.delete(key(f.x, f.y)); await say('THE SERPENT IS SLAIN. THE WAY DOWN IS CLEAR.'); }
   } else if (f.type === 'altar'){
     await say('A BLACKENED ALTAR, SLICK WITH OLD WAX.');
   } else if (f.type === 'priest'){
@@ -686,18 +705,20 @@ async function stranger(f){
   await relicPrayer('YOU PRAY TOGETHER...');
 }
 async function trapEvent(k){
-  const fire = F.trapKind && F.trapKind.get(k) === 'fire';
-  F.revealed.add(k); (fire ? SFX.fire : SFX.trap)(); FX.flash = 6;
+  const kind = (F.trapKind && F.trapKind.get(k)) || 'spikes', fire = kind === 'fire', rift = kind === 'rift';
+  F.revealed.add(k); (fire ? SFX.fire : rift ? SFX.rift : SFX.trap)(); FX.flash = 6;
   // The trap's score stays under the table (d4+8 shallow, d8+8 deep); each hero rolls a visible d20 + DEX to beat it.
   const dc = rnd(isDeep() ? 8 : 4) + 8;
-  await say(fire ? `WHOOSH! FLAMES ROAR UP FROM THE FLOOR! BEAT ${dc} TO DODGE.` : `CLICK! SPIKES BURST FROM THE FLOOR! BEAT ${dc} TO DODGE.`);
+  await say(fire ? `WHOOSH! FLAMES ROAR UP FROM THE FLOOR! BEAT ${dc} TO DODGE.`
+    : rift ? `THE FLOOR SPLITS! A RIP IN THE VOID CLAWS AT YOU! BEAT ${dc} TO DODGE.`
+    : `CLICK! SPIKES BURST FROM THE FLOOR! BEAT ${dc} TO DODGE.`);
   for (const h of liveHeroes()){
     show(`${h.name}: D20${sgn(h.dex)}\nBEAT ${dc}! PRESS A`);
     const [v] = await rollDice([20], {labels:['DEX']});
     const tot = v + h.dex;
     if (tot > dc){ SFX.ok(); await say(`${tot}! ${h.name} LEAPS CLEAR!`); }
     else { const d = rnd(4); h.hp = Math.max(0, h.hp - d); h.dhp = h.hp; SFX.hit(); FX.flash = 4;
-      await say(`${tot}... ${h.name} IS ${fire ? 'SCORCHED' : 'CAUGHT'} AND TAKES ${d}!` + (h.hp <= 0 ? ` ${h.name} FALLS!` : '')); }
+      await say(`${tot}... ${h.name} IS ${fire ? 'SCORCHED' : rift ? 'CLAWED BY THE VOID' : 'CAUGHT'} AND TAKES ${d}!` + (h.hp <= 0 ? ` ${h.name} FALLS!` : '')); }
     DICE = null;
   }
   if (partyDown()) return gameOver();
@@ -710,7 +731,7 @@ async function stairsEvent(){
 }
 async function fadeTo(v){ const a = FX.fade; await anim(16, t => { FX.fade = a + (v - a) * t; }); }
 async function enterFloor(n){
-  S.floor = n; S.since = 0; F = genFloor(n);
+  S.floor = n; S.since = 0; F = genFloor(n); FX.hintT = 0;
   P = {x:F.start.cx, y:F.start.cy, fx:F.start.cx, fy:F.start.cy, dir:'down', mv:0};
   FW = {x:P.x, y:P.y, fx:P.x, fy:P.y, dir:'down'};
   mode = 'world'; await fadeTo(0);
@@ -767,9 +788,10 @@ const FOES = {
   c:{name:'DEMON', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
   b:{name:'BAPHOMET', ac:14, hpN:2, hpS:6, atk:2, dmg:8},
   v:{name:'BATS', ac:10, hpN:1, hpS:4, atk:1, dmg:4},
+  s:{name:'SERPENT', ac:14, hpN:1, hpS:8, hpMod:6, atk:2, dmg:10, guard:true},
   w:{name:'DIREWOLF', ac:12, hpN:2, hpS:4, atk:2, dmg:6},
   k:{name:'CENTAUR', ac:14, hpN:1, hpS:6, hpMod:6, atk:2, dmg:10, frayproof:true},
-  p:{name:'PRIEST', ac:15, hpN:1, hpS:8, hpMod:6, atk:3, dmg:8, boss:true, frayproof:true}
+  p:{name:'PRIEST', ac:15, hpN:1, hpS:12, hpMod:6, atk:3, dmg:12, boss:true, frayproof:true}
 };
 let B = null;
 const liveFoes = () => B.foes.filter(f => f.hp > 0);
@@ -795,7 +817,7 @@ async function battle(groups, boss){
   B.walking = false;
   const names = [...new Set(foes.map(f => f.name))];
   await say(boss ? `THE SATANIC PRIEST, HIS CENTAUR GUARDS AND TWO ${plural(foes[foes.length - 1].name)} ATTACK!`
-    : foes.length === 1 ? (foes[0].type === 'g' ? 'A SKULLY ROLLS IN!' : foes[0].type === 'h' ? 'A GHOST DRIFTS IN!' : foes[0].type === 'w' ? 'A DIREWOLF STALKS IN!' : foes[0].type === 'v' ? 'A SWARM OF BATS FLAPS IN!' : `A ${foes[0].name} BLOCKS THE WAY!`)
+    : foes.length === 1 ? (foes[0].type === 'g' ? 'A SKULLY ROLLS IN!' : foes[0].type === 'h' ? 'A GHOST DRIFTS IN!' : foes[0].type === 'w' ? 'A DIREWOLF STALKS IN!' : foes[0].type === 'v' ? 'A SWARM OF BATS FLAPS IN!' : foes[0].type === 's' ? 'THE SERPENT STRIKES!' : `A ${foes[0].name} BLOCKS THE WAY!`)
     : foes.every(f => f.type === 'g') ? `${foes.length} SKULLIES COME ROLLING IN!`
     : foes.every(f => f.type === 'h') ? `${foes.length} GHOSTS DRIFT IN!`
     : foes.every(f => f.type === 'w') ? `${foes.length} DIREWOLVES STALK IN!`
@@ -878,6 +900,7 @@ async function heroTurn(h, starUsed){
     if (a === 'guard'){ h.guard = 1; SFX.ok(); await bsay(`${h.name} RAISES A GUARD! AC +4 TILL NEXT TURN.`); return; }
     if (a === 'run'){
       if (B.boss){ SFX.no(); await bsay('THE PRIEST BARS THE WAY! NO ESCAPE!'); continue; }
+      if (B.foes.some(f => f.guard)){ SFX.no(); await bsay('THE SERPENT COILS ACROSS THE STAIRS! NO ESCAPE!'); continue; }
       show('D20: 10+ TO FLEE\nPRESS A TO ROLL!');
       const [v] = await rollDice([20], {labels:['RUN']});
       if (v >= 10){ B.fled = true; DICE = null; return; }
@@ -1083,13 +1106,17 @@ function drawWorld(){
     if (t){
       let img = T.floor[(tx * 3 + ty * 5) % 7 === 0 ? 1 : (tx + ty * 3) % 11 === 0 ? 2 : 0];
       if (F.stairs && F.stairs.x === tx && F.stairs.y === ty) img = T.stairs;
-      const burning = F.revealed.has(k) && F.trapKind && F.trapKind.get(k) === 'fire';
-      if (F.revealed.has(k) && !burning) img = T.spikes;
+      const tk = F.revealed.has(k) && F.trapKind ? F.trapKind.get(k) : null, burning = tk === 'fire';
+      if (F.revealed.has(k) && tk !== 'fire' && tk !== 'rift') img = T.spikes;
       ctx.drawImage(img, sx, sy);
       if (burning && FIRE.length) ctx.drawImage(FIRE[((frame >> 3) + tx + ty) % 4], sx, sy);
     } else if (tileAt(tx, ty + 1)) ctx.drawImage(F.torches.has(k) ? TORCH[(frame >> 3) % 2] : T.wall, sx, sy);
     else { let near = false; for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) if (tileAt(tx + dx, ty + dy)){ near = true; break; } if (near) ctx.drawImage(T.top, sx, sy); }
   }
+  // sprung rifts: 24x24, centred on their tile, drawn over the floor
+  if (RIFT.length) for (const k of F.revealed){ if (F.trapKind.get(k) !== 'rift') continue;
+    const [x, y] = k.split(',').map(Number), sx = x * 16 - camX - 4, sy = y * 16 - camY - 4;
+    if (sx > -24 && sy > -24 && sx < W && sy < H) ctx.drawImage(RIFT[((frame >> 3) + x + y) % 4], sx, sy); }
   for (const f of F.feats.values()){
     const sx = f.x * 16 - camX, sy = f.y * 16 - camY; if (sx < -16 || sy < -16 || sx > W || sy > H) continue;
     if (f.type === 'chest') ctx.drawImage(f.used ? CHEST_OPEN : CHEST, sx, sy);
@@ -1098,6 +1125,7 @@ function drawWorld(){
     else if (f.type === 'altar') ctx.drawImage(T.altar, sx, sy);
     else if (f.type === 'priest'){ const w = FOE_SPR.p.width; ctx.drawImage(FOE_SPR.p, sx - (w - 16) / 2, sy + 16 - w); }
     else if (f.type === 'door') ctx.drawImage(doorTile(), sx, sy);
+    else if (f.type === 'serpent' && SERPENT.length) ctx.drawImage(SERPENT[(frame >> 4) % 6], sx - 4, sy - 8);
     else if (f.type === 'shepherd') ctx.drawImage(SHEPHERD[f.dir] || SHEPHERD.down, sx, sy);
   }
   if (F.sheep) for (const s of F.sheep){
@@ -1138,7 +1166,7 @@ function drawBattle(){
   const f = B.foes[B.show];
   if (f && !f.gone && !(B.blinkF > 0 && (B.blinkF >> 2) % 2) && B.foeY <= 0){
     const fx = 100 + Math.round(B.foeX);
-    const img = foeImg(f, B.show), bob = (f.type === 'h' ? Math.round(Math.sin(frame / 12) * 2) - 2 : f.type === 'v' ? Math.round(Math.sin(frame / 7) * 3) - 4 : f.type === 'k' || f.type === 'p' ? 0 : f.type === 'g' || f.type === 'b' || f.daze > 0 ? 0 : (frame >> 5) % 2) + Math.round(B.foeY);
+    const img = foeImg(f, B.show), bob = (f.type === 'h' ? Math.round(Math.sin(frame / 12) * 2) - 2 : f.type === 'v' ? Math.round(Math.sin(frame / 7) * 3) - 4 : f.type === 'k' || f.type === 'p' || f.type === 's' ? 0 : f.type === 'g' || f.type === 'b' || f.daze > 0 ? 0 : (frame >> 5) % 2) + Math.round(B.foeY);
     if (B.faint > 0){ ctx.save(); ctx.beginPath(); ctx.rect(fx, 0, 48, 52); ctx.clip(); ctx.drawImage(img, fx, 2 + Math.round(B.faint * 50)); ctx.restore(); }
     else ctx.drawImage(img, fx, 2 + bob);
   }
@@ -1271,8 +1299,8 @@ function loop(now){
   while (acc >= 1000 / 60){ update(); acc -= 1000 / 60; }
   draw(); requestAnimationFrame(loop);
 }
-const startUp = () => { glyphs = {}; measureFont(); cutSheet(); cutBaph(); cutGhost(); cutHeroes(); cutFire(); cutCentaur(); cutWolf(); cutPriest(); cutSheep(); cutBats(); mode = 'title'; fit(); };
-Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady, bsheetReady, gsheetReady, hsheetReady, fsheetReady, csheetReady, wsheetReady, psheetReady, ssheetReady, vsheetReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
+const startUp = () => { glyphs = {}; measureFont(); cutSheet(); cutBaph(); cutGhost(); cutHeroes(); cutFire(); cutCentaur(); cutWolf(); cutPriest(); cutSheep(); cutBats(); cutRiftSerpent(); mode = 'title'; fit(); };
+Promise.race([Promise.all([document.fonts ? document.fonts.load('8px "Press Start 2P"') : null, sheetReady, bsheetReady, gsheetReady, hsheetReady, fsheetReady, csheetReady, wsheetReady, psheetReady, ssheetReady, vsheetReady, rnReady]), new Promise(r => setTimeout(r, 2500))]).then(startUp, startUp);
 fit(); requestAnimationFrame(loop);
 }
 </script>
