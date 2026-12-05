@@ -345,6 +345,20 @@ const T = {
   altar: tile(g => { floorPaint(g,0); rect(g,1,5,14,10,'#000'); rect(g,2,6,12,8,'#5c5c5c'); rect(g,2,6,12,2,'#9c9c9c'); rect(g,5,8,6,6,'#a81000'); rect(g,7,9,2,3,'#f8b800');
     rect(g,2,1,2,5,'#fcfcfc'); rect(g,12,1,2,5,'#fcfcfc'); rect(g,2,0,2,1,'#f8b800'); rect(g,12,0,2,1,'#f8b800'); })
 };
+/* Gas trap: a grated shaft in the floor, and a noxious green cloud that puffs up out of it. */
+const GAS_SHAFT = tile(g => { floorPaint(g, 0); rect(g,3,4,10,9,'#000'); rect(g,2,3,12,1,'#5c5c5c'); rect(g,2,13,12,1,'#3c3c3c');
+  rect(g,2,3,1,11,'#5c5c5c'); rect(g,13,3,1,11,'#3c3c3c'); for (let x = 5; x < 13; x += 3) rect(g,x,4,1,9,'#4c4c4c'); rect(g,3,8,10,1,'#4c4c4c'); });
+const GAS = [0,1,2,3].map(f => { const c = mkc(24, 24), g = c.getContext('2d');
+  for (let k = 0; k < 4; k++){
+    const ph = (f + k) % 4, cx = 12 + Math.round(Math.sin(k * 2.1 + ph * .9) * 4), cy = 19 - ph * 5, r = 3 + ph * .9;
+    for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++){
+      const d = Math.hypot(x, y) / r; if (d > 1) continue;
+      if (ph === 3 && (x + y + f) % 2) continue;                        // the top puff thins out (dithered)
+      const px = cx + x, py = cy + y; if (px < 0 || py < 0 || px > 23 || py > 23) continue;
+      rect(g, px, py, 1, 1, d > .75 ? '#007800' : (x < 0 && y < 0 ? '#b8f818' : '#58d854'));
+    }
+  }
+  return c; });
 function fountainTile(frame, used){ return tile(g => { floorPaint(g,0);
   rect(g,1,4,14,11,'#000'); rect(g,2,5,12,9,'#8c8c8c'); rect(g,3,6,10,6,used?'#203060':'#3cbcfc'); rect(g,2,13,12,1,'#5c5c5c');
   rect(g,7,1,2,6,'#8c8c8c'); rect(g,6,0,4,2,'#bcbcbc');
@@ -403,6 +417,7 @@ const SFX = {
   move:() => beep(990,.03,'square',.03), ok:() => beep(1320,.06), no:() => beep(180,.1,'square',.05),
   text:() => beep(1700,.012,'square',.015), bump:() => beep(90,.06,'triangle',.08), dice:() => beep(300 + Math.random()*700,.025,'square',.03),
   hit:() => beep(220,.14,'sawtooth',.08,-160), heal:() => tune([660,880,1175],.07), miss:() => beep(500,.12,'triangle',.05,-300),
+  gas:() => { beep(1400,.55,'sawtooth',.025,-900); beep(70,.6,'triangle',.06,20,.05); },
   rift:() => { beep(110,.5,'sawtooth',.07,-70); beep(116,.5,'square',.03,-60,.04); beep(900,.12,'square',.02,-600,.1); },
   baa:() => { beep(330,.32,'sawtooth',.05,-50); beep(336,.32,'square',.02,-40,.01); },
   trap:() => beep(420,.25,'sawtooth',.08,-360), fire:() => { beep(140,.4,'sawtooth',.07,520); beep(90,.45,'square',.04,260,.05); }, faint:() => beep(700,.45,'square',.05,-600), chest:() => tune([523,659,784,1047],.07),
@@ -553,7 +568,7 @@ function genFloor(n){
     // hidden traps on open floor, away from the start room
     const traps = new Set(), trapKind = new Map(), floorTiles = [];
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (map[y][x] && !used.has(key(x, y)) && !(x >= start.x && x < start.x + start.w && y >= start.y && y < start.y + start.h)) floorTiles.push([x, y]);
-    for (let i = 0; i < 3 + n && floorTiles.length; i++){ const [x, y] = floorTiles.splice(Math.floor(Math.random() * floorTiles.length), 1)[0]; traps.add(key(x, y)); trapKind.set(key(x, y), ['spikes', 'fire', 'rift'][rnd(3) - 1]); }
+    for (let i = 0; i < 3 + n && floorTiles.length; i++){ const [x, y] = floorTiles.splice(Math.floor(Math.random() * floorTiles.length), 1)[0]; traps.add(key(x, y)); trapKind.set(key(x, y), ['spikes', 'fire', 'rift', 'gas'][rnd(4) - 1]); }
     // every walkable tile must stay reachable once the solid things are placed
     const solid = new Set([...feats.values()].map(f => key(f.x, f.y)));
     const reach = bfs(map, MW, MH, start.cx, start.cy, solid);
@@ -712,12 +727,13 @@ async function stranger(f){
   await relicPrayer('YOU PRAY TOGETHER...');
 }
 async function trapEvent(k){
-  const kind = (F.trapKind && F.trapKind.get(k)) || 'spikes', fire = kind === 'fire', rift = kind === 'rift';
-  F.revealed.add(k); (fire ? SFX.fire : rift ? SFX.rift : SFX.trap)(); FX.flash = 6;
+  const kind = (F.trapKind && F.trapKind.get(k)) || 'spikes', fire = kind === 'fire', rift = kind === 'rift', gas = kind === 'gas';
+  F.revealed.add(k); (fire ? SFX.fire : rift ? SFX.rift : gas ? SFX.gas : SFX.trap)(); FX.flash = 6;
   // The trap's score stays under the table (d4+8 shallow, d8+8 deep); each hero rolls a visible d20 + DEX to beat it.
   const dc = rnd(isDeep() ? 8 : 4) + 8;
   await say(fire ? `WHOOSH! FLAMES ROAR UP FROM THE FLOOR! BEAT ${dc} TO DODGE.`
     : rift ? `THE FLOOR SPLITS! A RIP IN THE VOID CLAWS AT YOU! BEAT ${dc} TO DODGE.`
+    : gas ? `A NOXIOUS GASEOUS CLOUD WAFTS UP FROM A SHAFT IN THE FLOOR! BEAT ${dc} TO DODGE.`
     : `CLICK! SPIKES BURST FROM THE FLOOR! BEAT ${dc} TO DODGE.`);
   for (const h of liveHeroes()){
     show(`${h.name}: D20${sgn(h.dex)}\nBEAT ${dc}! PRESS A`);
@@ -725,7 +741,7 @@ async function trapEvent(k){
     const tot = v + h.dex;
     if (tot > dc){ SFX.ok(); await say(`${tot}! ${h.name} LEAPS CLEAR!`); }
     else { const d = rnd(4); h.hp = Math.max(0, h.hp - d); h.dhp = h.hp; SFX.hit(); FX.flash = 4;
-      await say(`${tot}... ${h.name} IS ${fire ? 'SCORCHED' : rift ? 'CLAWED BY THE VOID' : 'CAUGHT'} AND TAKES ${d}!` + (h.hp <= 0 ? ` ${h.name} FALLS!` : '')); }
+      await say(`${tot}... ${h.name} IS ${fire ? 'SCORCHED' : rift ? 'CLAWED BY THE VOID' : gas ? 'CHOKED BY THE FUMES' : 'CAUGHT'} AND TAKES ${d}!` + (h.hp <= 0 ? ` ${h.name} FALLS!` : '')); }
     DICE = null;
   }
   if (partyDown()) return gameOver();
@@ -786,7 +802,12 @@ function rollGroups(){
   if (kind === 'g' || kind === 'h') g.push([kind, deep ? rnd(4) : half(rnd(6))]);
   else if (kind === 'w') g.push([kind, deep ? half(rnd(6)) : half(rnd(4))]);
   else if (kind === 'v') g.push([kind, deep ? half(rnd(4)) : 1]);
-  else { g.push([kind, deep ? half(rnd(4)) : 1]); if (deep && rnd(6) >= 4) g.push([skullKind(), half(rnd(4))]); }
+  else {
+    // Demons and Baphomets: deep down, on a d6 of 4-6, 1-2 companions join them.
+    // A Demon brings Skullies or Ghosts; a Baphomet brings Bats or Direwolves (coin flip).
+    g.push([kind, deep ? half(rnd(4)) : 1]);
+    if (deep && rnd(6) >= 4) g.push([kind === 'b' ? (rnd(2) === 1 ? 'v' : 'w') : skullKind(), half(rnd(4))]);
+  }
   return g;
 }
 // The final fight: the Priest, his two Centaur bodyguards and a pair of Demons (or Baphomets, coin flip).
@@ -1096,7 +1117,17 @@ function dispatch(b){
   if (DLG && DLG.hold && !dlgFull() && b === 'a'){ DLG.n = 999; return; }
   if (b === 'a' && aWait.length){ const fs = aWait; aWait = []; fs.forEach(f => f()); return; }
   if (busy) return;
-  if (mode === 'title' && (b === 'a' || b === 'start')){ SFX.ok(); run(newGame); return; }
+  if (mode === 'title'){
+    if (b === 'up' || b === 'down'){ TITLE.sel = 1 - TITLE.sel; SFX.move(); return; }
+    if (b === 'a' || b === 'start'){ SFX.ok(); run(TITLE.sel ? openBestiary : newGame); return; }
+    return;
+  }
+  if (mode === 'bestiary'){
+    if (b === 'left' || b === 'up'){ BEST.i = (BEST.i + BEST_LIST.length - 1) % BEST_LIST.length; SFX.move(); }
+    else if (b === 'right' || b === 'down' || b === 'a'){ BEST.i = (BEST.i + 1) % BEST_LIST.length; SFX.move(); }
+    else if (b === 'b' || b === 'start'){ SFX.move(); run(async () => { await fadeTo(1); mode = 'title'; await fadeTo(0); }); }
+    return;
+  }
   if ((mode === 'over' || mode === 'won') && (b === 'a' || b === 'start')){ SFX.ok(); run(async () => { await fadeTo(1); mode = 'title'; await fadeTo(0); }); return; }
   if (mode === 'world' && P.mv === 0){
     if (b === 'a'){ const [dx, dy] = DIRS[P.dir], f = F.feats.get(key(P.x + dx, P.y + dy)); if (f) run(() => interact(f)); }
@@ -1123,12 +1154,17 @@ function drawWorld(){
       let img = T.floor[(tx * 3 + ty * 5) % 7 === 0 ? 1 : (tx + ty * 3) % 11 === 0 ? 2 : 0];
       if (F.stairs && F.stairs.x === tx && F.stairs.y === ty) img = T.stairs;
       const tk = F.revealed.has(k) && F.trapKind ? F.trapKind.get(k) : null, burning = tk === 'fire';
-      if (F.revealed.has(k) && tk !== 'fire' && tk !== 'rift') img = T.spikes;
+      if (F.revealed.has(k) && tk === 'gas') img = GAS_SHAFT;
+      else if (F.revealed.has(k) && tk !== 'fire' && tk !== 'rift') img = T.spikes;
       ctx.drawImage(img, sx, sy);
       if (burning && FIRE.length) ctx.drawImage(FIRE[((frame >> 3) + tx + ty) % 4], sx, sy);
     } else if (tileAt(tx, ty + 1)) ctx.drawImage(F.torches.has(k) ? TORCH[(frame >> 3) % 2] : T.wall, sx, sy);
     else { let near = false; for (let dy = -1; dy <= 1 && !near; dy++) for (let dx = -1; dx <= 1; dx++) if (tileAt(tx + dx, ty + dy)){ near = true; break; } if (near) ctx.drawImage(T.top, sx, sy); }
   }
+  // sprung gas traps: the cloud keeps wafting up from the shaft
+  for (const k of F.revealed){ if (F.trapKind.get(k) !== 'gas') continue;
+    const [x, y] = k.split(',').map(Number), sx = x * 16 - camX - 4, sy = y * 16 - camY - 10;
+    if (sx > -24 && sy > -24 && sx < W && sy < H) ctx.drawImage(GAS[((frame >> 3) + x + y) % 4], sx, sy); }
   // sprung rifts: 24x24, centred on their tile, drawn over the floor
   if (RIFT.length) for (const k of F.revealed){ if (F.trapKind.get(k) !== 'rift') continue;
     const [x, y] = k.split(',').map(Number), sx = x * 16 - camX - 4, sy = y * 16 - camY - 4;
@@ -1247,6 +1283,69 @@ function drawParty(){
   txt(`RELICS ${q.relics}${q.athame ? ' ATHAME' : ''}`, 8, 116, G);
   txt(`${S.floor ? 'B' + S.floor + 'F' : 'MOORS'}  GOAL: B${LAST_FLOOR}F`, 8, 128, '#f87858');
 }
+/* ================= bestiary ================= */
+const TITLE = {sel:0}, TITLE_OPTS = ['NEW GAME', 'BESTIARY'];
+const BEST = {i:0};
+const BEST_LIST = [
+  {hero:'cleric', name:'CLERIC', ac:16, hp:15, atk:1, dmg:8, note:'DEX +2, FRAY D6. CASTS HEAL, DAZE, HOLY RAGE.'},
+  {hero:'fighter', name:'FIGHTER', ac:17, hp:20, atk:2, dmg:10, note:'DEX +1, FRAY D8. SMOKE BOMBS AND THROWING STARS.'},
+  {npc:'nine', name:'NINE-EYED SHEPHERD', tag:'FRIEND', note:'KEEPS WATCH BY THE TEMPLE DOOR. HE KNOWS ITS TALES.'},
+  {npc:'sheep', name:'SHEEP', tag:'HARMLESS', note:'GRAZES OUTSIDE THE TEMPLE. GETS IN THE WAY. BAAA.'},
+  {t:'g', note:'ROLLS IN, 1-3 ON B1F AND 1-4 DEEPER.'},
+  {t:'h', note:'DRIFTS IN, 1-3 ON B1F AND 1-4 DEEPER.'},
+  {t:'v', note:'A SWARM. 1 ON B1F, 1-2 DEEPER.'},
+  {t:'w', note:'HUNTS IN PACKS: 1-2, THEN 1-3 DEEPER.'},
+  {t:'c', note:'DEEP DOWN, SKULLIES OR GHOSTS JOIN IT.'},
+  {t:'b', note:'STALKS UP CLOSE. BATS OR WOLVES JOIN IT DEEP DOWN.'},
+  {t:'s', note:'LURKS UNDER THE STAIRS. NO ESCAPE.'},
+  {t:'k', note:'GUARDS THE PRIEST. FRAY CAN\'T HURT IT.'},
+  {t:'p', note:'NO FRAY. WARDS OFF DAZE. POSSESSES.'}
+];
+const BIG_CACHE = new Map();
+const bigOf = (c, sc = 3) => { let b = BIG_CACHE.get(c); if (!b){ b = big(c, sc); BIG_CACHE.set(c, b); } return b; };
+// The heroes walk in place, turning to each side in turn; the sheep grazes, then turns all the way round.
+const HERO_DIRS = ['down', 'left', 'up', 'right'];
+const SHEEP_SHOW = [0, 0, 0, 0, 7, 1, 2, 3, 4, 5, 6, 7];
+async function openBestiary(){ BEST.i = 0; await fadeTo(1); mode = 'bestiary'; await fadeTo(0); }
+const hpText = d => (d.hpN > 1 ? d.hpN : '') + 'D' + d.hpS + (d.hpMod ? '+' + d.hpMod : '');
+// Each foe moves the way it does in battle; the Skully rolls back and forth across its platform.
+function bestiaryImg(t){
+  if (t === 'g' && SKULL_BIG.length){ const x = Math.round(Math.sin(frame / 45) * 22); return [SKULL_BIG[rollFrame(x)], x, 0]; }
+  if (t === 'h' && GHOST_BIG.length) return [GHOST_BIG[ghostFrame(0)], 0, Math.round(Math.sin(frame / 12) * 2) - 2];
+  if (t === 'v' && BATS_BIG.length) return [BATS_BIG[(frame >> 3) % 2], 0, Math.round(Math.sin(frame / 7) * 3) - 4];
+  if (t === 'w' && WOLF_BIG.length) return [WOLF_BIG[(frame >> 5) % 2], 0, 0];
+  if (t === 'c' && DEMON_BIG.length) return [DEMON_BIG[blinkFrame(0)], 0, (frame >> 5) % 2];
+  if (t === 'b' && BAPH_BIG.length) return [frame % 240 < 120 ? BAPH_BIG[2 + ((frame >> 3) % 2)] : BAPH_BIG[frame % 170 < 8 ? 1 : 0], 0, 0];
+  if (t === 's' && SERPENT_BIG.length) return [SERPENT_BIG[serpentFrame()], 0, 0];
+  if (t === 'k' && CENT_BIG.length) return [CENT_BIG[centPhase(0) < 32 ? 0 : 1], 0, 0];
+  if (t === 'p' && PRIEST_BIG.length) return [PRIEST_BIG[PRIEST_LOOP[(frame >> 3) % PRIEST_LOOP.length]], 0, 0];
+  return [FOE_BIG[t], 0, 0];
+}
+function drawBestiary(){
+  const e = BEST_LIST[BEST.i], d = e.t ? FOES[e.t] : e;
+  rect(ctx, 0, 0, W, H, '#1e1a30');
+  for (let x = 0; x < W; x += 16){ ctx.drawImage(T.wall, x, 0); ctx.drawImage(T.wall, x, 16); }
+  rect(ctx, 0, 32, W, 2, '#06040a');
+  for (let x = 0; x < W; x += 16) ctx.drawImage(T.floor[(x >> 4) % 3 === 1 ? 1 : 0], x, 34);
+  ctx.drawImage(TORCH[(frame >> 3) % 2], 16, 0); ctx.drawImage(TORCH[((frame >> 3) + 1) % 2], 128, 0);
+  ellipse(80, 56, 36, 6, '#000'); ellipse(80, 55, 35, 5, '#4c3e6e'); ellipse(80, 54, 32, 3, '#6c5c96');
+  let img = null, dx = 0, dy = 0;
+  if (e.hero){ const dir = HERO_DIRS[Math.floor(frame / 120) % 4]; img = bigOf(SPR[e.hero][dir][(frame >> 4) % 2 ? 1 : 3]); dy = (frame >> 4) % 2; }
+  else if (e.npc === 'nine'){ if (NINE.length) img = bigOf(NINE[nineFrame()], 2); }
+  else if (e.npc === 'sheep'){ if (SHEEP.length) img = bigOf(SHEEP[SHEEP_SHOW[Math.floor(frame / 20) % SHEEP_SHOW.length]]); }
+  else [img, dx, dy] = bestiaryImg(e.t);
+  if (img) ctx.drawImage(img, 56 + dx, 7 + dy);
+  box(0, 62, 160, 82, false);
+  txt(d.name, 8, 68, e.hero ? '#3cbcfc' : e.npc ? '#58d854' : d.boss ? '#f87858' : '#f8d878');
+  if (e.npc){ txt(e.tag, 8, 80, '#bcbcbc'); }
+  else {
+    txt(`AC ${d.ac}`, 8, 80); txt(`HP ${e.hero ? d.hp : hpText(d)}`, 80, 80);
+    txt(`HIT ${sgn(d.atk)}`, 8, 90); txt(`DMG D${d.dmg}`, 80, 90);
+  }
+  wrapText(e.note).slice(0, 3).forEach((ln, i) => txt(ln, 8, (e.npc ? 91 : 101) + i * 10, '#bcbcbc'));
+  const pg = `${BEST.i + 1}/${BEST_LIST.length}`;
+  txt(`<> ${pg}  B:BACK`, Math.round(80 - (pg.length + 11) * 4), 131, (frame >> 5) % 2 ? '#7c7c7c' : '#5c5c5c');
+}
 function drawTitle(){
   rect(ctx, 0, 0, W, H, '#0a0610');
   for (let i = 0; i < 40; i++){ const x = (i * 37 + frame * (i % 3 === 0 ? .2 : 0)) % W, y = (i * 53) % 90; rect(ctx, Math.floor(x), y, 1, 1, i % 5 ? '#3c2c5c' : '#7c6ca0'); }
@@ -1257,9 +1356,9 @@ function drawTitle(){
   rect(ctx, 0, 102, W, 42, '#120c1c');
   txtC('DARK', 8, '#a81000', 2); txtC('TEMPLE', 26, '#f8d878', 2);
   txtC('DARK', 7, '#f83800', 2);
-  ctx.drawImage(SPR.cleric.down[(frame >> 4) % 2 ? 0 : 2], 56, 104); ctx.drawImage(SPR.fighter.down[0], 88, 104);
+  ctx.drawImage(SPR.cleric.down[(frame >> 4) % 2 ? 0 : 2], 56, 100); ctx.drawImage(SPR.fighter.down[0], 88, 100);
   ctx.drawImage(SKULL[0] || FOE_SPR.p, 122, 86); ctx.drawImage(DEMON[blinkFrame(3)] || FOE_SPR.p, 18, 86);
-  if ((frame >> 5) % 2 === 0) txtC('PRESS START', 126, '#fcfcfc');
+  TITLE_OPTS.forEach((o, i) => { const y = 120 + i * 11; txt(o, 48, y, i === TITLE.sel ? '#fcfcfc' : '#7c7c7c'); if (i === TITLE.sel && (frame >> 4) % 4) cursor(38, y, '#f8d878'); });
 }
 function drawStory(){ rect(ctx, 0, 0, W, H, '#000'); ctx.drawImage(SPR.cleric.down[0], 60, 40); ctx.drawImage(SPR.fighter.down[0], 84, 40);
   for (let i = 0; i < 9; i++) rect(ctx, 20 + i * 14, 70, 8, 2, '#2c2248'); }
@@ -1288,6 +1387,7 @@ function draw(){
   else if (mode === 'battle') drawBattle();
   else if (mode === 'over') drawOver();
   else if (mode === 'won') drawWon();
+  else if (mode === 'bestiary') drawBestiary();
   else rect(ctx, 0, 0, W, H, '#000');
   drawDialog(mode === 'battle');
   drawMenu();
