@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PropaganDICE Slots">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#0c120d">
+<meta name="theme-color" content="#1b1d1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=VT323&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=MedievalSharp&family=Bebas+Neue&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -170,10 +170,10 @@ body::before{
 .reel-head.dice{ grid-column: 1 / span 3; border-bottom:1px solid var(--line); margin-bottom:3px; }
 .reel-head.val{ grid-column: 5; }
 .reel-head.bmb{ grid-column: 6; }
-.reel-divider{ width:4px; height:calc(var(--cell) * 3); border-radius:2px; background:linear-gradient(180deg, transparent, var(--cab-accent), transparent); opacity:0.7; }
+.reel-divider{ width:4px; height:calc(var(--cell-h, var(--cell)) * 3); border-radius:2px; background:linear-gradient(180deg, transparent, var(--cab-accent), transparent); opacity:0.7; }
 #reel-row{ position:relative; }
 .reel{
-  position:relative; width:var(--cell); height:calc(var(--cell) * 3);
+  position:relative; width:var(--cell); height:calc(var(--cell-h, var(--cell)) * 3);
   overflow:hidden; border-radius:9px;
   background:#efe6cc;
   border:2px solid #3a2c1a;
@@ -195,7 +195,7 @@ body::before{
 }
 .reel.held .held-tag{ display:block; }
 .strip{ will-change:transform; }
-.cell{ width:100%; height:var(--cell); padding:4px; position:relative; }
+.cell{ width:100%; height:var(--cell-h, var(--cell)); padding:4px; position:relative; display:flex; align-items:center; justify-content:center; }
 .cell img{ width:100%; height:100%; display:block; border-radius:6px; }
 .cell.hit::after, .cell.win::after{
   content:''; position:absolute; inset:2px; border-radius:7px; pointer-events:none;
@@ -206,7 +206,7 @@ body::before{
 .cell.win.ind::after{ box-shadow: inset 0 0 0 3px #6fe08f; }
 @keyframes win-pulse{ 50%{ box-shadow: inset 0 0 0 5px #fff6c8; } }
 #payline{
-  position:absolute; left:-9px; right:-9px; top:var(--cell); height:var(--cell); pointer-events:none; z-index:3;
+  position:absolute; left:-9px; right:-9px; top:var(--cell-h, var(--cell)); height:var(--cell-h, var(--cell)); pointer-events:none; z-index:3;
   border-top:2px solid rgba(240,190,108,0.85); border-bottom:2px solid rgba(240,190,108,0.85);
 }
 #payline::before, #payline::after{
@@ -395,19 +395,272 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 .record-actions .btn{ flex:1; }
 #record-reset-btn.confirm{ border-color:#ff6b5a; color:#ff6b5a; }
 
-#arcade-return .ar-label{text-transform:uppercase;}
+/* =====================================================================
+   COLD WAR SUBMARINE CONSOLE — reskin layered over the slot machine
+   ===================================================================== */
+:root{
+  --steel:#5a6253; --steel-hi:#737c6a; --steel-lo:#3a4035; --steel-dark:#22261f;
+  --phosphor:#7dff9a; --phosphor-dim:#3fae5c; --phosphor-glow:rgba(80,255,140,0.55);
+  --nixie:#ff9a3c; --nixie-glow:rgba(255,110,30,0.75);
+  --cab-accent:#ffb02e; --cab-accent-dark:#7a5310;
+  --bulb-on:#ffb02e; --bulb-off:#3b2a10; --bulb-glow:rgba(255,176,46,0.8);
+}
+body.p2-turn{ --cab-accent:#ff3a24; --cab-accent-dark:#6b1310; --bulb-on:#ff3a24; --bulb-off:#3d1010; --bulb-glow:rgba(255,58,36,0.85); }
 
+/* Rig for red: dim red emergency light, pipe runs and bulkhead seams */
+body{
+  background:
+    radial-gradient(ellipse 90% 45% at 50% -5%, rgba(200,24,12,0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 105%, rgba(160,16,8,0.22) 0%, transparent 70%),
+    linear-gradient(90deg, transparent 0 4%, rgba(0,0,0,0.45) 4% 5.2%, rgba(255,255,255,0.05) 5.2% 5.6%, rgba(0,0,0,0.3) 5.6% 7%, transparent 7% 93%, rgba(0,0,0,0.3) 93% 94.4%, rgba(255,255,255,0.05) 94.4% 94.8%, rgba(0,0,0,0.45) 94.8% 96%, transparent 96%),
+    linear-gradient(180deg, #1b1d1a 0%, #0d0f0c 100%);
+}
+body::before{
+  background-image:
+    repeating-linear-gradient(180deg, transparent 0 179px, rgba(0,0,0,0.5) 179px 181px, rgba(255,255,255,0.03) 181px 182px),
+    radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 100% 182px, 4px 4px;
+}
+/* Sonar sweep behind the console */
+#sonar{
+  position:fixed; left:50%; top:50%; width:150vmax; height:150vmax; transform:translate(-50%,-50%);
+  pointer-events:none; z-index:0; border-radius:50%; opacity:0.55;
+  background:
+    repeating-radial-gradient(circle, transparent 0 69px, rgba(80,255,140,0.1) 69px 70px),
+    linear-gradient(90deg, transparent calc(50% - 0.5px), rgba(80,255,140,0.05) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(0deg, transparent calc(50% - 0.5px), rgba(80,255,140,0.05) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  -webkit-mask-image: radial-gradient(circle, black 0%, transparent 60%); mask-image: radial-gradient(circle, black 0%, transparent 60%);
+}
+#sonar::after{
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background: conic-gradient(from 0deg, rgba(80,255,140,0.22), rgba(80,255,140,0) 45deg, transparent 360deg);
+  animation: sonar-sweep 7s linear infinite;
+}
+@keyframes sonar-sweep{ to{ transform:rotate(360deg); } }
 
-/* ---------- Taller machine: bigger crown buttons and a bigger scoreboard ---------- */
+/* Console body: painted steel plate, rivets, worn edges */
+#cabinet{
+  border-radius:10px;
+  border:4px solid var(--steel-dark);
+  background:
+    radial-gradient(circle at 10px 10px, #9aa190 0 2.5px, #2a2e26 3px, transparent 4px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #9aa190 0 2.5px, #2a2e26 3px, transparent 4px),
+    radial-gradient(circle at 10px calc(100% - 10px), #9aa190 0 2.5px, #2a2e26 3px, transparent 4px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #9aa190 0 2.5px, #2a2e26 3px, transparent 4px),
+    linear-gradient(180deg, rgba(255,255,255,0.07), transparent 10%),
+    repeating-linear-gradient(97deg, rgba(255,255,255,0.018) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, var(--steel) 0%, #4c5446 60%, #40473b 100%);
+  box-shadow:
+    0 16px 44px rgba(0,0,0,0.75),
+    inset 0 0 0 2px var(--steel-hi), inset 0 0 0 4px var(--steel-lo),
+    0 0 0 1px #000, 0 0 30px rgba(200,24,12,0.15);
+}
+
+/* Lamp row: jewelled indicator lamps in steel bezels */
+.bulbs{ padding:0 14px; }
+.bulb{ width:9px; height:9px; box-shadow:0 0 0 2px #1a1d17, 0 0 0 3px #7d8574; }
+@keyframes bulb{
+  0%,100%{ background:radial-gradient(circle at 35% 35%, #fff4d0, var(--bulb-on) 55%); box-shadow:0 0 0 2px #1a1d17, 0 0 0 3px #7d8574, 0 0 9px 2px var(--bulb-glow); }
+  50%{ background:var(--bulb-off); box-shadow:0 0 0 2px #1a1d17, 0 0 0 3px #7d8574; }
+}
+
+/* Title: engraved black name plate with screws, label-tape subtitle */
+#marquee-title{
+  display:inline-block; margin:7px 0 5px; padding:3px 18px 2px;
+  font-family:'Black Ops One',sans-serif; font-size:clamp(1.05rem, 5vw, 1.6rem); letter-spacing:0.1em;
+  color:#dcd6c0; -webkit-text-stroke:0; text-shadow:0 1px 0 rgba(0,0,0,0.9), 0 -1px 0 rgba(255,255,255,0.08);
+  background:
+    radial-gradient(circle at 7px 50%, #9aa190 0 2px, #222 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 7px) 50%, #9aa190 0 2px, #222 2.5px, transparent 3px),
+    linear-gradient(180deg, #1d201b, #0f110e);
+  border:1px solid #000; border-radius:3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 3px rgba(0,0,0,0.6);
+}
+.dymo{
+  display:inline-block; padding:2px 7px 1px; border-radius:2px;
+  background:linear-gradient(180deg, #2a2a2a, #121212); color:#f2f2ea;
+  font-family:'Oswald',sans-serif; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+  text-shadow:0 1px 0 rgba(255,255,255,0.25), 0 -1px 0 rgba(0,0,0,0.9);
+  box-shadow:0 1px 2px rgba(0,0,0,0.6); transform:rotate(-0.6deg);
+}
+#marquee-sub{ color:inherit; font-size:0.56rem; letter-spacing:0; }
+#marquee-sub .dymo{ background:linear-gradient(180deg, #b3241a, #7d140e); letter-spacing:0.24em; }
+.crown-btns{ top:auto; bottom:-4px; }
+.crown-btns.left{ left:4px; } .crown-btns.right{ right:4px; }
+
+/* Corner buttons: bakelite knobs on steel */
+.rivet-btn{
+  background:radial-gradient(circle at 35% 30%, #5b5f58, #1c1e1b 70%);
+  border:2px solid #9aa190; color:#e6e1cf;
+  box-shadow:0 2px 0 #0b0c0a, 0 3px 6px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+.rivet-btn.reset{ color:#ff6b55; }
+
+/* Screens: green phosphor CRTs with curved glass and scanlines */
+.glass{
+  background:radial-gradient(ellipse 120% 100% at 50% 50%, #0d2614 0%, #06140a 60%, #020703 100%);
+  border:3px solid #141712; border-radius:10px;
+  box-shadow: inset 0 0 18px rgba(0,0,0,0.95), inset 0 0 4px rgba(80,255,140,0.15), 0 0 0 2px #7d8574, 0 0 0 3px #2a2e26;
+}
+.glass::after{
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 15%, rgba(255,255,255,0.09), transparent 60%),
+    repeating-linear-gradient(180deg, rgba(0,0,0,0.35) 0 1px, transparent 1px 3px);
+}
+.led-font{ color:var(--phosphor); text-shadow:0 0 6px var(--phosphor-glow), 0 0 1px #c8ffd4; }
+.roll-counter{ color:#b8ffc6; }
+.score-vs{ color:var(--phosphor-dim); opacity:0.8; }
+.gdp-cap{ color:var(--phosphor-dim); opacity:0.9; }
+#tally-sub{ color:var(--phosphor-dim); }
+#tally-sub .sym{ color:var(--phosphor); }
+.led-font .sym{ filter:drop-shadow(0 0 3px var(--phosphor-glow)); }
+.payout-label{ color:var(--phosphor-dim); opacity:0.8; }
+#payout.paid{ border-color:#141712; box-shadow: inset 0 0 18px rgba(0,0,0,0.95), 0 0 0 2px var(--phosphor), 0 0 16px var(--phosphor-glow); }
+#payout.over{ border-color:#141712; box-shadow: inset 0 0 18px rgba(0,0,0,0.95), 0 0 0 2px var(--cab-accent), 0 0 18px var(--bulb-glow); }
+#payout.over #tally-main{ color:#d4ffdd; }
+
+/* GDP readouts: Nixie tubes behind mesh */
+.meter{ background:radial-gradient(ellipse at 50% 60%, #1c120a, #0b0704 75%); }
+.meter::before{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:1;
+  background:radial-gradient(circle, rgba(255,140,60,0.10) 0.8px, transparent 1.2px); background-size:4px 4px;
+}
+.counter-value{ color:var(--nixie); text-shadow:0 0 3px #ffd2a0, 0 0 10px var(--nixie-glow), 0 0 22px rgba(255,90,20,0.4); }
+.counter-value.hit{ color:#ff5a3c; text-shadow:0 0 4px #ffc0b0, 0 0 12px rgba(255,60,40,0.9); }
+.counter-value.heal{ color:#9dffb0; text-shadow:0 0 4px #e0ffe6, 0 0 12px var(--phosphor-glow); }
+.meter .gdp-cap{ color:#a86a3a; }
+.meter.active-turn{ border-color:#141712; box-shadow: inset 0 0 18px rgba(0,0,0,0.95), 0 0 0 2px var(--bulb-on), 0 0 12px var(--bulb-glow); }
+
+/* Reel labels on tape */
+.reel-head{ font-size:0.52rem; padding-bottom:4px; }
+.reel-head .dymo{ font-size:0.54rem; padding:1px 6px 0; }
+.reel-head.dice{ border-bottom:none; margin-bottom:0; }
+
+/* Reel windows: heavy instrument bezels; the payline is a red target line */
+.reel{
+  border:3px solid #141712; border-radius:6px;
+  box-shadow: 0 0 0 2px #8a9280, 0 0 0 4px #2a2e26, inset 0 0 10px rgba(0,0,0,0.6);
+}
+.reel-divider{ background:repeating-linear-gradient(180deg, #f2c200 0 6px, #141414 6px 12px); opacity:0.75; border-radius:1px; }
+.reel.held{ border-color:#141712; box-shadow: 0 0 0 2px var(--bulb-on), 0 0 14px var(--bulb-glow), inset 0 0 10px rgba(0,0,0,0.6); }
+.held-tag{ background:var(--bulb-on); color:#160c02; border-radius:1px; }
+#payline{ border-top-color:rgba(255,58,36,0.85); border-bottom-color:rgba(255,58,36,0.85); }
+#payline::before{ border-left-color:#ff3a24; }
+#payline::after{ border-right-color:#ff3a24; }
+#payline.lit{ border-color:#ff6a50; box-shadow:0 0 14px rgba(255,58,36,0.6); }
+.cell.hit::after{ box-shadow: inset 0 0 0 3px var(--phosphor); }
+.cell.win::after{ box-shadow: inset 0 0 0 3px var(--phosphor); }
+@keyframes win-pulse{ 50%{ box-shadow: inset 0 0 0 5px #e6ffec, 0 0 10px var(--phosphor-glow); } }
+.auto-note{ font-family:'Oswald',sans-serif; font-style:normal; text-transform:uppercase; letter-spacing:0.12em; font-size:0.5rem; color:#c9c4ae; opacity:0.75; }
+
+/* Hold keys: illuminated square push buttons */
+.hold-btn{
+  border-radius:3px; border:2px solid #111; color:#8a7a50;
+  background:linear-gradient(180deg, #34382f, #1d201a);
+  box-shadow:0 3px 0 #0b0c0a, inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 0 2px rgba(255,176,46,0.08);
+}
+.hold-btn.on{
+  color:#1c1002; background:radial-gradient(ellipse at 50% 40%, #fff0c0, var(--bulb-on) 70%);
+  box-shadow:0 1px 0 #0b0c0a, 0 0 12px var(--bulb-glow), inset 0 1px 0 #fff;
+}
+
+/* Control deck: hazard stripe edge, red launch button in a striped collar */
+#deck{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), transparent 30%),
+    linear-gradient(180deg, #3f463a 0%, #2c3128 100%);
+  border-top:none; padding-top:16px;
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.5);
+}
+#deck::before{
+  content:''; position:absolute; left:0; right:0; top:0; height:7px;
+  background:repeating-linear-gradient(-45deg, #f2c200 0 7px, #141414 7px 14px);
+  box-shadow:0 1px 0 #000;
+}
+.hazard-ring{
+  padding:5px; border-radius:36px;
+  background:repeating-linear-gradient(-45deg, #f2c200 0 6px, #141414 6px 12px);
+  box-shadow:0 0 0 2px #000, 0 6px 12px rgba(0,0,0,0.6);
+}
+#spin-btn{
+  border:3px solid #3d0a08; border-radius:30px;
+  background:radial-gradient(ellipse at 50% 22%, #ff7a60, #d4160c 55%, #7a0c06);
+  box-shadow:0 5px 0 #3a0604, inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -6px 10px rgba(0,0,0,0.3);
+  text-shadow:0 1px 0 rgba(0,0,0,0.5);
+}
+#spin-btn:active{ box-shadow:0 1px 0 #3a0604, inset 0 2px 0 rgba(255,255,255,0.35); }
+.arcade-btn{
+  border-radius:8px; border:3px solid #111; color:#1c1002;
+  background:radial-gradient(ellipse at 50% 35%, #fff0c0, #ffb02e 50%, #8a5a10);
+  box-shadow:0 5px 0 #0b0c0a, 0 0 0 3px #7d8574, 0 8px 12px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.6);
+}
+.arcade-btn:active{ box-shadow:0 1px 0 #0b0c0a, 0 0 0 3px #7d8574, inset 0 2px 0 rgba(255,255,255,0.6); }
+@keyframes stand-glow{
+  0%,100%{ box-shadow:0 5px 0 #0b0c0a, 0 0 0 3px #7d8574, inset 0 2px 0 rgba(255,255,255,0.6); }
+  50%{ box-shadow:0 5px 0 #0b0c0a, 0 0 0 3px #7d8574, 0 0 18px 5px rgba(255,176,46,0.65), inset 0 2px 0 rgba(255,255,255,0.6); }
+}
+/* Key switch in place of the coin slot */
+.coin-slot{
+  border-radius:50%; border:3px solid #1b1d18;
+  background:radial-gradient(circle at 40% 35%, #b4b9ad, #6d7366 60%, #3d4237);
+  box-shadow:0 0 0 2px #7d8574, 0 4px 8px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.4);
+  position:relative; gap:0;
+}
+.coin-slot .slot{
+  width:22px; height:22px; border-radius:50%; background:radial-gradient(circle, #2b2e28, #111 70%);
+  box-shadow:inset 0 2px 3px rgba(0,0,0,0.8); position:relative;
+}
+.coin-slot .slot::after{
+  content:''; position:absolute; left:50%; top:50%; width:3px; height:13px; border-radius:1px;
+  background:#000; transform:translate(-50%,-50%) rotate(-35deg); box-shadow:0 0 0 1px #4d5248;
+}
+.coin-slot .slot{ margin-top:-9px; }
+.coin-slot small{ position:absolute; bottom:8px; left:50%; transform:translateX(-50%); white-space:nowrap; color:#1b1d18; font-size:0.36rem; text-shadow:0 1px 0 rgba(255,255,255,0.35); }
+
+/* Base: dark steel skid */
+#plinth{
+  height:14px; margin:0 6px; border-radius:0 0 4px 4px; border:none;
+  background:repeating-linear-gradient(-45deg, #2a2d27 0 8px, #1a1c18 8px 16px);
+  box-shadow:0 12px 26px rgba(0,0,0,0.8), inset 0 2px 0 rgba(0,0,0,0.6);
+}
+
+/* Lever: steel throw with a striped T-grip */
+#lever .lever-mount{ background:linear-gradient(90deg, #2a2e26, #7d8574); border:1px solid #000; border-radius:0 4px 4px 0; }
+#lever .lever-knob{
+  left:-1px; width:28px; height:15px; border-radius:5px;
+  background:repeating-linear-gradient(90deg, #f2c200 0 5px, #141414 5px 10px);
+  border:1px solid #000; box-shadow:0 2px 6px rgba(0,0,0,0.7), inset 0 2px 0 rgba(255,255,255,0.25);
+}
+
+/* Bomb reel alarm in klaxon red */
+@keyframes bomb-blink{
+  0%,100%{ border-color:#141712; box-shadow:0 0 0 2px #8a9280, 0 0 0 4px #2a2e26; background:#262a22; }
+  50%{ border-color:#ff3a24; box-shadow:0 0 0 2px #ff3a24, 0 0 16px 4px rgba(255,58,36,0.8), inset 0 0 18px rgba(255,58,36,0.55); background:#4a1410; }
+}
+#flash-overlay{ background:radial-gradient(circle at 50% 45%, rgba(255,230,200,0.85), rgba(255,40,20,0.55) 40%, rgba(120,0,0,0) 75%); }
+
+/* Overlays: steel plates with stencilled headings */
+.modal-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.05), transparent 12%), linear-gradient(180deg, #4c5446, #353b31);
+  border:4px solid var(--steel-dark); outline:2px solid #8a9280; outline-offset:-7px; border-radius:8px;
+}
+.modal-card h2{ font-family:'Black Ops One',sans-serif; letter-spacing:0.06em; color:#ffb02e; }
+.modal-card p, .modal-card li, .rule-table td{ color:#ece7d4; }
+.rule-table td:first-child{ color:#ffcf73; }
+.rule-table .sym, .modal-card p .sym{ color:#ffcf73; }
+.btn{ border-radius:4px !important; }
+
+/* =====================================================================
+   BIGGUN Arcade: a taller console that fills a phone screen
+   ===================================================================== */
 :root{ --cell: min(calc((100vw - 124px) / 5), 74px, calc((100dvh - 500px) / 3)); }
-#marquee{ min-height:58px; }
-.crown-btns{ top:16px; gap:7px; }
-.rivet-btn{ width:36px; height:36px; font-size:1rem; box-shadow:0 3px 0 #0b0704, 0 4px 8px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.5); }
+.crown-btns{ gap:7px; }
+.rivet-btn{ width:36px; height:36px; font-size:1rem; }
 .rivet-btn svg{ width:18px; height:18px; }
 .rivet-q{ font-size:1.15rem; }
 .rivet-btn.reset{ font-size:0.5rem; }
-#marquee-title{ margin-top:10px; padding:0 84px; white-space:nowrap; }
-#marquee-sub{ padding:0 84px; white-space:nowrap; }
+#marquee-title{ white-space:nowrap; max-width:calc(100% - 8px); }
+#marquee-sub{ min-height:36px; display:flex; align-items:center; justify-content:center; }
 #scoreboard{ gap:7px; margin-bottom:10px; }
 .meter{ gap:4px 6px; padding:6px 6px 5px; flex-wrap:wrap; justify-content:center; align-content:center; }
 .meter .gdp-readout, #top-badge-2 .gdp-readout{ flex-basis:100%; margin:0; align-items:center; }
@@ -421,20 +674,51 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 .turn-counter, .roll-counter{ font-size:clamp(0.98rem, 4.5vw, 1.15rem); }
 .score-vs{ font-size:0.52rem; }
 
-/* BIGGUN Arcade return button: a round red button outside the machine, bottom left */
+
+/* Phones held upright: the console fills the screen. It runs nearly edge to edge,
+   and the reels grow taller (like real slot reels) to take up the spare height. */
+@media (max-width:699px) and (orientation:portrait){
+  :root{
+    --cell: min(calc((100vw - 104px) / 5), 74px, calc((100dvh - 512px) / 3));
+    --cell-h: clamp(var(--cell), calc((100dvh - 540px) / 3), calc(var(--cell) * 1.5));
+  }
+  #cabinet-wrap{ padding:0 38px 0 8px; }
+  #stage{ padding-top:calc(6px + env(safe-area-inset-top, 0px)); padding-bottom:calc(58px + env(safe-area-inset-bottom)); }
+  .cell img{ width:auto; height:auto; max-width:100%; max-height:100%; aspect-ratio:1; }
+  #payout{ height:clamp(4.35rem, calc(100dvh - 760px + 4.35rem), 5.6rem); display:flex; flex-direction:column; justify-content:center; }
+  #deck{ padding-top:clamp(16px, calc((100dvh - 700px) / 6), 26px); padding-bottom:clamp(12px, calc((100dvh - 700px) / 6), 22px); }
+  #scoreboard{ margin-bottom:clamp(10px, calc((100dvh - 700px) / 10), 18px); }
+}
+
+
+/* Short phones (iPhone SE size): trim the crown and scoreboard so the whole console fits */
+@media (max-width:699px) and (orientation:portrait) and (max-height:700px){
+  #marquee-title{ margin:4px 0 3px; }
+  #marquee-sub{ min-height:32px; }
+  .rivet-btn{ width:32px; height:32px; }
+  .counter-value{ font-size:2rem; }
+  .meter{ padding:4px 6px 3px; }
+  #scoreboard{ margin-bottom:7px; }
+  #payout{ margin-top:6px; }
+  .hold-row{ margin-top:4px; }
+  #deck{ margin-top:8px; padding-top:13px; padding-bottom:9px; }
+}
+
+/* BIGGUN Arcade return button: a red pill outside the console, bottom left */
 #arcade-return{
   position:fixed; z-index:20; left:calc(14px + env(safe-area-inset-left)); bottom:calc(14px + env(safe-area-inset-bottom));
   height:34px; padding:0 16px; border-radius:999px; display:flex; align-items:center; justify-content:center; text-decoration:none;
   font-family:'Black Ops One',sans-serif; font-size:0.62rem; letter-spacing:0.08em; color:#fff6e0; text-shadow:0 1px 0 rgba(0,0,0,0.55);
-  background:linear-gradient(180deg, #ff8a98, #d0142f 45%, #8a1018); border:3px solid #5a4420;
-  box-shadow:0 4px 0 #3d0a10, 0 7px 12px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.45);
+  background:linear-gradient(180deg, #ff7a60, #d4160c 45%, #7a0c06); border:3px solid #141712;
+  box-shadow:0 0 0 2px #7d8574, 0 4px 0 #3a0604, 0 7px 12px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.35);
   -webkit-tap-highlight-color:transparent; transition:transform 80ms;
 }
-#arcade-return:active{ transform:translateY(3px); box-shadow:0 1px 0 #3d0a10, 0 3px 6px rgba(0,0,0,0.55), inset 0 2px 0 rgba(255,255,255,0.45); }
-#arcade-return.armed{ background:linear-gradient(180deg, #fff1b8, #f83800 50%, #9a2a00); color:#241705; text-shadow:none;
-  box-shadow:0 4px 0 #5a1a00, 0 0 16px rgba(248,56,0,0.85), inset 0 2px 0 rgba(255,255,255,0.5); }
-/* keep a strip clear at the bottom so the button never sits on the machine */
-#stage{ padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+#arcade-return .ar-label{ text-transform:uppercase; }
+#arcade-return:active{ transform:translateY(3px); box-shadow:0 0 0 2px #7d8574, 0 1px 0 #3a0604, inset 0 2px 0 rgba(255,255,255,0.35); }
+#arcade-return.armed{ background:radial-gradient(ellipse at 50% 40%, #fff0c0, #ffb02e 70%); color:#1c1002; text-shadow:none;
+  box-shadow:0 0 0 2px #7d8574, 0 4px 0 #5a3a00, 0 0 16px rgba(255,176,46,0.85), inset 0 2px 0 rgba(255,255,255,0.6); }
+/* keep a strip clear at the bottom so the button never sits on the console */
+@media not ((max-width:699px) and (orientation:portrait)){ #stage{ padding-bottom:calc(72px + env(safe-area-inset-bottom)); } }
 @media (min-width:700px){ #stage{ padding-bottom:calc(0.35rem + env(safe-area-inset-bottom)); } }
 </style>
 </head>
@@ -474,6 +758,7 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
   </div>
 </div>
 
+<div id="sonar" aria-hidden="true"></div>
 <div id="stage">
   <div id="cabinet-wrap">
     <div id="cabinet">
@@ -487,7 +772,7 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
           <button id="reset-btn" class="rivet-btn reset" aria-label="Reset game">RESET</button>
         </div>
         <div id="marquee-title">PropaganDICE</div>
-        <div id="marquee-sub">Slots Edition</div>
+        <div id="marquee-sub"><span class="dymo">Slots Edition</span></div>
       </div>
 
       <div id="scoreboard">
@@ -527,9 +812,9 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
       </div>
 
       <div class="reel-grid">
-        <div class="reel-head dice">Dice</div>
-        <div class="reel-head val">×d6</div>
-        <div class="reel-head bmb">Bomb</div>
+        <div class="reel-head dice"><span class="dymo">Dice</span></div>
+        <div class="reel-head val"><span class="dymo">×d6</span></div>
+        <div class="reel-head bmb"><span class="dymo">Bomb</span></div>
       </div>
       <div class="reel-grid" id="reel-row">
         <div class="reel dice-reel" data-reel="0"><span class="held-tag">HELD</span><div class="strip"></div></div>
@@ -559,7 +844,7 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 
       <div id="deck">
         <button id="stand-btn" class="arcade-btn" aria-label="Pay out the payline" disabled><span class="stand-word">PAY</span></button>
-        <button id="spin-btn"><span class="spin-label" id="spin-label">SPIN</span><small id="spin-sub">3 PULLS LEFT</small></button>
+        <div class="hazard-ring"><button id="spin-btn"><span class="spin-label" id="spin-label">SPIN</span><small id="spin-sub">3 PULLS LEFT</small></button></div>
         <div class="coin-slot" aria-hidden="true"><span class="slot"></span><small>INSERT GDP</small></div>
       </div>
     </div>
@@ -568,7 +853,7 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 </div>
 
 
-<!-- BIGGUN Arcade return button: outside the machine, bottom left -->
+<!-- BIGGUN Arcade return button: outside the console, bottom left -->
 <a id="arcade-return" data-game="propagandice" href="index.html" aria-label="Back to the arcade"><span class="ar-label">ARCADE</span></a>
 
 <div id="flash-overlay"></div>
@@ -1410,15 +1695,13 @@ button.btn{ font-family:'EB Garamond',serif; cursor:pointer; border:none; border
 })();
 </script>
 <script>
-/* Keep the marquee title clear of the crown buttons on narrow screens */
+/* Keep the name plate inside the console on narrow screens */
 (function(){
   const el = document.getElementById('marquee-title'); if (!el) return;
-  const range = document.createRange();
   function fit(){
     el.style.fontSize = ''; let s = parseFloat(getComputedStyle(el).fontSize);
-    const cs = getComputedStyle(el), room = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    range.selectNodeContents(el);
-    while (range.getBoundingClientRect().width > room && s > 12){ s -= 0.5; el.style.fontSize = s + 'px'; }
+    const room = el.parentElement.clientWidth - 8;
+    while (el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().width > room){ if (s <= 12) break; s -= 0.5; el.style.fontSize = s + 'px'; }
   }
   fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
