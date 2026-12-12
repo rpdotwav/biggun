@@ -49,7 +49,7 @@ body::before{
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   padding:calc(0.35rem + env(safe-area-inset-top, 0px)) 0 calc(0.35rem + env(safe-area-inset-bottom));
 }
-#cabinet-wrap{ position:relative; padding:0 30px; }
+#cabinet-wrap{ position:relative; padding:0 8px; }
 #cabinet{
   position:relative; width:calc(var(--cell) * 5 + 4px + var(--gap) * 5 + 30px);
   padding:8px 12px 0;
@@ -679,10 +679,10 @@ body::before{
    and the reels grow taller (like real slot reels) to take up the spare height. */
 @media (max-width:699px) and (orientation:portrait){
   :root{
-    --cell: min(calc((100vw - 104px) / 5), 74px, calc((100dvh - 512px) / 3));
+    --cell: min(calc((100vw - 92px) / 5), 74px, calc((100dvh - 512px) / 3));
     --cell-h: clamp(var(--cell), calc((100dvh - 540px) / 3), calc(var(--cell) * 1.5));
   }
-  #cabinet-wrap{ padding:0 38px 0 8px; }
+  #cabinet-wrap{ padding:0 6px; }
   #stage{ padding-top:calc(6px + env(safe-area-inset-top, 0px)); padding-bottom:calc(58px + env(safe-area-inset-bottom)); }
   .cell img{ width:auto; height:auto; max-width:100%; max-height:100%; aspect-ratio:1; }
   #payout{ height:clamp(4.35rem, calc(100dvh - 760px + 4.35rem), 5.6rem); display:flex; flex-direction:column; justify-content:center; }
@@ -824,7 +824,6 @@ body::before{
         <div class="reel value-reel" data-reel="3"><div class="strip"></div></div>
         <div class="reel bomb-reel" data-reel="4"><div class="strip"></div></div>
         <div id="payline"></div>
-        <div id="lever" aria-label="Pull the lever"><div class="lever-mount"></div><div class="lever-rod"></div><div class="lever-knob"></div></div>
       </div>
       <div class="reel-grid hold-row">
         <button class="hold-btn" data-hold="0">HOLD</button>
@@ -836,7 +835,7 @@ body::before{
 
       <div id="payout" class="glass">
         <span class="payout-label">PAYOUT</span>
-        <div id="tally-main" class="led-font">Pull the lever</div>
+        <div id="tally-main" class="led-font">Hit SPIN</div>
         <div id="tally-sub"></div>
       </div>
 
@@ -1130,7 +1129,7 @@ body::before{
   const standBtn = document.getElementById('stand-btn');
   const spinBtn = document.getElementById('spin-btn');
   const spinSubEl = document.getElementById('spin-sub');
-  const leverEl = document.getElementById('lever');
+  const leverEl = document.getElementById('lever') || document.createElement('div');   // the side lever is gone; SPIN does the pulling
   const holdBtns = [...document.querySelectorAll('.hold-btn')];
   const paylineEl = document.getElementById('payline');
   const payoutEl = document.getElementById('payout');
@@ -1486,7 +1485,7 @@ body::before{
       const s = enemySummary(); enemyLog = [];
       setTally(s.main, s.sub);
     } else {
-      setTally(side === 1 ? (bonusTurn ? 'Bonus turn — pull the lever' : 'Pull the lever') : 'Party Boss is pulling…', symbolsLine(side));
+      setTally(side === 1 ? (bonusTurn ? 'Bonus turn — hit SPIN' : 'Hit SPIN') : 'Party Boss is pulling…', symbolsLine(side));
     }
     render();
     if (side === 2) aiTurn(); else aiGen++;
