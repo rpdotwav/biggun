@@ -88,9 +88,79 @@ body{
 body.no3d #scene{display:none;}
 body.no3d #bar{top:50%; bottom:auto; transform:translate(-50%,-50%);}
 body.no3d #arcade-name{cursor:pointer;}
+
+/* ---------- BIGGUN logo intro: plays on launch and whenever a game comes back to the hall ---------- */
+#intro{
+  position:fixed; inset:0; z-index:200; background:#000; color:#fcfcfc; overflow:hidden; cursor:pointer;
+  font-family:'Press Start 2P',monospace; -webkit-tap-highlight-color:transparent;
+  transition:opacity .45s ease;
+}
+#intro.out{ opacity:0; pointer-events:none; }
+#intro .stack{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:min(4.3vmin, 5vw); padding-bottom:min(7.8vmin, 9vw); box-sizing:border-box;
+  animation:ishake .3s steps(5) 1.75s both;
+}
+#intro h1{
+  margin:0; font-family:inherit; font-weight:400; font-size:min(11.7vmin, 12.4vw); line-height:1; color:#f8b800;
+  text-shadow:-.033em 0 0 #000, 0 -.033em 0 #000, .033em .033em 0 #e45c10, .067em .067em 0 #c84c0c,
+              .1em .1em 0 #a81000, .133em .133em 0 #881400, .167em .167em 0 #000;
+  padding-right:.1em; white-space:nowrap;
+}
+#intro .ltr{ display:inline-block; margin-right:.067em; animation-duration:.34s; animation-timing-function:cubic-bezier(.2,.9,.3,1); animation-fill-mode:both; }
+#intro .sub{ display:flex; align-items:center; gap:min(2vmin, 2.2vw); animation:islap .45s cubic-bezier(.5,0,.6,1) 1.5s both; transform-origin:50% 100%; }
+#intro .sub p{ margin:0; font-size:min(4.3vmin, 4.6vw); line-height:1; letter-spacing:.5em; padding-left:.5em; color:#fcfcfc; text-shadow:.09em .09em 0 #0058f8; }
+#intro .pix{ display:flex; gap:min(.6vmin, .7vw); }
+#intro .pix i{ width:min(1.2vmin, 1.3vw); height:min(1.2vmin, 1.3vw); }
+#intro .start{ position:absolute; left:0; right:0; bottom:min(11vmin, 16vw); text-align:center; font-size:min(2.35vmin, 3.4vw); animation:iappear .01s 2.4s both; }
+#intro .start span{ display:inline-block; animation:inesblink 1s steps(1) 2.4s infinite; }
+#intro .scan{ position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, rgba(0,0,0,0) 2px 4px); }
+@keyframes ishootL{0%{transform:translateX(-110vw)}75%{transform:translateX(.15em)}100%{transform:none}}
+@keyframes ishootR{0%{transform:translateX(110vw)}75%{transform:translateX(-.15em)}100%{transform:none}}
+@keyframes ishootT{0%{transform:translateY(-100vh)}75%{transform:translateY(.12em)}100%{transform:none}}
+@keyframes ishootB{0%{transform:translateY(100vh)}75%{transform:translateY(-.12em)}100%{transform:none}}
+@keyframes islap{0%{transform:scale(5);opacity:0}55%{transform:scale(1);opacity:1}68%{transform:scale(1.25,.7)}84%{transform:scale(.94,1.08)}100%{transform:none;opacity:1}}
+@keyframes ishake{0%,100%{transform:none}20%{transform:translate(-1vmin,.8vmin)}40%{transform:translate(.9vmin,-.6vmin)}60%{transform:translate(-.6vmin,.4vmin)}80%{transform:translate(.4vmin,-.2vmin)}}
+@keyframes iappear{from{opacity:0}to{opacity:1}}
+@keyframes inesblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){ #intro .ltr, #intro .sub, #intro .stack, #intro .start, #intro .start span{ animation:none; } }
 </style>
 </head>
 <body>
+<!-- BIGGUN logo intro: plays when the hall opens, including when a game's ARCADE button comes back here -->
+<div id="intro" role="button" tabindex="0" aria-label="BIGGUN Arcade. Tap to skip the intro">
+  <div class="stack">
+    <h1 aria-label="BIGGUN"><span class="ltr" style="animation-name:ishootL;animation-delay:.3s">B</span><span class="ltr" style="animation-name:ishootT;animation-delay:.45s">I</span><span class="ltr" style="animation-name:ishootR;animation-delay:.6s">G</span><span class="ltr" style="animation-name:ishootB;animation-delay:.75s">G</span><span class="ltr" style="animation-name:ishootL;animation-delay:.9s">U</span><span class="ltr" style="animation-name:ishootR;animation-delay:1.05s">N</span></h1>
+    <div class="sub">
+      <div class="pix" aria-hidden="true"><i style="background:#0058f8"></i><i style="background:#3cbcfc"></i><i style="background:#fcfcfc"></i></div>
+      <p>ARCADE</p>
+      <div class="pix" aria-hidden="true"><i style="background:#fcfcfc"></i><i style="background:#3cbcfc"></i><i style="background:#0058f8"></i></div>
+    </div>
+  </div>
+  <div class="start"><span>BIG KID ENERGY</span></div>
+  <div class="scan" aria-hidden="true"></div>
+</div>
+<script>
+/* The intro holds for a beat after BIG KID ENERGY appears, then fades into the hall. A tap or key skips it. */
+(function(){
+  var el = document.getElementById('intro'); if (!el) return;
+  var done = false, t = setTimeout(close, 4200);
+  function close(){
+    if (done) return; done = true; clearTimeout(t);
+    el.classList.add('out');
+    removeEventListener('keydown', onKey, true);
+    setTimeout(function(){ el.remove(); }, 500);
+  }
+  function onKey(e){ e.preventDefault(); e.stopImmediatePropagation(); close(); }
+  ['pointerdown','pointerup','click','touchstart','touchend','wheel'].forEach(function(ev){
+    el.addEventListener(ev, function(e){ e.stopPropagation(); if (ev === 'pointerup' || ev === 'click') close(); }, { passive:true });
+  });
+  addEventListener('keydown', onKey, true);
+  // Coming back with the browser's Back button can restore the page from memory without reloading it; play the intro again then too.
+  addEventListener('pageshow', function(e){ if (e.persisted) location.reload(); });
+})();
+</script>
+
 
 <div id="scene"></div>
 
